@@ -4,22 +4,25 @@ import CardGrid from "./components/CardGrid";
 import Footer from "./components/Footer";
 import HeaderMenu from "./components/HeaderMenu";
 import Pagination from "./components/Pagination";
+import { ArchiveContext } from "./hooks/useArchive";
 import { useRatings } from "./hooks/useRatings";
 import { useStored } from "./hooks/useStored";
 import { useUrlState } from "./hooks/useUrlState";
+import { isClassified, type Clearance } from "./lib/clearance";
 import { addLongText, buildIndex, fetchLore, gamesIn, preloadImages } from "./lib/lore";
+import { buildVariants } from "./lib/variants";
 import type { LoreCardData } from "./types/lore";
 
 const NightShift = lazy(() => import("./components/NightShift"));
 
 const CATEGORY_TABS = [
-  { value: "all", label: "All" },
-  { value: "character", label: "Characters" },
-  { value: "place", label: "Places" },
-  { value: "movie", label: "Movies" },
-  { value: "book", label: "Books" },
+  { value: "all", label: "All files" },
+  { value: "character", label: "Animatronics" },
+  { value: "place", label: "Locations" },
   { value: "game", label: "Games" },
-  { value: "saved", label: "Saved" },
+  { value: "book", label: "Books" },
+  { value: "movie", label: "Films" },
+  { value: "saved", label: "Pinned" },
 ];
 
 const ITEMS_PER_PAGE = 20;
@@ -69,6 +72,10 @@ function App() {
   const { enabled: ratingsEnabled, ratings, mine, rate } = useRatings();
   const [savedList, setSavedList] = useStored<string[]>("savedEntries", []);
   const [crtEnabled, setCrtEnabled] = useStored("crtEnabled", false);
+  // New readers start as a night guard: surface lore only.
+  const [storedClearance, setClearance] = useStored<Clearance>("clearance", 0);
+  const clearance: Clearance = storedClearance === 1 || storedClearance === 2 ? storedClearance : 0;
+  const archive = useMemo(() => ({ clearance, setClearance, ratings }), [clearance, setClearance, ratings]);
   const [quizOpen, setQuizOpen] = useState(false);
   const ambientGlitch = useAmbientGlitch();
 
@@ -79,6 +86,7 @@ function App() {
   );
 
   const index = useMemo(() => buildIndex(cards), [cards]);
+  const variants = useMemo(() => buildVariants(cards), [cards]);
   const gameOptions = useMemo(() => gamesIn(cards), [cards]);
 
   // Search and game apply to every tab, so each tab can show how many
@@ -145,20 +153,24 @@ function App() {
   useEffect(() => preloadImages(neighbourImages.split("\n"), 1000), [neighbourImages]);
 
   useEffect(() => {
-    document.title = openCard ? `${openCard.name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
-  }, [openCard]);
+    const name = openCard && (isClassified(openCard, clearance) ? "Classified file" : openCard.name);
+    document.title = name ? `${name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
+  }, [openCard, clearance]);
 
-  const quizCharacters = useMemo(() => cards.filter((c) => c.category === "character" && c.image), [cards]);
+  const quizCharacters = useMemo(
+    () => cards.filter((c) => c.category === "character" && c.image && !isClassified(c, clearance)),
+    [cards, clearance]
+  );
   const closeQuiz = useCallback(() => setQuizOpen(false), []);
 
-  let emptyMessage = "Nothing on this feed. Try another search or game.";
+  let emptyMessage = "No files match. Try another search or game.";
   if (loadFailed) emptyMessage = "The archive didn't load. Check your connection and refresh the page.";
-  else if (view.cat === "saved" && savedList.length === 0) emptyMessage = "Tap the heart on a card to save it here.";
+  else if (view.cat === "saved" && savedList.length === 0) emptyMessage = "Pin a file with the heart and it will wait for you here.";
 
   return (
-    <>
+    <ArchiveContext.Provider value={archive}>
       <div
-        className={`relative isolate w-full min-h-screen bg-void scanlines ${crtEnabled ? "crt-mode" : ""} ${
+        className={`relative isolate w-full min-h-screen desk ${crtEnabled ? "scanlines crt-mode" : ""} ${
           ambientGlitch ? "ambient-glitching" : ""
         }`}
       >
@@ -186,6 +198,7 @@ function App() {
             cards={loaded || loadFailed ? pageCards : null}
             savedIds={savedIds}
             ratings={ratings}
+            clearance={clearance}
             emptyMessage={emptyMessage}
             onOpen={openEntry}
             onToggleSaved={toggleSaved}
@@ -209,9 +222,11 @@ function App() {
         <CardFullView
           card={openCard}
           index={index}
+          variants={variants}
           saved={savedIds.has(openCard.id)}
           onToggleSaved={toggleSaved}
           onOpen={openEntry}
+          onSwap={swapEntry}
           onPickGame={(game) => setFilters({ cat: "all", game, q: "", entry: "" })}
           ratingsEnabled={ratingsEnabled}
           rating={ratings[openCard.id]}
@@ -238,7 +253,7 @@ function App() {
           />
         </Suspense>
       )}
-    </>
+    </ArchiveContext.Provider>
   );
 }
 
