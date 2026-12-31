@@ -7,7 +7,7 @@ import Pagination from "./components/Pagination";
 import { useRatings } from "./hooks/useRatings";
 import { useStored } from "./hooks/useStored";
 import { useUrlState } from "./hooks/useUrlState";
-import { buildIndex, fetchLore, gamesIn } from "./lib/lore";
+import { addLongText, buildIndex, fetchLore, gamesIn } from "./lib/lore";
 import type { LoreCardData } from "./types/lore";
 
 const NightShift = lazy(() => import("./components/NightShift"));
@@ -51,10 +51,17 @@ function App() {
   const [loaded, setLoaded] = useState<LoreCardData[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   useEffect(() => {
-    fetchLore().then(setLoaded, (err) => {
-      console.error(err);
-      setLoadFailed(true);
-    });
+    fetchLore().then(
+      (entries) => {
+        setLoaded(entries);
+        // Without the long text, cards keep showing their short one.
+        addLongText(entries).then(setLoaded, (err) => console.warn("Long text didn't load:", err));
+      },
+      (err) => {
+        console.error(err);
+        setLoadFailed(true);
+      }
+    );
   }, []);
   const cards = loaded ?? NO_CARDS;
 

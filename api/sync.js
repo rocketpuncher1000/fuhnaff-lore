@@ -7,8 +7,9 @@ import * as manifest from "../lib/lore/manifest.mjs";
 import { toEntries } from "../lib/lore/normalize.mjs";
 import { fetchLoreData } from "../lib/lore/wiki.mjs";
 
-// Several hundred wiki pages, paced to about eight a second.
-export const config = { maxDuration: 60 };
+// About 450 paced requests, so roughly a minute. 300s is the most the Hobby
+// plan allows with Fluid compute, the default for new Vercel projects.
+export const config = { maxDuration: 300 };
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -23,7 +24,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const entries = toEntries(await fetchLoreData(manifest, { timeLimitMs: 45_000 }));
+    const entries = toEntries(await fetchLoreData(manifest, { timeLimitMs: 240_000 }));
     if (entries.length === 0) throw new Error("The wiki returned no entries");
     const written = await upsertEntries(getPool(), entries);
     res.status(200).json({ found: entries.length, written });

@@ -5,7 +5,7 @@ A security-camera-styled archive of Five Nights at Freddy's characters, places, 
 ## How the data flows
 
 - **Neon** holds the entries (`lore_entries`) and visitors' fear ratings (`lore_ratings`). The tables are in [`lib/db/schema.sql`](lib/db/schema.sql).
-- **`/api/lore`** sends every entry to the site. Vercel caches it for five minutes, so an edit in Neon can take that long to show.
+- **`/api/lore`** sends every entry to the site. Vercel caches it for five minutes, so an edit in Neon can take that long to show. The longer text comes separately from `/api/lore?part=long`.
 - **`/api/ratings`** reads and saves ratings, one per browser per entry.
 - **`/api/sync`** refreshes the entries from the [FNAF Fandom wiki](https://freddy-fazbears-pizza.fandom.com) once a day. It never deletes an entry.
 - **`lib/lore/snapshot.json`** is a saved copy. It fills an empty database, and the site shows it when there is no database or the database is down.

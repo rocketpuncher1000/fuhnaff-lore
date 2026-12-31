@@ -16,6 +16,15 @@ export async function fetchLore(): Promise<LoreCardData[]> {
   }
 }
 
+// The longer text shown on an opened card, fetched after the cards are up.
+export async function addLongText(entries: LoreCardData[]): Promise<LoreCardData[]> {
+  if (entries.some((e) => e.longDescription)) return entries; // the saved copy already has it
+  const res = await fetch("/api/lore?part=long");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const { long } = (await res.json()) as { long: Record<string, string> };
+  return entries.map((e) => (long[e.id] ? { ...e, longDescription: long[e.id] } : e));
+}
+
 // Release order, for the game filter. Labels missing here sort last.
 const GAME_ORDER = [
   "FNaF 1",
