@@ -7,7 +7,7 @@ import * as manifest from "../lib/lore/manifest.mjs";
 import { toEntries } from "../lib/lore/normalize.mjs";
 import { fetchLoreData } from "../lib/lore/wiki.mjs";
 
-// Several hundred wiki pages, eight at a time.
+// Several hundred wiki pages, paced to about eight a second.
 export const config = { maxDuration: 60 };
 
 export default async function handler(req, res) {
@@ -23,7 +23,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const entries = toEntries(await fetchLoreData(manifest));
+    const entries = toEntries(await fetchLoreData(manifest, { timeLimitMs: 45_000 }));
     if (entries.length === 0) throw new Error("The wiki returned no entries");
     const written = await upsertEntries(getPool(), entries);
     res.status(200).json({ found: entries.length, written });
