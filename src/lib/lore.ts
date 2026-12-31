@@ -48,10 +48,62 @@ export function gamesIn(cards: LoreCardData[]): string[] {
   return [...new Set(cards.flatMap((c) => c.appearsIn))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
+// ---- pictures ----
+
 // Fandom's image server resizes on request. The originals are full-size
 // renders, often megabytes each, for a 220px card.
 export function resizedImage(url: string, width: number): string {
   return url.replace(/\/revision\/latest(?=\?|$)/, `/revision/latest/scale-to-width-down/${width}`);
+}
+
+// The widths Vercel may make, matching "images.sizes" in vercel.json. Every
+// extra width is another copy of each picture to make and store, so the
+// components' widths round up to one of these few.
+const VERCEL_WIDTHS = [256, 480, 640, 1080];
+const VERCEL_QUALITY = 75; // must be in "images.qualities"
+
+function vercelWidth(width: number): number {
+  return VERCEL_WIDTHS.find((w) => w >= width) ?? VERCEL_WIDTHS[VERCEL_WIDTHS.length - 1];
+}
+
+// Where to try loading a picture from, best first. On Vercel that's its image
+// resizer: it turns Fandom's picture into WebP once and keeps it on Vercel's
+// CDN for a month, close to the visitor. Then Fandom's own resized copy, then
+// the original. A failure moves on to the next (FeedImage does this), so a
+// picture still shows if Vercel's free allowance runs out or Fandom refuses it.
+export function imageSources(url: string, width: number, onVercel = __VERCEL_IMAGES__): string[] {
+  if (!onVercel) return [resizedImage(url, width), url];
+  const w = vercelWidth(width);
+  // Vercel fetches Fandom's resized copy, not the multi-megabyte original.
+  const viaVercel = `/_vercel/image?url=${encodeURIComponent(resizedImage(url, w))}&w=${w}&q=${VERCEL_QUALITY}`;
+  return [viaVercel, resizedImage(url, width), url];
+}
+
+// Starts downloading pictures the visitor is likely to look at next, at the
+// same address FeedImage will ask for, so the browser has them cached.
+// Waits until the browser is idle so it never slows what's on screen.
+export function preloadImages(urls: (string | undefined)[], width: number): () => void {
+  const sources = [...new Set(urls.filter((u): u is string => !!u))].map((u) => imageSources(u, width)[0]);
+  if (sources.length === 0 || typeof window === "undefined") return () => {};
+  // Data Saver on: don't fetch anything they haven't asked for.
+  if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return () => {};
+  let images: HTMLImageElement[] = [];
+  const start = () => {
+    images = sources.map((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      return img;
+    });
+  };
+  const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300));
+  const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
+  const handle = idle(start);
+  return () => {
+    cancelIdle(handle);
+    // Stops downloads that haven't finished; finished ones stay cached.
+    for (const img of images) img.removeAttribute("src");
+  };
 }
 
 // ---- cross-links between entries ----

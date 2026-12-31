@@ -4,5 +4,24 @@
   "functions": {
     "api/lore.js": { "includeFiles": "lib/lore/snapshot.json" }
   },
-  "crons": [{ "path": "/api/sync", "schedule": "0 9 * * *" }]
+  "crons": [{ "path": "/api/sync", "schedule": "0 9 * * *" }],
+  "images": {
+    "sizes": [256, 480, 640, 1080],
+    "qualities": [75],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "static.wikia.nocookie.net",
+        "pathname": "^/freddy-fazbears-pizza/images/.*$"
+      }
+    ]
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
 }
