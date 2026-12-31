@@ -8,6 +8,7 @@ A security-camera-styled archive of Five Nights at Freddy's characters, places, 
 - **`/api/lore`** sends every entry to the site. Vercel caches it for five minutes, so an edit in Neon can take that long to show. The longer text comes separately from `/api/lore?part=long`.
 - **`/api/ratings`** reads and saves ratings, one per browser per entry.
 - **`/api/sync`** refreshes the entries from the [FNAF Fandom wiki](https://freddy-fazbears-pizza.fandom.com) once a day. It never deletes an entry.
+- **Pictures** come from the Fandom wiki's image server. On Vercel they go through Vercel's image resizer first (`/_vercel/image`, set up under `images` in `vercel.json`): it makes a WebP copy of each picture at four widths and keeps it on Vercel's CDN for 31 days. If that fails, for example once the free Hobby allowance of 5,000 new copies a month runs out, the site falls back to Fandom's own copy.
 - **`lib/lore/snapshot.json`** is a saved copy. It fills an empty database, and the site shows it when there is no database or the database is down.
 
 ## Setting up on Vercel

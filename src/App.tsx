@@ -7,7 +7,7 @@ import Pagination from "./components/Pagination";
 import { useRatings } from "./hooks/useRatings";
 import { useStored } from "./hooks/useStored";
 import { useUrlState } from "./hooks/useUrlState";
-import { addLongText, buildIndex, fetchLore, gamesIn } from "./lib/lore";
+import { addLongText, buildIndex, fetchLore, gamesIn, preloadImages } from "./lib/lore";
 import type { LoreCardData } from "./types/lore";
 
 const NightShift = lazy(() => import("./components/NightShift"));
@@ -133,6 +133,16 @@ function App() {
     return cards.filter((c) => c.category === openCard.category);
   }, [openCard, visible, cards]);
   const position = openCard ? siblings.indexOf(openCard) : -1;
+
+  // Fetch, while the browser is idle, the pictures a visitor is likely to
+  // want next: the next page of cards, and the cards either side of an open
+  // one. Widths match what LoreCard and CardFullView ask for.
+  const nextPageImages = visible.slice(page * ITEMS_PER_PAGE, (page + 1) * ITEMS_PER_PAGE).map((c) => c.image).join("\n");
+  useEffect(() => preloadImages(nextPageImages.split("\n"), 440), [nextPageImages]);
+  const neighbourImages = openCard
+    ? [siblings[position - 1]?.image, siblings[position + 1]?.image].filter(Boolean).join("\n")
+    : "";
+  useEffect(() => preloadImages(neighbourImages.split("\n"), 1000), [neighbourImages]);
 
   useEffect(() => {
     document.title = openCard ? `${openCard.name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
