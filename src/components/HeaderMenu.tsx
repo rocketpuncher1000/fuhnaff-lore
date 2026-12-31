@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Moon, Search, Shuffle, Tv } from "lucide-react";
+import { Moon, Pin, Search, Shuffle, Tv } from "lucide-react";
 import ClearanceBadge from "./ClearanceBadge";
 
 export type Tab = { value: string; label: string; count: number };
@@ -18,6 +18,8 @@ type HeaderMenuProps = {
   canSortByFear: boolean;
   onShuffle: () => void;
   onNightShift: () => void;
+  boardOpen: boolean;
+  onBoard: () => void;
   ready: boolean;
   crtEnabled: boolean;
   setCrtEnabled: (value: boolean) => void;
@@ -65,7 +67,7 @@ function Select({ label, value, onChange, options }: SelectProps) {
 }
 
 export default function HeaderMenu(props: HeaderMenuProps) {
-  const { tabs, category, game, gameOptions, sort, ready, crtEnabled } = props;
+  const { tabs, category, game, gameOptions, sort, ready, crtEnabled, boardOpen } = props;
   const sortOptions: [string, string][] = [
     ["", "by release"],
     ["name", "A to Z"],
@@ -122,7 +124,7 @@ export default function HeaderMenu(props: HeaderMenuProps) {
             <button
               key={tab.value}
               type="button"
-              aria-pressed={tab.value === category}
+              aria-pressed={!boardOpen && tab.value === category}
               onClick={() => props.onCategory(tab.value)}
               className="folder-tab"
             >
@@ -130,29 +132,42 @@ export default function HeaderMenu(props: HeaderMenuProps) {
               {ready && <span className="tabular-nums opacity-60 ml-1.5">{tab.count}</span>}
             </button>
           ))}
+          {/* the corkboard: a drawer of its own */}
+          <button
+            type="button"
+            aria-pressed={boardOpen}
+            onClick={props.onBoard}
+            className="folder-tab flex items-center gap-1.5 ml-2"
+          >
+            <Pin aria-hidden="true" className="w-3.5 h-3.5" />
+            Case board
+          </button>
         </nav>
       </div>
-      <div className="folder-drawer w-full py-2.5 px-4 sm:px-8 flex flex-wrap items-center gap-3">
-        <Select
-          label="Filter by game"
-          value={game}
-          onChange={props.onGame}
-          options={[["", "all games"], ...gameOptions.map((g): [string, string] => [g, g])]}
-        />
-        <Select label="Sort files" value={sort} onChange={props.onSort} options={sortOptions} />
-
-        <div className="relative flex items-center flex-1 min-w-[140px] max-w-xs">
-          <Search aria-hidden="true" className="absolute left-2.5 w-3.5 h-3.5 text-ink/60" />
-          <input
-            type="search"
-            aria-label="Search the archive"
-            value={props.searchQuery}
-            onChange={(e) => props.onSearch(e.target.value)}
-            placeholder="search the files"
-            className="w-full bg-paper text-ink font-mono text-xs pl-8 pr-3 py-2 rounded-[2px] border border-ink/25 placeholder:text-ink/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+      {/* The board brings its own drawer of tools. */}
+      {!boardOpen && (
+        <div className="folder-drawer w-full py-2.5 px-4 sm:px-8 flex flex-wrap items-center gap-3">
+          <Select
+            label="Filter by game"
+            value={game}
+            onChange={props.onGame}
+            options={[["", "all games"], ...gameOptions.map((g): [string, string] => [g, g])]}
           />
+          <Select label="Sort files" value={sort} onChange={props.onSort} options={sortOptions} />
+
+          <div className="relative flex items-center flex-1 min-w-[140px] max-w-xs">
+            <Search aria-hidden="true" className="absolute left-2.5 w-3.5 h-3.5 text-ink/60" />
+            <input
+              type="search"
+              aria-label="Search the archive"
+              value={props.searchQuery}
+              onChange={(e) => props.onSearch(e.target.value)}
+              placeholder="search the files"
+              className="w-full bg-paper text-ink font-mono text-xs pl-8 pr-3 py-2 rounded-[2px] border border-ink/25 placeholder:text-ink/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            />
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

@@ -24,6 +24,10 @@ Edit rows of `lore_entries` in the Neon console.
 - Set `locked` to `true` on any row you edit, or the next wiki refresh will overwrite it.
 - Set `hidden` to `true` to take a card off the site.
 
+## The case board
+
+The **Case board** tab pins files to a corkboard. Red string joins two files when one's text names the other, using the same links the open cards show, so new links from the wiki appear on their own. The case folders, their sticky-note leads and theories, and the clearance each note needs are in [`src/lib/board.ts`](src/lib/board.ts): add a case there by listing entry ids (`category/slug`) and its notes. Pins that visitors drag are remembered in their browser.
+
 ## Working on it locally
 
 ```sh

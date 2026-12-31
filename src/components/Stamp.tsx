@@ -1,4 +1,4 @@
-export type StampKind = "CONFIDENTIAL" | "DECOMMISSIONED" | "SALVAGED" | "HAZARD" | "CLASSIFIED";
+export type StampKind = "CONFIDENTIAL" | "DECOMMISSIONED" | "SALVAGED" | "HAZARD" | "CLASSIFIED" | "UNSOLVED" | "SEALED";
 
 type Props = { kind: StampKind; className?: string; tilt?: number };
 
