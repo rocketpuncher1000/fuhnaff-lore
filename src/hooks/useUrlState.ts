@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 
 // The view lives in the address bar, so any card or filter can be shared and
 // the browser's Back button closes a card instead of leaving the site.
-export type View = { cat: string; game: string; q: string; sort: string; page: number; entry: string };
+// board: which corkboard thread is up ("" when the file drawer is).
+export type View = { cat: string; game: string; q: string; sort: string; page: number; entry: string; board: string };
 
-const DEFAULTS: View = { cat: "all", game: "", q: "", sort: "", page: 1, entry: "" };
+const DEFAULTS: View = { cat: "all", game: "", q: "", sort: "", page: 1, entry: "", board: "" };
 
 function readView(): View {
   const params = new URLSearchParams(window.location.search);
@@ -15,6 +16,7 @@ function readView(): View {
     sort: params.get("sort") ?? "",
     page: Math.max(1, Math.floor(Number(params.get("page"))) || 1),
     entry: params.get("entry") ?? "",
+    board: params.get("board") ?? "",
   };
 }
 
@@ -24,7 +26,7 @@ function toUrl(view: View): string {
     if (view[key] !== DEFAULTS[key]) params.set(key, String(view[key]));
   }
   // Slashes are legal in a query string; keep entry ids readable.
-  const query = params.toString().replaceAll("%2F", "/");
+  const query = params.toString().replaceAll("%2F", "/").replaceAll("%3A", ":");
   return window.location.pathname + (query ? `?${query}` : "");
 }
 

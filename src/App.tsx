@@ -14,6 +14,7 @@ import { buildVariants } from "./lib/variants";
 import type { LoreCardData } from "./types/lore";
 
 const NightShift = lazy(() => import("./components/NightShift"));
+const CorkBoard = lazy(() => import("./components/CorkBoard"));
 
 const CATEGORY_TABS = [
   { value: "all", label: "All files" },
@@ -53,12 +54,17 @@ function useAmbientGlitch() {
 function App() {
   const [loaded, setLoaded] = useState<LoreCardData[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  // The case board waits for the long text: its red string comes from it,
+  // and pins would jump if it arrived after the board was laid out.
+  const [textSettled, setTextSettled] = useState(false);
   useEffect(() => {
     fetchLore().then(
       (entries) => {
         setLoaded(entries);
         // Without the long text, cards keep showing their short one.
-        addLongText(entries).then(setLoaded, (err) => console.warn("Long text didn't load:", err));
+        addLongText(entries)
+          .then(setLoaded, (err) => console.warn("Long text didn't load:", err))
+          .finally(() => setTextSettled(true));
       },
       (err) => {
         console.error(err);
@@ -153,9 +159,13 @@ function App() {
   useEffect(() => preloadImages(neighbourImages.split("\n"), 1000), [neighbourImages]);
 
   useEffect(() => {
-    const name = openCard && (isClassified(openCard, clearance) ? "Classified file" : openCard.name);
+    const name = openCard
+      ? isClassified(openCard, clearance)
+        ? "Classified file"
+        : openCard.name
+      : view.board && "Case board";
     document.title = name ? `${name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
-  }, [openCard, clearance]);
+  }, [openCard, clearance, view.board]);
 
   const quizCharacters = useMemo(
     () => cards.filter((c) => c.category === "character" && c.image && !isClassified(c, clearance)),
@@ -177,7 +187,7 @@ function App() {
         <HeaderMenu
           tabs={tabs}
           category={view.cat}
-          onCategory={(cat) => setFilters({ cat })}
+          onCategory={(cat) => setFilters({ cat, board: "" })}
           searchQuery={view.q}
           onSearch={(q) => setFilters({ q })}
           game={view.game}
@@ -188,28 +198,52 @@ function App() {
           canSortByFear={ratingsEnabled}
           onShuffle={() => openEntry(cards[Math.floor(Math.random() * cards.length)].id)}
           onNightShift={() => setQuizOpen(true)}
+          boardOpen={!!view.board}
+          onBoard={() => setFilters({ board: view.board || "all" })}
           ready={cards.length > 0}
           crtEnabled={crtEnabled}
           setCrtEnabled={setCrtEnabled}
         />
 
         <main>
-          <CardGrid
-            cards={loaded || loadFailed ? pageCards : null}
-            savedIds={savedIds}
-            ratings={ratings}
-            clearance={clearance}
-            emptyMessage={emptyMessage}
-            onOpen={openEntry}
-            onToggleSaved={toggleSaved}
-          />
-          {totalPages > 1 && (
-            <Pagination
-              currentPage={page}
-              totalPages={totalPages}
-              onPrev={() => goToPage(page - 1)}
-              onNext={() => goToPage(page + 1)}
-            />
+          {view.board ? (
+            loaded && textSettled ? (
+              <Suspense fallback={<p className="p-10 text-center font-mono text-xs text-muted uppercase">Pinning up the board…</p>}>
+                <CorkBoard
+                  cards={cards}
+                  index={index}
+                  games={gameOptions}
+                  thread={view.board}
+                  onThread={(board) => setFilters({ board })}
+                  onOpen={openEntry}
+                  onClose={() => setFilters({ board: "" })}
+                />
+              </Suspense>
+            ) : (
+              <p className="p-10 text-center font-mono text-xs text-muted uppercase">
+                {loadFailed ? "The archive didn't load. Check your connection and refresh the page." : "Pulling the files…"}
+              </p>
+            )
+          ) : (
+            <>
+              <CardGrid
+                cards={loaded || loadFailed ? pageCards : null}
+                savedIds={savedIds}
+                ratings={ratings}
+                clearance={clearance}
+                emptyMessage={emptyMessage}
+                onOpen={openEntry}
+                onToggleSaved={toggleSaved}
+              />
+              {totalPages > 1 && (
+                <Pagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  onPrev={() => goToPage(page - 1)}
+                  onNext={() => goToPage(page + 1)}
+                />
+              )}
+            </>
           )}
         </main>
 
