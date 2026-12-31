@@ -1,9 +1,22 @@
-import { useEffect, useRef, useState } from "react";
-import { X, ArrowBigLeft, ArrowBigRight } from "lucide-react";
-import type { LoreCardData } from "@/types/lore";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { X, ArrowBigLeft, ArrowBigRight, Heart, Link } from "lucide-react";
+import { useDialog } from "@/hooks/useDialog";
+import type { LoreIndex } from "@/lib/lore";
+import type { LoreCardData, Rating } from "@/types/lore";
+import FearRating from "./FearRating";
+import FeedImage from "./FeedImage";
 
 type Props = {
   card: LoreCardData;
+  index: LoreIndex;
+  saved: boolean;
+  onToggleSaved: (id: string) => void;
+  onOpen: (id: string) => void; // follow a link to another entry
+  onPickGame: (game: string) => void;
+  ratingsEnabled: boolean;
+  rating?: Rating;
+  myRating?: number;
+  onRate: (id: string, value: number) => Promise<boolean>;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -24,7 +37,51 @@ function Field({ label, value }: { label: string; value: string }) {
 const SWIPE_THRESHOLD = 50;
 const CLOSE_ANIMATION_MS = 280;
 
-export default function CardFullView({ card, onClose, onPrev, onNext, isFirst, isLast, crtEnabled }: Props) {
+const actionClasses =
+  "flex items-center gap-2 font-mono text-xs bg-panel-raised border border-hairline hover:border-marquee px-3 py-2 rounded-sm cursor-pointer";
+const chipClasses =
+  "font-mono text-[10px] uppercase tracking-wide bg-static/20 text-parchment border border-static/60 hover:border-marquee px-2 py-1 rounded-sm cursor-pointer";
+
+export default function CardFullView({
+  card,
+  index,
+  saved,
+  onToggleSaved,
+  onOpen,
+  onPickGame,
+  ratingsEnabled,
+  rating,
+  myRating,
+  onRate,
+  onClose,
+  onPrev,
+  onNext,
+  isFirst,
+  isLast,
+  crtEnabled,
+}: Props) {
+  const dialogRef = useDialog<HTMLDivElement>();
+  const related = useMemo(() => index.related(card), [index, card]);
+  const paragraphs = useMemo(
+    () => (card.longDescription || card.shortDescription).split("\n\n").map((text) => index.link(text, card)),
+    [index, card]
+  );
+
+  const [copiedId, setCopiedId] = useState("");
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedId(card.id);
+    } catch {
+      // Clipboard blocked: the address bar already holds the same link.
+    }
+  }
+
+  // Start each entry at its top, not where the last one was scrolled to.
+  useEffect(() => {
+    dialogRef.current?.scrollTo(0, 0);
+  }, [card, dialogRef]);
+
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [closing, setClosing] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -54,7 +111,7 @@ export default function CardFullView({ card, onClose, onPrev, onNext, isFirst, i
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isFirst, isLast, closing]);
+  }, [isFirst, isLast, closing, onPrev, onNext]);
 
   function handleTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0].clientX;
@@ -69,7 +126,12 @@ export default function CardFullView({ card, onClose, onPrev, onNext, isFirst, i
 
   return (
     <div
-      className={`fixed isolate inset-0 z-50 bg-void scanlines text-parchment overflow-y-auto [perspective:1000px] ${
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={card.name}
+      tabIndex={-1}
+      className={`fixed outline-none isolate inset-0 z-50 bg-void scanlines text-parchment overflow-y-auto [perspective:1000px] ${
         crtEnabled ? "crt-mode" : ""
       }`}
     >
@@ -82,7 +144,7 @@ export default function CardFullView({ card, onClose, onPrev, onNext, isFirst, i
       </button>
 
       <div
-        key={card.name}
+        key={card.id}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className={`min-h-screen w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12 p-6 pt-16 lg:p-14 ${
@@ -91,11 +153,7 @@ export default function CardFullView({ card, onClose, onPrev, onNext, isFirst, i
       >
         {/* picture */}
         <div className="relative viewfinder w-full lg:w-1/2 aspect-square bg-panel border border-hairline rounded-sm flex items-center justify-center overflow-hidden shrink-0">
-          {card.image ? (
-            <img src={card.image} alt={card.name} className="w-full h-full object-contain p-4" />
-          ) : (
-            <span className="font-mono text-muted text-xs uppercase tracking-wide">no signal</span>
-          )}
+          <FeedImage src={card.image} alt={card.name} width={1000} className="p-4" eager />
         </div>
 
         {/* details */}
@@ -119,20 +177,76 @@ export default function CardFullView({ card, onClose, onPrev, onNext, isFirst, i
             {card.category === "book" && <Field label="Author" value={card.author} />}
           </div>
 
-          {!!card.appearsIn?.length && (
+          {card.appearsIn.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {card.appearsIn.map((game) => (
-                <span
+                <button
                   key={game}
-                  className="font-mono text-[10px] uppercase tracking-wide bg-static/20 text-static border border-static/40 px-2 py-0.5 rounded-sm"
+                  type="button"
+                  onClick={() => onPickGame(game)}
+                  title={`Show everything from ${game}`}
+                  className={chipClasses}
                 >
                   {game}
-                </span>
+                </button>
               ))}
             </div>
           )}
 
-          <p className="font-sans text-sm sm:text-base text-muted leading-relaxed">{card.shortDescription}</p>
+          {paragraphs.map((parts, i) => (
+            <p key={i} className="font-sans text-sm sm:text-base text-muted leading-relaxed">
+              {parts.map(({ text, card: target }, j) =>
+                target ? (
+                  <button
+                    key={j}
+                    type="button"
+                    onClick={() => onOpen(target.id)}
+                    className="inline text-left text-marquee underline decoration-marquee-dim underline-offset-2 hover:text-parchment cursor-pointer"
+                  >
+                    {text}
+                  </button>
+                ) : (
+                  text
+                )
+              )}
+            </p>
+          ))}
+
+          {ratingsEnabled && (
+            <FearRating rating={rating} mine={myRating} onRate={(value) => onRate(card.id, value)} />
+          )}
+
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={saved} onClick={() => onToggleSaved(card.id)} className={actionClasses}>
+              <Heart className={`w-4 h-4 ${saved ? "text-signal" : ""}`} fill={saved ? "currentColor" : "none"} />
+              {saved ? "Saved" : "Save"}
+            </button>
+            <button type="button" onClick={copyLink} className={actionClasses}>
+              <Link className="w-4 h-4" />
+              {copiedId === card.id ? "Link copied" : "Copy link"}
+            </button>
+          </div>
+
+          {related.length > 0 && (
+            <div className="border-t border-hairline pt-4">
+              <h2 className="font-mono text-[10px] text-muted tracking-widest uppercase mb-2">Connected files</h2>
+              <div className="grid grid-cols-3 gap-2">
+                {related.map((other) => (
+                  <button
+                    key={other.id}
+                    type="button"
+                    onClick={() => onOpen(other.id)}
+                    className="text-left bg-panel border border-hairline hover:border-marquee rounded-sm overflow-hidden cursor-pointer"
+                  >
+                    <span className="flex h-20 items-center justify-center bg-panel-raised">
+                      <FeedImage src={other.image} alt="" width={200} className="p-1" />
+                    </span>
+                    <span className="block px-2 py-1.5 font-mono text-[10px] text-parchment truncate">{other.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* navigation */}
           <div className="flex gap-3 mt-auto pt-6">

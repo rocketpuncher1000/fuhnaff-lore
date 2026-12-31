@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -232,6 +231,12 @@
 @layer base {
   :root {
     font-family: var(--font-sans);
+  }
+
+  /* Keeps the page from shifting when a full-screen card locks scrolling. */
+  html {
+    scrollbar-gutter: stable;
+    background-color: var(--color-void);
   }
 
   body {

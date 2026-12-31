@@ -1,69 +1,39 @@
-# React + TypeScript + Vite
+# The FNAF Lore Archive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A security-camera-styled archive of Five Nights at Freddy's characters, places, movies, books and games. React and Vite on the front, Vercel Functions and Neon Postgres behind it.
 
-Currently, two official plugins are available:
+## How the data flows
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Neon** holds the entries (`lore_entries`) and visitors' fear ratings (`lore_ratings`). The tables are in [`lib/db/schema.sql`](lib/db/schema.sql).
+- **`/api/lore`** sends every entry to the site. Vercel caches it for five minutes, so an edit in Neon can take that long to show. The longer text comes separately from `/api/lore?part=long`.
+- **`/api/ratings`** reads and saves ratings, one per browser per entry.
+- **`/api/sync`** refreshes the entries from the [FNAF Fandom wiki](https://freddy-fazbears-pizza.fandom.com) once a day. It never deletes an entry.
+- **`lib/lore/snapshot.json`** is a saved copy. It fills an empty database, and the site shows it when there is no database or the database is down.
 
-## Expanding the ESLint configuration
+## Setting up on Vercel
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. In the Vercel project, open **Storage** and add **Neon**. This sets `DATABASE_URL`.
+2. Add an environment variable named `CRON_SECRET`: 16 or more random letters and numbers. The daily wiki refresh stays off without it.
+3. Redeploy. The build creates the tables and loads the entries.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Changing the lore
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Edit rows of `lore_entries` in the Neon console.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Set `locked` to `true` on any row you edit, or the next wiki refresh will overwrite it.
+- Set `hidden` to `true` to take a card off the site.
+
+## Working on it locally
+
+```sh
+npm install
+npm run dev          # site only, using the saved copy
+npm run dev:vercel   # site and API; run `npx vercel env pull .env.local` first
+npm test
+npm run lint
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run db:setup` creates and fills the tables by hand. `npm run fetch:lore` refreshes the saved copy from the wiki.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Lore text is adapted from the Five Nights at Freddy's Wiki under CC BY-SA.

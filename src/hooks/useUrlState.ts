@@ -1,0 +1,59 @@
+import { useCallback, useEffect, useState } from "react";
+
+// The view lives in the address bar, so any card or filter can be shared and
+// the browser's Back button closes a card instead of leaving the site.
+export type View = { cat: string; game: string; q: string; sort: string; page: number; entry: string };
+
+const DEFAULTS: View = { cat: "all", game: "", q: "", sort: "", page: 1, entry: "" };
+
+function readView(): View {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    cat: params.get("cat") ?? DEFAULTS.cat,
+    game: params.get("game") ?? "",
+    q: params.get("q") ?? "",
+    sort: params.get("sort") ?? "",
+    page: Math.max(1, Math.floor(Number(params.get("page"))) || 1),
+    entry: params.get("entry") ?? "",
+  };
+}
+
+function toUrl(view: View): string {
+  const params = new URLSearchParams();
+  for (const key of Object.keys(DEFAULTS) as (keyof View)[]) {
+    if (view[key] !== DEFAULTS[key]) params.set(key, String(view[key]));
+  }
+  // Slashes are legal in a query string; keep entry ids readable.
+  const query = params.toString().replaceAll("%2F", "/");
+  return window.location.pathname + (query ? `?${query}` : "");
+}
+
+// How many history steps were taken since the grid was last on screen.
+const depth = () => (window.history.state?.depth as number | undefined) ?? 0;
+
+export function useUrlState() {
+  const [view, setView] = useState(readView);
+
+  useEffect(() => {
+    const onPopState = () => setView(readView());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const apply = useCallback((patch: Partial<View>, push: boolean) => {
+    const next = { ...readView(), ...patch };
+    if (push) window.history.pushState({ depth: depth() + 1 }, "", toUrl(next));
+    else window.history.replaceState({ depth: next.entry ? depth() : 0 }, "", toUrl(next));
+    setView(next);
+  }, []);
+
+  const setFilters = useCallback((patch: Partial<View>) => apply({ page: 1, ...patch }, false), [apply]);
+  const openEntry = useCallback((id: string) => apply({ entry: id }, true), [apply]);
+  const swapEntry = useCallback((id: string) => apply({ entry: id }, false), [apply]);
+  const closeEntry = useCallback(() => {
+    if (depth() > 0) window.history.go(-depth());
+    else apply({ entry: "" }, false); // arrived on a shared link
+  }, [apply]);
+
+  return { view, setFilters, openEntry, swapEntry, closeEntry };
+}

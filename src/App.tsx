@@ -1,175 +1,234 @@
-import { useState, useEffect, useMemo } from "react";
-import { characters as fallbackCharacters } from "./data/characters";
-import { places as fallbackPlaces } from "./data/places";
-import { movies as fallbackMovies } from "./data/movies";
-import { books as fallbackBooks } from "./data/books";
-import { games as fallbackGames } from "./data/games";
-import type { BookData, CharacterData, GameData, LoreCardData, MovieData, PlaceData } from "./types/lore";
-import HeaderMenu from "./components/HeaderMenu";
-import CardGrid from "./components/CardGrid";
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import CardFullView from "./components/CardFullView";
-import Pagination from "./components/Pagination";
+import CardGrid from "./components/CardGrid";
 import Footer from "./components/Footer";
+import HeaderMenu from "./components/HeaderMenu";
+import Pagination from "./components/Pagination";
+import { useRatings } from "./hooks/useRatings";
+import { useStored } from "./hooks/useStored";
+import { useUrlState } from "./hooks/useUrlState";
+import { addLongText, buildIndex, fetchLore, gamesIn } from "./lib/lore";
+import type { LoreCardData } from "./types/lore";
 
-const categoryOptions = ["characters", "places", "movies", "books", "games"];
+const NightShift = lazy(() => import("./components/NightShift"));
 
-type LoreResponse = {
-  characters: CharacterData[];
-  places: PlaceData[];
-  movies: MovieData[];
-  books: BookData[];
-  games: GameData[];
-};
+const CATEGORY_TABS = [
+  { value: "all", label: "All" },
+  { value: "character", label: "Characters" },
+  { value: "place", label: "Places" },
+  { value: "movie", label: "Movies" },
+  { value: "book", label: "Books" },
+  { value: "game", label: "Games" },
+  { value: "saved", label: "Saved" },
+];
 
-function App() {
-  // Bundled data (from src/data) is the fallback: it's what `vite dev` shows
-  // without `vercel dev`, and what stays on screen if /api/lore ever fails.
-  const [characters, setCharacters] = useState<CharacterData[]>(fallbackCharacters);
-  const [places, setPlaces] = useState<PlaceData[]>(fallbackPlaces);
-  const [movies, setMovies] = useState<MovieData[]>(fallbackMovies);
-  const [books, setBooks] = useState<BookData[]>(fallbackBooks);
-  const [games, setGames] = useState<GameData[]>(fallbackGames);
+const ITEMS_PER_PAGE = 20;
+const NO_CARDS: LoreCardData[] = [];
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/lore")
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data: LoreResponse) => {
-        if (cancelled) return;
-        setCharacters(data.characters);
-        setPlaces(data.places);
-        setMovies(data.movies);
-        setBooks(data.books);
-        setGames(data.games);
-      })
-      .catch((err) => {
-        console.warn("Falling back to bundled lore data:", err);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const categoryMap: Record<string, LoreCardData[]> = useMemo(
-    () => ({ characters, places, movies, books, games }),
-    [characters, places, movies, books, games]
-  );
-
-  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
-    return localStorage.getItem("selectedCategory") || "characters";
-  });
-
-  useEffect(() => {
-    localStorage.setItem("selectedCategory", selectedCategory);
-  }, [selectedCategory]);
-
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedGame, setSelectedGame] = useState("");
-
-  const categoryCards = useMemo(() => categoryMap[selectedCategory] || [], [categoryMap, selectedCategory]);
-
-  // Which games show up as filter options depends on what's actually tagged
-  // in the currently viewed category (movies/books/games don't carry
-  // appearsIn today, so that dropdown naturally stays empty for them).
-  const gameOptions = useMemo(() => {
-    const set = new Set<string>();
-    for (const card of categoryCards) {
-      for (const game of card.appearsIn ?? []) set.add(game);
-    }
-    return [...set].sort();
-  }, [categoryCards]);
-
-  const filteredCards = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return categoryCards.filter((card) => {
-      const matchesQuery =
-        !query || card.name.toLowerCase().includes(query) || card.shortDescription.toLowerCase().includes(query);
-      const matchesGame = !selectedGame || (card.appearsIn ?? []).includes(selectedGame);
-      return matchesQuery && matchesGame;
-    });
-  }, [categoryCards, searchQuery, selectedGame]);
-
-  const [currentPage, setCurrentPage] = useState(1);
-  useEffect(() => setCurrentPage(1), [selectedCategory, searchQuery, selectedGame]);
-
-  const itemsPerPage = 16;
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedCards = filteredCards.slice(startIndex, startIndex + itemsPerPage);
-  const totalPages = Math.ceil(filteredCards.length / itemsPerPage);
-
-  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
-  const isModalOpen = selectedCardIndex !== null;
-
-  const [crtEnabled, setCrtEnabled] = useState<boolean>(() => localStorage.getItem("crtEnabled") === "true");
-  useEffect(() => {
-    localStorage.setItem("crtEnabled", String(crtEnabled));
-  }, [crtEnabled]);
-
-  // Rare, brief "signal interference" — like a monitor hiccupping, not a
-  // constant tic. Skipped entirely for reduced-motion users rather than
-  // just relying on the CSS override, so no timers churn for nothing.
-  const [ambientGlitch, setAmbientGlitch] = useState(false);
+// Rare, brief "signal interference" — like a monitor hiccupping, not a
+// constant tic. Skipped entirely for reduced-motion users rather than
+// just relying on the CSS override, so no timers churn for nothing.
+function useAmbientGlitch() {
+  const [glitching, setGlitching] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timeoutId: number;
     function scheduleNext() {
       const delay = 25000 + Math.random() * 35000; // 25-60s
       timeoutId = window.setTimeout(() => {
-        setAmbientGlitch(true);
-        window.setTimeout(() => setAmbientGlitch(false), 450);
+        setGlitching(true);
+        window.setTimeout(() => setGlitching(false), 450);
         scheduleNext();
       }, delay);
     }
     scheduleNext();
     return () => window.clearTimeout(timeoutId);
   }, []);
+  return glitching;
+}
+
+function App() {
+  const [loaded, setLoaded] = useState<LoreCardData[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  useEffect(() => {
+    fetchLore().then(
+      (entries) => {
+        setLoaded(entries);
+        // Without the long text, cards keep showing their short one.
+        addLongText(entries).then(setLoaded, (err) => console.warn("Long text didn't load:", err));
+      },
+      (err) => {
+        console.error(err);
+        setLoadFailed(true);
+      }
+    );
+  }, []);
+  const cards = loaded ?? NO_CARDS;
+
+  const { view, setFilters, openEntry, swapEntry, closeEntry } = useUrlState();
+  const { enabled: ratingsEnabled, ratings, mine, rate } = useRatings();
+  const [savedList, setSavedList] = useStored<string[]>("savedEntries", []);
+  const [crtEnabled, setCrtEnabled] = useStored("crtEnabled", false);
+  const [quizOpen, setQuizOpen] = useState(false);
+  const ambientGlitch = useAmbientGlitch();
+
+  const savedIds = useMemo(() => new Set(savedList), [savedList]);
+  const toggleSaved = useCallback(
+    (id: string) => setSavedList((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id])),
+    [setSavedList]
+  );
+
+  const index = useMemo(() => buildIndex(cards), [cards]);
+  const gameOptions = useMemo(() => gamesIn(cards), [cards]);
+
+  // Search and game apply to every tab, so each tab can show how many
+  // matches it holds.
+  const query = useDeferredValue(view.q).trim().toLowerCase();
+  const matches = useMemo(
+    () =>
+      cards.filter(
+        (card) =>
+          (!view.game || card.appearsIn.includes(view.game)) &&
+          (!query || card.name.toLowerCase().includes(query) || card.shortDescription.toLowerCase().includes(query))
+      ),
+    [cards, view.game, query]
+  );
+
+  const inTab = useCallback(
+    (tab: string) => (card: LoreCardData) =>
+      tab === "all" || (tab === "saved" ? savedIds.has(card.id) : card.category === tab),
+    [savedIds]
+  );
+  const tabs = CATEGORY_TABS.map((tab) => ({ ...tab, count: matches.filter(inTab(tab.value)).length }));
+
+  const visible = useMemo(() => {
+    const list = matches.filter(inTab(view.cat));
+    if (view.sort === "name") return list.sort((a, b) => a.name.localeCompare(b.name));
+    if (view.sort === "fear") {
+      const score = (card: LoreCardData) => ratings[card.id]?.average ?? 0;
+      const votes = (card: LoreCardData) => ratings[card.id]?.votes ?? 0;
+      return list.sort((a, b) => score(b) - score(a) || votes(b) - votes(a));
+    }
+    // A name match beats a mention somewhere in the text.
+    if (query) {
+      const inName = (card: LoreCardData) => Number(card.name.toLowerCase().includes(query));
+      return list.sort((a, b) => inName(b) - inName(a));
+    }
+    return list;
+  }, [matches, inTab, view.cat, view.sort, ratings, query]);
+
+  const totalPages = Math.max(1, Math.ceil(visible.length / ITEMS_PER_PAGE));
+  const page = Math.min(view.page, totalPages);
+  const pageCards = visible.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
+  const goToPage = (n: number) => {
+    setFilters({ page: n });
+    window.scrollTo({ top: 0 });
+  };
+
+  // Previous/next walks the list on screen, or the entry's own category when
+  // it was reached by a link from outside that list.
+  const openCard = index.byId.get(view.entry);
+  const siblings = useMemo(() => {
+    if (!openCard || visible.includes(openCard)) return visible;
+    return cards.filter((c) => c.category === openCard.category);
+  }, [openCard, visible, cards]);
+  const position = openCard ? siblings.indexOf(openCard) : -1;
+
+  useEffect(() => {
+    document.title = openCard ? `${openCard.name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
+  }, [openCard]);
+
+  const quizCharacters = useMemo(() => cards.filter((c) => c.category === "character" && c.image), [cards]);
+  const closeQuiz = useCallback(() => setQuizOpen(false), []);
+
+  let emptyMessage = "Nothing on this feed. Try another search or game.";
+  if (loadFailed) emptyMessage = "The archive didn't load. Check your connection and refresh the page.";
+  else if (view.cat === "saved" && savedList.length === 0) emptyMessage = "Tap the heart on a card to save it here.";
 
   return (
-    <div
-      className={`relative isolate w-full min-h-screen bg-void scanlines ${crtEnabled ? "crt-mode" : ""} ${
-        ambientGlitch ? "ambient-glitching" : ""
-      }`}
-    >
-      {/* header menu */}
-      <HeaderMenu
-        selectedCategory={selectedCategory}
-        setSelectedCategory={setSelectedCategory}
-        options={categoryOptions}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        selectedGame={selectedGame}
-        setSelectedGame={setSelectedGame}
-        gameOptions={gameOptions}
-        crtEnabled={crtEnabled}
-        setCrtEnabled={setCrtEnabled}
-      />
+    <>
+      <div
+        className={`relative isolate w-full min-h-screen bg-void scanlines ${crtEnabled ? "crt-mode" : ""} ${
+          ambientGlitch ? "ambient-glitching" : ""
+        }`}
+      >
+        <HeaderMenu
+          tabs={tabs}
+          category={view.cat}
+          onCategory={(cat) => setFilters({ cat })}
+          searchQuery={view.q}
+          onSearch={(q) => setFilters({ q })}
+          game={view.game}
+          onGame={(game) => setFilters({ game })}
+          gameOptions={gameOptions}
+          sort={view.sort}
+          onSort={(sort) => setFilters({ sort })}
+          canSortByFear={ratingsEnabled}
+          onShuffle={() => openEntry(cards[Math.floor(Math.random() * cards.length)].id)}
+          onNightShift={() => setQuizOpen(true)}
+          ready={cards.length > 0}
+          crtEnabled={crtEnabled}
+          setCrtEnabled={setCrtEnabled}
+        />
 
-      {/* card grid */}
-      <CardGrid cards={paginatedCards} onCardClick={(index) => setSelectedCardIndex(startIndex + index)} />
+        <main>
+          <CardGrid
+            cards={loaded || loadFailed ? pageCards : null}
+            savedIds={savedIds}
+            ratings={ratings}
+            emptyMessage={emptyMessage}
+            onOpen={openEntry}
+            onToggleSaved={toggleSaved}
+          />
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              onPrev={() => goToPage(page - 1)}
+              onNext={() => goToPage(page + 1)}
+            />
+          )}
+        </main>
 
-      {isModalOpen && selectedCardIndex !== null && (
+        <Footer />
+      </div>
+
+      {/* Outside the wrapper above: its CRT/glitch filters would otherwise pin
+          these to the page instead of the screen. */}
+      {openCard && (
         <CardFullView
-          card={filteredCards[selectedCardIndex]}
-          onClose={() => setSelectedCardIndex(null)}
-          onPrev={() => setSelectedCardIndex((i) => (i !== null ? i - 1 : i))}
-          onNext={() => setSelectedCardIndex((i) => (i !== null ? i + 1 : i))}
-          isFirst={selectedCardIndex === 0}
-          isLast={selectedCardIndex === filteredCards.length - 1}
+          card={openCard}
+          index={index}
+          saved={savedIds.has(openCard.id)}
+          onToggleSaved={toggleSaved}
+          onOpen={openEntry}
+          onPickGame={(game) => setFilters({ cat: "all", game, q: "", entry: "" })}
+          ratingsEnabled={ratingsEnabled}
+          rating={ratings[openCard.id]}
+          myRating={mine[openCard.id]}
+          onRate={rate}
+          onClose={closeEntry}
+          onPrev={() => swapEntry(siblings[position - 1].id)}
+          onNext={() => swapEntry(siblings[position + 1].id)}
+          isFirst={position <= 0}
+          isLast={position === siblings.length - 1}
           crtEnabled={crtEnabled}
         />
       )}
 
-      {/* pagination */}
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
-        onNext={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-      />
-
-      {/* footer */}
-      <Footer />
-    </div>
+      {quizOpen && (
+        <Suspense fallback={null}>
+          <NightShift
+            characters={quizCharacters}
+            onClose={closeQuiz}
+            onOpen={(id) => {
+              closeQuiz();
+              openEntry(id);
+            }}
+          />
+        </Suspense>
+      )}
+    </>
   );
 }
 
