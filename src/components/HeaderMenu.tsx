@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Moon, Shuffle, Tv } from "lucide-react";
+import { Moon, Search, Shuffle, Tv } from "lucide-react";
+import ClearanceBadge from "./ClearanceBadge";
 
 export type Tab = { value: string; label: string; count: number };
 
@@ -36,7 +37,7 @@ function Clock() {
 }
 
 const selectClasses =
-  "appearance-none bg-panel-raised text-parchment font-mono text-xs tracking-wide uppercase px-3 py-2 pr-7 rounded-sm border border-hairline focus:outline-none focus:border-marquee cursor-pointer";
+  "appearance-none bg-paper text-ink font-mono text-xs tracking-wide uppercase px-3 py-2 pr-7 rounded-[2px] border border-ink/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink cursor-pointer";
 
 const iconButton =
   "flex items-center gap-2 p-1.5 rounded-sm border border-hairline text-muted hover:text-parchment hover:border-marquee-dim transition-colors cursor-pointer disabled:opacity-40 font-mono text-xs";
@@ -53,12 +54,12 @@ function Select({ label, value, onChange, options }: SelectProps) {
     <div className="relative flex items-center">
       <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={selectClasses}>
         {options.map(([optionValue, text]) => (
-          <option key={optionValue} value={optionValue} className="bg-panel text-parchment normal-case">
+          <option key={optionValue} value={optionValue} className="bg-paper text-ink normal-case">
             {text}
           </option>
         ))}
       </select>
-      <span className="pointer-events-none absolute right-2 text-marquee text-[10px]">▾</span>
+      <span className="pointer-events-none absolute right-2 text-ink text-[10px]">▾</span>
     </div>
   );
 }
@@ -69,33 +70,34 @@ export default function HeaderMenu(props: HeaderMenuProps) {
     ["", "by release"],
     ["name", "A to Z"],
   ];
-  if (props.canSortByFear) sortOptions.push(["fear", "most feared"]);
+  if (props.canSortByFear) sortOptions.push(["fear", "highest threat"]);
 
   return (
     <header className="w-full sm:sticky top-0 z-20">
-      {/* monitor bezel */}
-      <div className="bg-panel border-b border-hairline px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-signal animate-rec-pulse" />
-          </span>
-          <span className="hidden sm:block font-mono text-[10px] text-signal tracking-widest shrink-0">REC</span>
-          <h1 className="font-display text-2xl sm:text-4xl tracking-wide text-parchment truncate">
-            THE FNAF LORE ARCHIVE
-          </h1>
+      {/* corporate letterhead */}
+      <div className="bg-panel border-b border-hairline px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0">
+          <p className="font-mono text-[9px] sm:text-[10px] text-marquee tracking-[0.25em] uppercase flex items-center gap-2">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-signal animate-rec-pulse" />
+            </span>
+            Fazbear Entertainment, Inc. · Corporate archive
+          </p>
+          <h1 className="font-display text-2xl sm:text-4xl text-parchment truncate mt-0.5">The FNAF Lore Archive</h1>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <ClearanceBadge />
           <Clock />
           <button type="button" onClick={props.onNightShift} disabled={!ready} className={iconButton}>
             <Moon className="w-4 h-4" />
-            <span className="sr-only sm:not-sr-only">Night shift quiz</span>
+            <span className="sr-only lg:not-sr-only">Night shift quiz</span>
           </button>
           <button
             type="button"
             onClick={props.onShuffle}
             disabled={!ready}
-            aria-label="Open a random card"
-            title="Open a random card"
+            aria-label="Pull a random file"
+            title="Pull a random file"
             className={iconButton}
           >
             <Shuffle className="w-4 h-4" />
@@ -104,52 +106,50 @@ export default function HeaderMenu(props: HeaderMenuProps) {
             type="button"
             onClick={() => props.setCrtEnabled(!crtEnabled)}
             aria-pressed={crtEnabled}
-            aria-label="Toggle CRT display effect"
-            title="Toggle CRT display effect"
-            className={`${iconButton} ${crtEnabled ? "border-marquee text-marquee bg-marquee/10" : ""}`}
+            aria-label="View through the security monitor"
+            title="View through the security monitor"
+            className={`${iconButton} ${crtEnabled ? "border-crt text-crt bg-crt/10" : ""}`}
           >
             <Tv className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* camera-switcher controls */}
-      <div className="w-full bg-panel-raised border-b border-hairline py-2.5 px-4 sm:px-8 flex flex-wrap items-center gap-3">
-        <nav aria-label="Categories" className="flex flex-wrap gap-1">
+      {/* filing cabinet: folder tabs over the open drawer */}
+      <div className="bg-panel px-2 sm:px-8 pt-3">
+        <nav aria-label="File sections" className="flex gap-0.5 overflow-x-auto scrollbar-none -mb-px">
           {tabs.map((tab) => (
             <button
               key={tab.value}
               type="button"
               aria-pressed={tab.value === category}
               onClick={() => props.onCategory(tab.value)}
-              className={`font-mono text-xs px-2.5 py-2 rounded-sm border cursor-pointer transition-colors ${
-                tab.value === category
-                  ? "bg-marquee text-void border-marquee"
-                  : "text-muted border-hairline hover:text-parchment hover:border-marquee-dim"
-              }`}
+              className="folder-tab"
             >
-              {tab.label} {ready && <span className="tabular-nums opacity-75">{tab.count}</span>}
+              {tab.label}
+              {ready && <span className="tabular-nums opacity-60 ml-1.5">{tab.count}</span>}
             </button>
           ))}
         </nav>
-
+      </div>
+      <div className="folder-drawer w-full py-2.5 px-4 sm:px-8 flex flex-wrap items-center gap-3">
         <Select
           label="Filter by game"
           value={game}
           onChange={props.onGame}
           options={[["", "all games"], ...gameOptions.map((g): [string, string] => [g, g])]}
         />
-        <Select label="Sort cards" value={sort} onChange={props.onSort} options={sortOptions} />
+        <Select label="Sort files" value={sort} onChange={props.onSort} options={sortOptions} />
 
         <div className="relative flex items-center flex-1 min-w-[140px] max-w-xs">
-          <span className="absolute left-3 font-mono text-xs text-muted">$</span>
+          <Search aria-hidden="true" className="absolute left-2.5 w-3.5 h-3.5 text-ink/60" />
           <input
             type="search"
             aria-label="Search the archive"
             value={props.searchQuery}
             onChange={(e) => props.onSearch(e.target.value)}
-            placeholder="search feed_"
-            className="w-full bg-panel text-parchment font-mono text-xs pl-6 pr-3 py-2 rounded-sm border border-hairline placeholder:text-muted focus:outline-none focus:border-marquee"
+            placeholder="search the files"
+            className="w-full bg-paper text-ink font-mono text-xs pl-8 pr-3 py-2 rounded-[2px] border border-ink/25 placeholder:text-ink/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           />
         </div>
       </div>

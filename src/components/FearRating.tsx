@@ -14,7 +14,7 @@ export default function FearRating({ rating, mine = 0, onRate }: Props) {
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="font-mono text-[10px] text-muted tracking-widest uppercase">Fear level</span>
+      <span className="font-mono text-[10px] text-ink-soft tracking-widest uppercase">Fear level</span>
       <div className="flex">
         {[1, 2, 3, 4, 5].map((value) => (
           <button
@@ -25,14 +25,14 @@ export default function FearRating({ rating, mine = 0, onRate }: Props) {
             aria-pressed={mine === value}
             aria-label={`Rate ${value} out of 5`}
             className={`p-1 cursor-pointer transition-colors ${
-              value <= mine ? "text-signal" : "text-muted hover:text-marquee"
+              value <= mine ? "text-stamp" : "text-ink/45 hover:text-ink"
             }`}
           >
             <Skull className="w-5 h-5" />
           </button>
         ))}
       </div>
-      <span className="font-mono text-xs text-muted" aria-live="polite">
+      <span className="font-mono text-xs text-ink-soft" aria-live="polite">
         {status === "failed"
           ? "Couldn't save your rating. Try again."
           : rating
