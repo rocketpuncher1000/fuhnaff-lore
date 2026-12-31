@@ -1,0 +1,3576 @@
+[
+ {
+  "id": "character/bonnie-the-rabbit",
+  "name": "Bonnie the Rabbit",
+  "category": "character",
+  "game": "FNaF 1",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 1",
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Secret of the Mimic",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/2a/ClassicBonnie_Infobox.png/revision/latest?cb=20260105073447",
+  "shortDescription": "Bonnie the Rabbit is one of the four original animatronics of Freddy Fazbear's Pizza and a major antagonist in the Five Nights at Freddy's series."
+ },
+ {
+  "id": "character/chica-the-chicken",
+  "name": "Chica the Chicken",
+  "category": "character",
+  "game": "FNaF 1",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 1",
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Secret of the Mimic",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/10/ClassicChica_Infobox.png/revision/latest?cb=20260510031724",
+  "shortDescription": "Chica the Chicken is one of the four original animatronics of Freddy Fazbear's Pizza and a major antagonist in the Five Nights at Freddy's series."
+ },
+ {
+  "id": "character/endo-01",
+  "name": "Endo-01",
+  "category": "character",
+  "game": "FNaF 1",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 1",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3b/FNaFAR_Endo-01_Stalk1.png/revision/latest?cb=20240107130204",
+  "shortDescription": "Endo-01 is an endoskeleton who is designed as an inner robot \"skeleton\" used inside of the four original animatronics' suits in Freddy Fazbear's Pizza. It first appears as an extra suitless endoskeleton in Five Nights at Freddy's."
+ },
+ {
+  "id": "character/foxy-the-pirate",
+  "name": "Foxy the Pirate",
+  "category": "character",
+  "game": "FNaF 1",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 1",
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Secret of the Mimic",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/a2/ClassicFoxy_Infobox.png/revision/latest?cb=20260105105541",
+  "shortDescription": "Foxy the Pirate is one of the four original animatronics of Freddy Fazbear's Pizza and a major antagonist in the Five Nights at Freddy's series."
+ },
+ {
+  "id": "character/freddy-fazbear",
+  "name": "Freddy Fazbear",
+  "category": "character",
+  "game": "FNaF 1",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 1",
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Secret of the Mimic",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b5/Freddy_Fazbear_Render.png/revision/latest?cb=20251105172837",
+  "shortDescription": "Freddy Fazbear is the titular antagonist of the Five Nights at Freddy's series and the main of the four original animatronics of Freddy Fazbear's Pizza."
+ },
+ {
+  "id": "character/golden-freddy",
+  "name": "Golden Freddy",
+  "category": "character",
+  "game": "FNaF 1",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 1",
+   "FNaF 2",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/99/YellowBear.png/revision/latest?cb=20160508161323",
+  "shortDescription": "Golden Freddy, previously known by the filename, Yellow Bear, is a mysterious and ghost-like entity who takes on the form of a yellow animatronic bear. He plays a prominent role in the Five Nights at Freddy's series, although his origins are cryptic and unknown."
+ },
+ {
+  "id": "character/balloon-boy-bb",
+  "name": "Balloon Boy (BB)",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/ef/12e.png/revision/latest?cb=20190407003108",
+  "shortDescription": "Balloon Boy, often abbreviated to BB, is a Toy animatronic and secondary antagonist in the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 2. He serves as the balloon vendor of the newly refurbished Freddy Fazbear's Pizza of 1987."
+ },
+ {
+  "id": "character/endo-02",
+  "name": "Endo-02",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e6/E0CA2759-4875-4D4C-A559-990401C9432E.png/revision/latest?cb=20200309221809",
+  "shortDescription": "Endo-02 is an endoskeleton designed for the withered animatronics presumably around since 1983, and some toy animatronics of the newly refurnished Freddy Fazbear's Pizza of 1987. Five Nights at Freddy's 2 marked the extra suitless endoskeleton's debut."
+ },
+ {
+  "id": "character/jj",
+  "name": "JJ",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0b/JJ_UCN.png/revision/latest?cb=20190407003525",
+  "shortDescription": "JJ, also known as JayJay in full, is one of the Toy animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 2 as an Easter egg. She is a different-colored counterpart of Balloon Boy with unknown whereabouts."
+ },
+ {
+  "id": "character/mangle",
+  "name": "Mangle",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d0/Mangle-Infobox.png/revision/latest?cb=20260512011009",
+  "shortDescription": "Mangle, commonly referred to as Funtime Foxy while repaired, is a major antagonist and one of the Toy animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 2. They're Foxy's redesigned counterpart from the past and an improved replacement (despite being heavily damaged) of Foxy's pre-rebuilt incarnation Withered Foxy, serving as the building toy of the newly refurbished Freddy Fazbear's Pizza of 1987."
+ },
+ {
+  "id": "character/the-puppet",
+  "name": "The Puppet",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/89/ThePuppetFullBody.png/revision/latest?cb=20160529091041",
+  "shortDescription": "The Puppet, also referred to as the Marionette, is a Toy animatronic puppet, a major antagonist and one of the main characters in the Five Nights at Freddy's series. He first appeared in Five Nights at Freddy's 2, but minigames from the second game and afterwards show the Puppet's tragic and heroic side. He possibly serves as the prize vendor of the newly refurbished Freddy Fazbear's Pizza of 1987, although it's implied that it was originally from the original Freddy Fazbear's Pizza prior to the one opened in 1987."
+ },
+ {
+  "id": "character/rwqfsfasxc",
+  "name": "RWQFSFASXC",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "FNaF 3",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8b/ShadowBonnie_UCN.png/revision/latest?cb=20180630193149",
+  "shortDescription": "RWQFSFASXC, also known as Shadow Bonnie or RXQ for short, is a mysterious shadow counterpart of Toy Bonnie from the Five Nights at Freddy's series. He first appeared in Five Nights at Freddy's 2."
+ },
+ {
+  "id": "character/shadow-freddy",
+  "name": "Shadow Freddy",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "FNaF 2",
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4a/ShadowFreddy.png/revision/latest?cb=20251125071108",
+  "shortDescription": "Shadow Freddy is a mysterious shadow variant of Freddy Fazbear that appears in the Five Nights at Freddy's series, first debuting in Five Nights at Freddy's 2. His origin is unclear, and his appearances are generally limited to Easter eggs."
+ },
+ {
+  "id": "character/toy-bonnie",
+  "name": "Toy Bonnie",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d1/Toy_Bonnie_OfficialRender.png/revision/latest?cb=20251228024601",
+  "shortDescription": "Toy Bonnie is a major antagonist and one of the Toy animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 2. He is Bonnie's redesigned counterpart from the past and an improved replacement of Bonnie's pre-rebuilt incarnation Withered Bonnie, serving as the guitarist of the newly refurbished Freddy Fazbear's Pizza of 1987."
+ },
+ {
+  "id": "character/toy-chica",
+  "name": "Toy Chica",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/77/Toy_Chica_OfficialRender.png/revision/latest?cb=20260512012407",
+  "shortDescription": "Toy Chica is a major antagonist and one of the toy animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 2. She is Chica's redesigned counterpart from the past and an improved replacement of Chica's pre-rebuilt incarnation Withered Chica, serving as the backup singer of the newly refurbished Freddy Fazbear's Pizza of 1987."
+ },
+ {
+  "id": "character/toy-freddy",
+  "name": "Toy Freddy",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/21/Toy_Freddy_OfficialRender.png/revision/latest?cb=20251228054725",
+  "shortDescription": "Toy Freddy is a major antagonist and one of the toy animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 2. He is Freddy Fazbear's redesigned counterpart from the past and an improved replacement of Freddy's pre-rebuilt incarnation Withered Freddy, serving as the mascot of the newly refurbished Freddy Fazbear's Pizza of 1987."
+ },
+ {
+  "id": "character/fredbear",
+  "name": "Fredbear",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "FNaF 4",
+   "Secret of the Mimic",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/25/Fredbear%27s_Jumpscare.png/revision/latest?cb=20180628152347",
+  "shortDescription": "Fredbear, also known as Freddy, is one of the two original springlock animatronics of Fredbear's Family Diner, serving as the mascot. He is the earliest iteration of Freddy Fazbear from the Five Nights at Freddy's franchise, and the first known animatronic made by Henry Emily."
+ },
+ {
+  "id": "character/phantom-balloon-boy",
+  "name": "Phantom Balloon Boy",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/34/Extra_BB.png/revision/latest?cb=20160529030450",
+  "shortDescription": "Phantom Balloon Boy (also known as Phantom BB) is one of the secondary antagonists and six phantom animatronics who first appeared in Five Nights at Freddy's 3. He is a hallucination of a burnt and damaged BB."
+ },
+ {
+  "id": "character/phantom-chica",
+  "name": "Phantom Chica",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/30/Extra_Chica.png/revision/latest?cb=20160529025426",
+  "shortDescription": "Phantom Chica is one of the secondary antagonists and six phantom animatronics who first appeared in Five Nights at Freddy's 3. She is a hallucination of a burnt and damaged Chica."
+ },
+ {
+  "id": "character/phantom-foxy",
+  "name": "Phantom Foxy",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f4/PhantomFoxyOffice.png/revision/latest?cb=20260909002006",
+  "shortDescription": "Phantom Foxy is one of the secondary antagonists and six phantom animatronics who first appeared in Five Nights at Freddy's 3. He is a hallucination of a burnt and ravaged Foxy."
+ },
+ {
+  "id": "character/phantom-freddy",
+  "name": "Phantom Freddy",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b9/Phantom_Fred_UCN.png/revision/latest?cb=20180630053428",
+  "shortDescription": "Phantom Freddy is one of the secondary antagonists and six phantom animatronics who first appeared in Five Nights at Freddy's 3. He is a damaged and burnt hallucination of Freddy Fazbear from the second game."
+ },
+ {
+  "id": "character/phantom-mangle",
+  "name": "Phantom Mangle",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/81/PhantomMangle_Infobox.png/revision/latest?cb=20260513053938",
+  "shortDescription": "Phantom Mangle is one of the secondary antagonists and six phantom animatronics who first appeared in Five Nights at Freddy's 3. It is a hallucination of a burnt and damaged Mangle."
+ },
+ {
+  "id": "character/phantom-puppet",
+  "name": "Phantom Puppet",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/18/Extra_Puppet.png/revision/latest?cb=20150304012354",
+  "shortDescription": "Phantom Puppet, also known as Phantom Marionette, is one of the secondary antagonists and six Phantom animatronics in Five Nights at Freddy's 3. It is a hallucination of a burnt and damaged Puppet."
+ },
+ {
+  "id": "character/spring-bonnie",
+  "name": "Spring Bonnie",
+  "category": "character",
+  "game": "FNaF 3",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 3",
+   "FNaF 4",
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c0/Cut_HW1_Spring_Bonnie_Render_2.png/revision/latest?cb=20260714193623",
+  "shortDescription": "Spring Bonnie, occasionally spelled Springbonnie, was the earliest iteration of Bonnie and was a springlock entertainer at Fredbear's Family Diner, along with the diner's mascot Fredbear, and was one of the first animatronics created by Henry Emily. They made their debut in Five Nights at Freddy's 3."
+ },
+ {
+  "id": "character/william-afton",
+  "name": "William Afton",
+  "category": "character",
+  "game": "FNaF 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "FNaF 2",
+   "FNaF 3",
+   "FNaF 4",
+   "Help Wanted 2",
+   "Help Wanted",
+   "Security Breach",
+   "AR: Special Delivery",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/71/Purple_man.png/revision/latest?cb=20150723044740",
+  "shortDescription": "William Afton was the main antagonist of the Five Nights at Freddy's Scott Games series."
+ },
+ {
+  "id": "character/jack-o-bonnie",
+  "name": "Jack-O-Bonnie",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "AR: Special Delivery"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4a/Jack-O-Bonnie.png/revision/latest?cb=20151031171434",
+  "shortDescription": "Jack-O-Bonnie is a Halloween/Nightmare animatronic and a major antagonist of the Five Nights at Freddy's series, first appearing in the Halloween Update. He is a Halloween-themed reskinned variant of Nightmare Bonnie who first appeared in Five Nights at Freddy's 4 where he replaced his original counterpart for the Halloween Edition."
+ },
+ {
+  "id": "character/jack-o-chica",
+  "name": "Jack-O-Chica",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f0/Jack-O-Chica.png/revision/latest?cb=20151031171216",
+  "shortDescription": "Jack-O-Chica is a Halloween/Nightmare animatronic and a major antagonist of the Five Nights at Freddy's series, first appearing in the Halloween Update. She is a Halloween-themed reskinned variant of Nightmare Chica who first appeared in Five Nights at Freddy's 4 where she replaced her original counterpart for the Halloween Edition."
+ },
+ {
+  "id": "character/nightmare",
+  "name": "Nightmare",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/70/Nightmare_animatronic.png/revision/latest?cb=20150728050511",
+  "shortDescription": "Nightmare is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 4 as the game's final antagonist. He is a recolored and slightly translucent version of Nightmare Fredbear."
+ },
+ {
+  "id": "character/nightmare-balloon-boy",
+  "name": "Nightmare Balloon Boy",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/42/NightmareBB.png/revision/latest?cb=20240918153451",
+  "shortDescription": "Nightmare Balloon Boy is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, first appearing in the Halloween Update expansion (both Standard and Halloween Edition) for Five Nights at Freddy's 4, where he is featured in his minigame known as \"Fun with Balloon Boy\" and functions very similar to Plushtrap. It is confirmed that he has an impact on the lore; whether his role is important or not is still yet to be determined. He is a nightmarish version of Balloon Boy."
+ },
+ {
+  "id": "character/nightmare-bonnie",
+  "name": "Nightmare Bonnie",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/08/Nightmare_Bonnie.png/revision/latest?cb=20150728050150",
+  "shortDescription": "Nightmare Bonnie is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 4. He is a nightmarish variant of Bonnie the Rabbit."
+ },
+ {
+  "id": "character/nightmare-chica",
+  "name": "Nightmare Chica",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/57/Nightmare_Chica.png/revision/latest?cb=20150728050219",
+  "shortDescription": "Nightmare Chica is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 4. She is a nightmarish variant of Chica the Chicken."
+ },
+ {
+  "id": "character/nightmare-foxy",
+  "name": "Nightmare Foxy",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/32/Nightmare_Foxy.png/revision/latest?cb=20150728050250",
+  "shortDescription": "Nightmare Foxy is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, who first appeared in Five Nights at Freddy's 4. He is a nightmarish variant of Foxy the Pirate."
+ },
+ {
+  "id": "character/nightmare-fredbear",
+  "name": "Nightmare Fredbear",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f5/Nightmare_Fredbear.png/revision/latest?cb=20150728050327",
+  "shortDescription": "Nightmare Fredbear is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 4 as the main antagonist. He is a nightmarish variant of Fredbear, who is the mascot of the old Fredbear's Family Diner."
+ },
+ {
+  "id": "character/nightmare-freddy",
+  "name": "Nightmare Freddy",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/61/Nightmare_Freddy.png/revision/latest?cb=20150728050109",
+  "shortDescription": "Nightmare Freddy is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, who first appeared in Five Nights at Freddy's 4. He is a nightmarish variant of Freddy Fazbear."
+ },
+ {
+  "id": "character/nightmare-mangle",
+  "name": "Nightmare Mangle",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/35/NightmareMangle.png/revision/latest?cb=20151031171514",
+  "shortDescription": "Nightmare Mangle is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, who first appeared in the Halloween Update of Five Nights at Freddy's 4, where it replaces Nightmare Foxy. It is a nightmarish version of the Mangle."
+ },
+ {
+  "id": "character/nightmarionne",
+  "name": "Nightmarionne",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1f/Nightmarrionette.png/revision/latest?cb=20180326014101",
+  "shortDescription": "Nightmarionne, commonly referred to as Nightmare Puppet and Nightmarionette, is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, who first appeared in the Halloween Update of Five Nights at Freddy's 4, where he replaces Nightmare and thus shares the same behavior. He is a nightmarish version of the Marionette."
+ },
+ {
+  "id": "character/plushtrap",
+  "name": "Plushtrap",
+  "category": "character",
+  "game": "FNaF 4",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/96/Plushtrap_extras.png/revision/latest?cb=20150728050635",
+  "shortDescription": "Plushtrap is a major antagonist and one of the nightmare animatronics of the Five Nights at Freddy's series, first appearing in Five Nights at Freddy's 4. He is a \"nightmarish\" variant of a Spring Bonnie plush toy. He first appeared in Five Nights at Freddy's 4 as the first antagonist of his own minigame, \"Fun with Plushtrap\", the second being Nightmare Balloon Boy, and does not make appearances elsewhere, other than the after-night minigames."
+ },
+ {
+  "id": "character/adventure-balloon-boy",
+  "name": "Adventure Balloon Boy",
+  "category": "character",
+  "game": "FNaF World",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "FNaF World"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5a/BalloonBoy_fw.gif/revision/latest?cb=20190506222347",
+  "shortDescription": "Adventure Balloon Boy, commonly referred to as Adventure BB, is an unlockable character in FNaF World and minor character in the Gravity Vortex, Lemonade Clown, and Fruit Punch Clown minigames in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/adventure-jj",
+  "name": "Adventure JJ",
+  "category": "character",
+  "game": "FNaF World",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "FNaF World"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/70/Jj_fw.gif/revision/latest?cb=20190506222433",
+  "shortDescription": "Adventure JJ, also known as Adventure JayJay in full, is an unlockable character in FNaF World and minor character in the Gravity Vortex minigame in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/candy-cadet",
+  "name": "Candy Cadet",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Security Breach",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/ad/CandyCadet.png/revision/latest?cb=20180813155517",
+  "shortDescription": "Candy Cadet is a candy-vending robot who first appeared in Freddy Fazbear's Pizzeria Simulator. He is one of the Vendor Bots."
+ },
+ {
+  "id": "character/circus-baby",
+  "name": "Circus Baby",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/85/Circus_Baby_Full_Body.png/revision/latest?cb=20260328135840",
+  "shortDescription": "Circus Baby (commonly referred to as Baby) is a Funtime animatronic and the main mascot of Circus Baby's Pizza World invented by Afton Robotics, LLC, made for Fazbear Entertainment, Inc."
+ },
+ {
+  "id": "character/egg-baby",
+  "name": "Egg Baby",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/95/Eggarchive.png/revision/latest?cb=20180113181100",
+  "shortDescription": "Egg Baby is a scanner animatronic who makes minor appearances twice from the Five Nights at Freddy's series."
+ },
+ {
+  "id": "character/el-chip",
+  "name": "El Chip",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/7e/FFPS_El_Chip_Model.png/revision/latest?cb=20171209195446",
+  "shortDescription": "El Chip is a Mexican-themed animatronic and a mascot of El Chip's Fiesta Buffet, the unseen Mexican cuisine location. He first appeared in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/funtime-chica",
+  "name": "Funtime Chica",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/2d/Funtime_Chica.png/revision/latest?cb=20171209220315",
+  "shortDescription": "Funtime Chica is a Funtime animatronic who first appears in Freddy Fazbear's Pizzeria Simulator. She is a circus-themed version of Chica the Chicken. She returns in Five Nights at Freddy's: Help Wanted 2 as a major antagonist."
+ },
+ {
+  "id": "character/happy-frog",
+  "name": "Happy Frog",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c9/FFPS_Happy_Frog_Model.png/revision/latest?cb=20171209194632",
+  "shortDescription": "Happy Frog is an animatronic and a member of the Mediocre Melodies, first appearing in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/helpy",
+  "name": "Helpy",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Help Wanted",
+   "Security Breach",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e1/Helpy_merch_render_2.png/revision/latest?cb=20251225084816",
+  "shortDescription": "Helpy is Fazbear Entertainment's secondary mascot character in the Five Nights at Freddy's series, making his first appearance in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/juice-fountain-clowns",
+  "name": "Juice Fountain Clowns",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/24/LemonadeClown.png/revision/latest?cb=20190825185918",
+  "shortDescription": "The Juice Fountain Clowns, separately named Lemonade Clown and Fruit Punch Clown, are a duo of clown-like drink fountain animatronics in Freddy Fazbear's Pizzeria Simulator, being part of the Vendor Bots."
+ },
+ {
+  "id": "character/lefty",
+  "name": "Lefty",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/03/Lefty.png/revision/latest?cb=20171208232858",
+  "shortDescription": "Lure Encapsulate Fuse Transport and Extract (shortened to L.E.F.T.E.), better known as Lefty, is a rockstar animatronic who first appeared in Freddy Fazbear's Pizzeria Simulator, where the player can throw this animatronic away or try to salvage them for parts by choice. Salvaging this animatronic will net the player a base profit of $5000. However, he can also be purchased from the Rare Finds Auction catalog for $5, with a high risk of 9."
+ },
+ {
+  "id": "character/molten-freddy",
+  "name": "Molten Freddy",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cf/MoltenFreddyRender1.png/revision/latest?cb=20230208083624",
+  "shortDescription": "Molten Freddy is the remains of Ennard, with Funtime Freddy in control, along with Bon-Bon, Ballora, and Funtime Foxy also present. He first appeared in Freddy Fazbear's Pizzeria Simulator as one of the four main antagonists."
+ },
+ {
+  "id": "character/mr-hippo",
+  "name": "Mr. Hippo",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/34/FFPS_Mr._Hippo_Model.png/revision/latest?cb=20171209194633",
+  "shortDescription": "Mr. Hippo is an animatronic and a member of the Mediocre Melodies. He makes his first debut in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/music-man",
+  "name": "Music Man",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1a/FFPS_Music_Man_Model.png/revision/latest?cb=20171209195446",
+  "shortDescription": "Music Man is a cymbal-crashing funtime animatronic entertainer who first appeared in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/nedd-bear",
+  "name": "Nedd Bear",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cc/FFPS_Nedd_Bear_Model.png/revision/latest?cb=20171209194633",
+  "shortDescription": "Nedd Bear is an animatronic and a member of the Mediocre Melodies. He makes his first debut in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/orville-elephant",
+  "name": "Orville Elephant",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4f/FFPS_Orville_Elephant_Model.png/revision/latest?cb=20171209195445",
+  "shortDescription": "Orville Elephant is an animatronic and a member of the Mediocre Melodies. He makes his first debut in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/pigpatch",
+  "name": "Pigpatch",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e0/FFPS_Pigpatch_Model.png/revision/latest?cb=20171209194633",
+  "shortDescription": "Pigpatch is an animatronic and a member of the Mediocre Melodies, making his first appearance in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/prize-king",
+  "name": "Prize King",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b6/Prize_King.png/revision/latest?cb=20200408040708",
+  "shortDescription": "Prize King is a vending animatronic who only appeared in Freddy Fazbear's Pizzeria Simulator as one of the numerous catalog items. He is one of the Vendor Bots."
+ },
+ {
+  "id": "character/rockstar-bonnie",
+  "name": "Rockstar Bonnie",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/41/Rockstar_Bonnie_%28New_Guitar%29.png/revision/latest?cb=20240116224340",
+  "shortDescription": "Rockstar Bonnie is one of the rockstar animatronics and another redesigned version of the original Bonnie for the newer pizzeria, first appearing in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/rockstar-chica",
+  "name": "Rockstar Chica",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/61/FFPS_Rockstar_Chica_Model.png/revision/latest?cb=20171209045812",
+  "shortDescription": "Rockstar Chica is one of the rockstar animatronics and another redesigned version of the original Chica for the newer pizzeria, first appearing in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/rockstar-foxy",
+  "name": "Rockstar Foxy",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d7/FFPS_Rockstar_Foxy_Model.png/revision/latest?cb=20171209045812",
+  "shortDescription": "Rockstar Foxy is one of the rockstar animatronics and another redesigned version of the original Foxy for the newer pizzeria. He first appeared in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/rockstar-freddy",
+  "name": "Rockstar Freddy",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1c/FFPS_Rockstar_Freddy_Model.png/revision/latest?cb=20171209045811",
+  "shortDescription": "Rockstar Freddy is one of the rockstar animatronics and another redesigned version of the original Freddy Fazbear as well the mascot of the newer Freddy Fazbear's Pizzeria. He first appeared in Freddy Fazbear's Pizzeria Simulator as one of the many purchasable products."
+ },
+ {
+  "id": "character/security-puppet",
+  "name": "Security Puppet",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/75/Security_poopet.png/revision/latest?cb=20180113151530",
+  "shortDescription": "The Security Puppet is a \"security\"-type variant of the Puppet who made its debut in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/trash-and-the-gang",
+  "name": "Trash and the Gang",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Into the Pit",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/42/Bucket_Bob.png/revision/latest?cb=20171207202418",
+  "shortDescription": "Trash and the Gang are a series of poorly-made \"animatronics\" built from mundane everyday objects. They first appeared in Freddy Fazbear's Pizzeria Simulator."
+ },
+ {
+  "id": "character/tutorial-unit",
+  "name": "Tutorial Unit",
+  "category": "character",
+  "game": "Pizzeria Simulator",
+  "type": "animatronic",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "AR: Special Delivery"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/02/The_FNaF_Show_-_Episode_4_ft._Andy_Field_%28Hand_%26_Tutorial_Unit%29/revision/latest?cb=20190714112517",
+  "shortDescription": "Tutorial Unit is a guidance A.I.. In Freddy Fazbear's Pizzeria Simulator, he presents the player with certificates after they achieve an ending. He is also the narrator for each slideshow cutscene, such as the opening intro, explaining about Fazbear Entertainment, and new career as a manager. During the first day, he will give instructions on how to manage the restaurant. He instructs the player about how to purchase products and switching between Catalog and Blueprint mode."
+ },
+ {
+  "id": "character/ballora",
+  "name": "Ballora",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "AR: Special Delivery",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f9/Ballora_Full_Body.png/revision/latest?cb=20260328135839",
+  "shortDescription": "Ballora is a ballerina dancer Funtime animatronic and major antagonist who first appeared in Five Nights at Freddy's: Sister Location, where she entertains at her own gallery room from the west of Circus Baby's Entertainment and Rental."
+ },
+ {
+  "id": "character/bidybab",
+  "name": "Bidybab",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c4/Bidybab_FullBodyRender.png/revision/latest?cb=20260328165458",
+  "shortDescription": "The Bidybabs are a pair of small Funtime animatronics who first appeared in Five Nights at Freddy's: Sister Location. The duo are only active during Night 2 and one in the Custom Night. The duo appear on stage from the Circus Gallery with Circus Baby."
+ },
+ {
+  "id": "character/bon-bon",
+  "name": "Bon-Bon",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b0/Bon-Bon_FullBodyCrop.png/revision/latest?cb=20260328151531",
+  "shortDescription": "Bon-Bon, occasionally spelled Bon Bon, also known as Bonnie Hand Puppet, and also sometimes referred to as Bonnie by the HandUnit, is a Funtime animatronic and secondary antagonist who first appeared in Five Nights at Freddy's: Sister Location. He is a small circus-themed version of Bonnie the Rabbit. He is also one of the entertainers from the Funtime Auditorium, which is located from the east of Circus Baby's Entertainment and Rental (despite never appearing there), the others being Funtime Freddy and Funtime Foxy."
+ },
+ {
+  "id": "character/bonnet",
+  "name": "Bonnet",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d5/Bonnet-OfficialRender.png/revision/latest?cb=20200618165125",
+  "shortDescription": "Bonnet is a hand puppet-like rabbit Funtime animatronic who first appeared in the Custom Night add-on of Five Nights at Freddy's: Sister Location. Being a reskin, she uses the same model as Bon-Bon, albeit with a pink motif."
+ },
+ {
+  "id": "character/electrobab",
+  "name": "Electrobab",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5d/Electrobab_CharacterEncyclopediaRender.png/revision/latest?cb=20250623045733",
+  "shortDescription": "Electrobab is a Funtime animatronic and one of the few exclusive animatronics introduced in Five Nights at Freddy's: Sister Location via the Custom Night, being an altered version of the original Bidybab. She bears no canon relevance."
+ },
+ {
+  "id": "character/ennard",
+  "name": "Ennard",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/69/EnnardsActualFullBodyRender.png/revision/latest?cb=20251122164202",
+  "shortDescription": "Ennard is the twisted Amalgamation of the Funtime animatronics. He first appeared in Five Nights at Freddy's: Sister Location as the final antagonist."
+ },
+ {
+  "id": "character/female-computer-voice",
+  "name": "Female Computer Voice",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location"
+  ],
+  "image": "",
+  "shortDescription": "The Female Computer Voice is an A.I. voice integrated into the Circus Baby's Entertainment and Rental location of Five Nights at Freddy's: Sister Location and Five Nights at Freddy's: Help Wanted."
+ },
+ {
+  "id": "character/funtime-foxy",
+  "name": "Funtime Foxy",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/68/Funtime_Foxy_Full_Body.png/revision/latest?cb=20260328135840",
+  "shortDescription": "Funtime Foxy is a Funtime animatronic and major antagonist who first appeared in Five Nights at Freddy's: Sister Location. They are a circus-themed version of Foxy the Pirate. They are also one of the entertainers from the Funtime Auditorium, which is located from the east of Circus Baby's Entertainment and Rental, the others being Funtime Freddy and Bon-Bon (despite them never appearing there)."
+ },
+ {
+  "id": "character/funtime-freddy",
+  "name": "Funtime Freddy",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/2f/Funtime_Freddy_Full_Body.png/revision/latest?cb=20260328135840",
+  "shortDescription": "Funtime Freddy is a Funtime animatronic and major antagonist who first appeared in Five Nights at Freddy's: Sister Location as the titular antagonist. He is a circus-themed version of Freddy Fazbear. He is also one of the entertainers from the Funtime Auditorium, which is located from the east of Circus Baby's Entertainment and Rental (despite never appearing there), the others being Bon-Bon and Funtime Foxy."
+ },
+ {
+  "id": "character/handunit",
+  "name": "HandUnit",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/88/HandUnit.png/revision/latest?cb=20161015152014",
+  "shortDescription": "The Handyman's Robotics and Unit Repair System Model 5, also known as HandUnit for short, is an AI voice recording in Five Nights at Freddy's: Sister Location designed to help new technicians at Circus Baby's Entertainment and Rental get accustomed to the tasks required of them. It gives Michael Afton instructions in all nights (except Night 4)."
+ },
+ {
+  "id": "character/lolbit",
+  "name": "Lolbit",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/9b/Lolbit_Render-CowboiDoge.png/revision/latest?cb=20260612000727",
+  "shortDescription": "Lolbit is one of the Funtime animatronics from Five Nights at Freddy's: Sister Location. They are a recolored version of Funtime Foxy's disembodied head, appearing as a minor Easter Egg from the main game but also appears in the Custom Night as a customizable character. Lolbit also appears in Five Nights at Freddy's: Help Wanted as the main antagonist of the hard mode version of crossing the Funtime Auditorium."
+ },
+ {
+  "id": "character/minireena",
+  "name": "Minireena",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "AR: Special Delivery",
+   "Sister Location",
+   "Ultimate Custom Night"
+  ],
+  "image": "",
+  "shortDescription": "The Minireenas are a group of small funtime animatronics who first appeared in Five Nights at Freddy's: Sister Location."
+ },
+ {
+  "id": "character/yenndo",
+  "name": "Yenndo",
+  "category": "character",
+  "game": "Sister Location",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/7b/1529.png/revision/latest?cb=20161014023150",
+  "shortDescription": "Yenndo is a Funtime endoskeleton and a minor antagonist from Five Nights at Freddy's: Sister Location. Despite his small role in the main game, he also appears in Sister Location's Custom Night and as well as in Help Wanted 2 as a posthumous antagonist. Yenndo is an endoskeleton strongly similar to Funtime Freddy's."
+ },
+ {
+  "id": "character/alien-bots",
+  "name": "Alien Bots",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4a/Alien_Bots-Infobox.png/revision/latest?cb=20260607180421",
+  "shortDescription": "Alien Bots are a laser-tag type of S.T.A.F.F. Bots in Five Nights at Freddy's: Security Breach. They are located in the Fazer Blast attraction."
+ },
+ {
+  "id": "character/burntrap",
+  "name": "Burntrap",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/74/AftonReborn.png/revision/latest?cb=20220403192430",
+  "shortDescription": "Burntrap is the tertiary antagonist of Five Nights at Freddy's: Security Breach. He is an animatronic of enigmatic origin who resided in the underground ruins of Freddy Fazbear's Pizza Place, appearing in the base game's \"Burn It All Down\" Ending."
+ },
+ {
+  "id": "character/caution-bot",
+  "name": "Caution Bot",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4c/CautionBot.png/revision/latest?cb=20220112021942",
+  "shortDescription": "The Caution Bot, also unofficially known as the Wet Floor Bot, is a robotic wet floor sign located around Freddy Fazbear's Mega Pizzaplex. It debuted in Five Nights at Freddy's: Security Breach and made another appearance in the RUIN DLC."
+ },
+ {
+  "id": "character/comedy-bot",
+  "name": "Comedy Bot",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/ab/Comedy_bot_by_austinart404.png/revision/latest?cb=20250816220453",
+  "shortDescription": "The Comedy Bot is a unique S.T.A.F.F. Bot individual from Freddy Fazbear's Mega Pizzaplex of Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "character/daycare-attendant",
+  "name": "Daycare Attendant",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f5/Sun_HW2_Gallery.png/revision/latest?cb=20240101133133",
+  "shortDescription": "The Daycare Attendant, otherwise known in-game as Sun and Moon is one of the pizzaplex animatronics and a daycare attendant that appears in Five Nights at Freddy's: Security Breach as a recurring antagonist in its Moon form."
+ },
+ {
+  "id": "character/dj-music-man",
+  "name": "DJ Music Man",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e1/DJ_Music_Man_HW2_Gallery.png/revision/latest?cb=20240101134017",
+  "shortDescription": "DJ Music Man, referred to as DJMM in-game, is a giant animatronic that first appeared in Five Nights at Freddy's: Security Breach as a minor antagonist. He resides in Fazcade as the primary DJ."
+ },
+ {
+  "id": "character/dread-unit",
+  "name": "Dread Unit",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "",
+  "shortDescription": "Dread Unit is an AI voice and announcer on the voice intercom for Five Nights at Freddy's: Security Breach. He can be heard in the beginning cutscene and throughout the game."
+ },
+ {
+  "id": "character/glamrock-bonnie",
+  "name": "Glamrock Bonnie",
+  "category": "character",
+  "game": "Security Breach - RUIN",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f3/GlamrockBonnie.png/revision/latest?cb=20231217195843",
+  "shortDescription": "Glamrock Bonnie, also known as just Bonnie, was a glamrock counterpart of Bonnie who was mentioned in Five Nights at Freddy's: Security Breach and made an official appearance in the RUIN DLC."
+ },
+ {
+  "id": "character/glamrock-chica",
+  "name": "Glamrock Chica",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/65/Glamrock_Chica_HW2_Gallery.png/revision/latest?cb=20240101130826",
+  "shortDescription": "Glamrock Chica is the glamrock counterpart of Chica who appears in Five Nights at Freddy's: Security Breach and its DLC expansion RUIN as a recurring antagonist. She is the guitarist of the glamrock band who gets crushed with a trash compactor by Gregory and her voice box removed for Glamrock Freddy."
+ },
+ {
+  "id": "character/glamrock-endo",
+  "name": "Glamrock Endo",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/84/Glamrock_Endo_HW2_Gallery.png/revision/latest?cb=20240101113646",
+  "shortDescription": "The Glamrock Endo, also known as Glamrock Endoskeleton, are the endoskeletons engineered for the Mega Pizzaplex's glamrock animatronics and appear in Five Nights at Freddy's: Security Breach and RUIN as a group of hostile enemies."
+ },
+ {
+  "id": "character/glamrock-freddy",
+  "name": "Glamrock Freddy",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5e/Glamrock_Freddy_HW2_Gallery.png/revision/latest?cb=20240101102101",
+  "shortDescription": "Not what you were looking for? See Freddy (disambiguation) or his prototype version from RUIN, Prototype Glamrock Freddy."
+ },
+ {
+  "id": "character/helpi",
+  "name": "Helpi",
+  "category": "character",
+  "game": "Security Breach - RUIN",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/22/Helpi.png/revision/latest?cb=20230726165845",
+  "shortDescription": "Helpi is a recurring character that appears in the RUIN DLC for Five Nights at Freddy's: Security Breach. He acts as an assistant towards Cassie after first getting the Security Mask. He is the successor to Mr./Mrs. Helpful and Helpy."
+ },
+ {
+  "id": "character/magician-bot",
+  "name": "Magician Bot",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/98/Magician_bot_render.png/revision/latest?cb=20250128224851",
+  "shortDescription": "The Magician Bot is a S.T.A.F.F. Bot and a theater performer from Freddy Fazbear's Mega Pizzaplex of Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "character/map-bots",
+  "name": "Map Bots",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/79/MapBot.png/revision/latest?cb=20220104122734",
+  "shortDescription": "Map Bots are a type of S.T.A.F.F. Bots who attends at Freddy Fazbear's Mega Pizzaplex from Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "character/mask-bot",
+  "name": "Mask Bot",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/35/Mask_Bot_render.png/revision/latest?cb=20250824215837",
+  "shortDescription": "Mask Bot is a S.T.A.F.F. Bot at Freddy Fazbear's Mega Pizzaplex. He makes his first appearance in the RUIN DLC for Five Nights at Freddy's: Security Breach, and later in Five Nights at Freddy's: Help Wanted 2."
+ },
+ {
+  "id": "character/the-mimic",
+  "name": "The Mimic",
+  "category": "character",
+  "game": "Security Breach - RUIN",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach",
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/62/Mimic_Render.png/revision/latest?cb=20250504181308",
+  "shortDescription": "The Mimic, also referred to as M2, is the main antagonist of the Steel Wool era of Five Nights at Freddy's video games. M2 first debuts as the main antagonist in the RUIN DLC for Security Breach, and as the titular main antagonist in Five Nights at Freddy's: Secret of the Mimic."
+ },
+ {
+  "id": "character/mini-music-man",
+  "name": "Mini Music Man",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e9/Mini_Music_Man_HW2_Gallery.png/revision/latest?cb=20240101141227",
+  "shortDescription": "Mini Music Man, also known as Wind-Up Music Man and formerly Lil' Music Man, is a small animatronic that appears in Five Nights at Freddy's: Security Breach as a minor antagonist who chases Gregory in the vents, its DLC expansion RUIN as a minor antagonist who chases Cassie throughout the ruined Pizzaplex, and Five Nights at Freddy's: Help Wanted 2 as a minor antagonist along with DJ Music Man."
+ },
+ {
+  "id": "character/montgomery-gator",
+  "name": "Montgomery Gator",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/94/Monty_HW2_Gallery.png/revision/latest?cb=20240101131241",
+  "shortDescription": "Montgomery Gator, also known as Monty, is a glamrock animatronic who appears in Five Nights at Freddy's: Security Breach and RUIN as a major antagonist. He is the bassist of the Glamrock band, having replaced Glamrock Bonnie, before getting dropped from the catwalks above his attraction by Gregory and having his claws removed for Glamrock Freddy."
+ },
+ {
+  "id": "character/mop-bots",
+  "name": "Mop Bots",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/42/MopBotRender.png/revision/latest?cb=20250706075902",
+  "shortDescription": "The Mop Bots are S.T.A.F.F. Bots employed as Freddy Fazbear's Mega Pizzaplex's janitors in Five Nights at Freddy's: Security Breach. They are also the first class of S.T.A.F.F. Bots ever encountered in the game, with the second being the Security Bots."
+ },
+ {
+  "id": "character/nightmarionne-s-t-a-f-f-bots",
+  "name": "Nightmarionne S.T.A.F.F. Bots",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/92/NightmareBotsRender.png/revision/latest?cb=20250706100608",
+  "shortDescription": "The Nightmarionne S.T.A.F.F. Bots, sometimes referred to as the Nightmare Bots, are a group of hostile enemies who appear in Five Nights at Freddy's: Security Breach. They are vandalized or nightmarish versions of the S.T.A.F.F. Bots."
+ },
+ {
+  "id": "character/party-bots",
+  "name": "Party Bots",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/25/Party_Bot_Render.png/revision/latest?cb=20251231162229",
+  "shortDescription": "They have purple and white accents and their cheeks are pink. Their foreheads are darker than other S.T.A.F.F. Bots. They have a sign on its right hand, telling the guests that they need a pass to enter the area they are guarding."
+ },
+ {
+  "id": "character/plushbaby",
+  "name": "PlushBaby",
+  "category": "character",
+  "game": "Help Wanted",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1a/PlushBaby_HW2_Gallery.png/revision/latest?cb=20240101140039",
+  "shortDescription": "PlushBabies are three antagonists in Five Nights at Freddy's: Help Wanted and Five Nights at Freddy's: Help Wanted 2. They are plush versions of Circus Baby."
+ },
+ {
+  "id": "character/prototype-glamrock-freddy",
+  "name": "Prototype Glamrock Freddy",
+  "category": "character",
+  "game": "Security Breach - RUIN",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cb/Prototype-ruined_Glamrock_Freddy.png/revision/latest?cb=20230730125132",
+  "shortDescription": "Prototype Glamrock Freddy is a glamrock animatronic and a prototype model of Glamrock Freddy that appears in the RUIN DLC extension of Five Nights at Freddy's: Security Breach as a minor antagonist."
+ },
+ {
+  "id": "character/roxanne-wolf",
+  "name": "Roxanne Wolf",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/51/Roxanne_Wolf_HW2_Gallery.png/revision/latest?cb=20240101130217",
+  "shortDescription": "Roxanne Wolf, also known as Roxy, is a glamrock animatronic who appears in Five Nights at Freddy's: Security Breach as a major antagonist and the RUIN DLC as a deuteragonist. She is the self-centered keytar player of the glamrock band who gets run over by Driver Assist Bot and her eyes removed for Glamrock Freddy. She also has an important connection to the protagonist of RUIN, Cassie, who she saves near the end of the game."
+ },
+ {
+  "id": "character/security-bots",
+  "name": "Security Bots",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/01/Security_Bot_Render.png/revision/latest?cb=20251231154644",
+  "shortDescription": "Security Bots are a security type of S.T.A.F.F. Bot and one of the first bot groups ever encountered in Five Nights at Freddy's: Security Breach. They are the most common S.T.A.F.F. Bots found throughout the game."
+ },
+ {
+  "id": "character/tangle",
+  "name": "Tangle",
+  "category": "character",
+  "game": "Security Breach",
+  "type": "animatronic",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fc/Blob_full_front.png/revision/latest?cb=20220104165708",
+  "shortDescription": "Tangle, previously known as The Blob, is an amalgamation of various animatronics that appears in Five Nights at Freddy's: Security Breach as a secret antagonist."
+ },
+ {
+  "id": "character/the-entity",
+  "name": "The Entity",
+  "category": "character",
+  "game": "Security Breach - RUIN",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fe/M.X.E.S-The_Entity.png/revision/latest?cb=20240102170721",
+  "shortDescription": "The Entity is the secondary antagonist of the RUIN DLC in Five Nights at Freddy's: Security Breach. The Entity is an embodiment of the M.X.E.S., a digital security apparatus designed to confine and regulate The Mimic, thereby preventing its escape from the subterranean depths of the Pizzaplex."
+ },
+ {
+  "id": "character/dee-dee",
+  "name": "Dee Dee",
+  "category": "character",
+  "game": "FNaF World",
+  "type": "animatronic",
+  "appearsIn": [
+   "FNaF World",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b1/DeeDee.gif/revision/latest?cb=20180630193752",
+  "shortDescription": "Dee Dee, occasionally spelled DeeDee, often abbreviated as DD, is a Toy animatronic vendor who first debuted in FNaF World."
+ },
+ {
+  "id": "character/old-man-consequences",
+  "name": "Old Man Consequences",
+  "category": "character",
+  "game": "FNaF World",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach",
+   "FNaF World",
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/aa/Old_Man_Consequences_endingsprite.png/revision/latest?cb=20180707141059",
+  "shortDescription": "Old Man Consequences is a mysterious character who first appears in FNaF World."
+ },
+ {
+  "id": "character/adventure-coffee",
+  "name": "Adventure Coffee",
+  "category": "character",
+  "game": "FNaF World",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted",
+   "FNaF World"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/53/Coffee_fw.gif/revision/latest?cb=20190508235334",
+  "shortDescription": "Adventure Coffee is a secret character that was added in Update 2 of FNaF World. He comes from two of Scott's previous games; The Desolate Hope and The Desolate Room. He can be unlocked if the player beats FNaF 57: Freddy in Space without collecting any upgrades."
+ },
+ {
+  "id": "character/coffee",
+  "name": "Coffee",
+  "category": "character",
+  "game": "Help Wanted",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted",
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/31/Coffe_render.png/revision/latest?cb=20250822152500",
+  "shortDescription": "Coffee is a recurring Easter egg character that debuted in Five Nights at Freddy's: Help Wanted. Coffee was originally the main protagonist in Scott Cawthon's 2007 video game The Desolate Room and the 2012 video game The Desolate Hope. In 2016, Coffee would also make an appearance in FNaF World, as a playable character."
+ },
+ {
+  "id": "character/dreadbear",
+  "name": "Dreadbear",
+  "category": "character",
+  "game": "Help Wanted",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f5/Dreadbear.png/revision/latest?cb=20191023222552",
+  "shortDescription": "Dreadbear, formerly known as Franken Freddy in early development, is a Nightmare/Halloween animatronic and the titular antagonist of Five Nights at Freddy's: Help Wanted's DLC, Curse of Dreadbear. He is a Halloween-themed variant of Nightmare Freddy."
+ },
+ {
+  "id": "character/glitchtrap",
+  "name": "Glitchtrap",
+  "category": "character",
+  "game": "Help Wanted",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c1/GlitchtrapSWRender_%28no_bg%29.png/revision/latest?cb=20250618003031",
+  "shortDescription": "Glitchtrap, known in game as The Anomaly, is a secondary antagonist of the Steel Wool series of the Five Nights at Freddy's franchise. It is the main antagonist of the Five Nights at Freddy's: Help Wanted duology, as well as the overarching antagonist of Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "character/grimm-foxy",
+  "name": "Grimm Foxy",
+  "category": "character",
+  "game": "Help Wanted",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/21/GrimFoxySFM.png/revision/latest?cb=20260223235859",
+  "shortDescription": "Grimm Foxy is a Halloween/Nightmare animatronic and a major antagonist of Five Nights at Freddy's: Help Wanted's DLC, Curse of Dreadbear. He is a Halloween-themed variant of Nightmare Foxy."
+ },
+ {
+  "id": "character/nightmare-endo",
+  "name": "Nightmare Endo",
+  "category": "character",
+  "game": "Help Wanted",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1b/NightmareEndo.png/revision/latest?cb=20200806143613",
+  "shortDescription": "Nightmare Endo is a nightmare animatronic endoskeleton that was used as an inner skeleton for Nightmare Fredbear and Nightmare but appeared in Five Nights at Freddy's: Help Wanted as a separate entity."
+ },
+ {
+  "id": "character/carnie",
+  "name": "Carnie",
+  "category": "character",
+  "game": "Help Wanted 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/98/CarnieHW2RenderNoBG.png/revision/latest?cb=20240101123434",
+  "shortDescription": "Carnie is an animatronic carny and minor antagonist in Five Nights at Freddy's: Help Wanted 2. They act as the spokesperson and heckler of the Fazcade's \"Fazerblast\" levels."
+ },
+ {
+  "id": "character/carnival-nurse",
+  "name": "Carnival Nurse",
+  "category": "character",
+  "game": "Help Wanted 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "",
+  "shortDescription": "The Carnival Nurse, or simply just Nurse, is an AI Voice and a supporting character in Five Nights at Freddy's: Help Wanted 2. She acts as a guiding voice to the Player within the First-Aid levels."
+ },
+ {
+  "id": "character/head-chef-bot",
+  "name": "Head Chef Bot",
+  "category": "character",
+  "game": "Help Wanted 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3e/HeadCheftBot.png/revision/latest?cb=20240101132702",
+  "shortDescription": "The Head Chef Bot is a S.T.A.F.F. Bot variant and the head chef at El Chip's from Freddy Fazbear's Mega Pizzaplex. She first appeared in Five Nights at Freddy's: Help Wanted 2, and acts as an overarching antagonist for the El Chip's level."
+ },
+ {
+  "id": "character/jack-o-moon",
+  "name": "Jack-O-Moon",
+  "category": "character",
+  "game": "Help Wanted 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/86/JackOMoon_HW2_Gallery.png/revision/latest?cb=20240101134906",
+  "shortDescription": "Jack-O-Moon is one of the halloween animatronics and a minor antagonist that first appeared in Five Nights at Freddy's: Help Wanted 2. He is a Halloween-themed variant of the Moon side of the Daycare Attendant."
+ },
+ {
+  "id": "character/jackie",
+  "name": "Jackie",
+  "category": "character",
+  "game": "Help Wanted 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/02/JackieNormal.png/revision/latest?cb=20250910005345",
+  "shortDescription": "Jackie is an animatronic that debuts in Five Nights at Freddy's: Secret of the Mimic as a secondary antagonist. She is a rentable attraction made by Murray Co. and was used by The Mimic in an attempt to catch and kill Arnold."
+ },
+ {
+  "id": "character/mystic-hippo",
+  "name": "Mystic Hippo",
+  "category": "character",
+  "game": "Help Wanted 2",
+  "type": "animatronic",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e1/Mystic_Hippo_fullbody_render.png/revision/latest?cb=20241226171323",
+  "shortDescription": "Mystic Hippo is a fortune teller who debuted in Five Nights at Freddy's: Help Wanted 2. She takes the appearance of Mr. Hippo as a mystical fortune teller who reads players tarot cards in the the PSVR2-exclusive \"Fortune Teller\" minigame."
+ },
+ {
+  "id": "place/backstage",
+  "name": "Backstage",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/16/Backstage_nocamera.jpg/revision/latest?cb=20140825011955",
+  "shortDescription": "The Backstage is a location in Five Nights at Freddy's within Freddy Fazbear's Pizza. It contains spare parts for the animatronics, should they happen to break during the day."
+ },
+ {
+  "id": "place/dining-area",
+  "name": "Dining Area",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/58/DiningAreaNoCamera.png/revision/latest?cb=20140825033602",
+  "shortDescription": "The Dining Area is a location that first appeared in Five Nights at Freddy's, and the largest area within Freddy Fazbear's Pizza, however, it has no effect on the gameplay."
+ },
+ {
+  "id": "place/east-hall",
+  "name": "East Hall",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e8/EastHallNoCamera.png/revision/latest?cb=20140825043727",
+  "shortDescription": "The East Hall is a location in Five Nights at Freddy's within Freddy Fazbear's Pizza. It is viewed with CAM 4A and CAM 4B. Chica often stalks these halls as she approaches the player's position. Freddy Fazbear will show up here on later nights as well."
+ },
+ {
+  "id": "place/kitchen",
+  "name": "Kitchen",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d3/Kitchen.jpg/revision/latest?cb=20140825003350",
+  "shortDescription": "The Kitchen is a location in Five Nights at Freddy's within Freddy Fazbear's Pizza in which the camera feed of the room is disabled. In terms of location, it is connected to the Dining Area."
+ },
+ {
+  "id": "place/security-office-fnaf-1",
+  "name": "Security Office - FNaF 1",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1",
+   "Help Wanted",
+   "Interactive Novel"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/24/OfficeEmpty.png/revision/latest?cb=20220806131812",
+  "shortDescription": "The Office is a location in Freddy Fazbear's Pizza and the central location in Five Nights at Freddy's. The Office is the only room that the player and Golden Freddy inhabit."
+ },
+ {
+  "id": "place/pirate-cove",
+  "name": "Pirate Cove",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b5/Pirate_cove_nocamera.png/revision/latest?cb=20140825033649",
+  "shortDescription": "Pirate Cove is an abandoned area within Freddy Fazbear's Pizza and Foxy's personal stage. The location first appeared in Five Nights at Freddy's."
+ },
+ {
+  "id": "place/restrooms",
+  "name": "Restrooms",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5a/Restroom.jpeg/revision/latest?cb=20140825043517",
+  "shortDescription": "The Restrooms are a location in Five Nights at Freddy's within Freddy Fazbear's Pizza."
+ },
+ {
+  "id": "place/show-stage",
+  "name": "Show Stage",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0c/Show_stage_nocamera.png/revision/latest?cb=20150119023526",
+  "shortDescription": "The Show Stage is a location in Five Nights at Freddy's within Freddy Fazbear's Pizza and the default focus of the Monitor."
+ },
+ {
+  "id": "place/supply-closet",
+  "name": "Supply Closet",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/62/62.png/revision/latest?cb=20140825032125",
+  "shortDescription": "The Supply Closet is a location in Five Nights at Freddy's within Freddy Fazbear's Pizza."
+ },
+ {
+  "id": "place/west-hall",
+  "name": "West Hall",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/76/WestHallNoCamera.png/revision/latest?cb=20140825044030",
+  "shortDescription": "The West Hall is a location in Five Nights at Freddy's within Freddy Fazbear's Pizza. It can be viewed using CAM 2A and CAM 2B. In terms of location, it is connected to The Office and the Supply Closet. Furthermore, only Bonnie and Foxy will use this hallway, as Chica, alongside Freddy Fazbear (which will roam during the night only after Night 2) use the right side of the building to progress to The Office, Freddy, however, will use the West Hall if the power runs out (though he is never actually seen doing so on-camera)."
+ },
+ {
+  "id": "place/game-area",
+  "name": "Game Area",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/9d/325.png/revision/latest?cb=20150103161025",
+  "shortDescription": "The Game Area is a location in Five Nights at Freddy's 2 within Freddy Fazbear's Pizza. This is the starting location for BB, as well as the only camera he can be seen on before reaching the Left Air Vent. The only other animatronics who can be seen in this room are Toy Freddy and Mangle."
+ },
+ {
+  "id": "place/kids-cove",
+  "name": "Kid's Cove",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e9/75.png/revision/latest?cb=20141114181007",
+  "shortDescription": "Kid's Cove is a location in Five Nights at Freddy's 2 within Freddy Fazbear's Pizza."
+ },
+ {
+  "id": "place/left-air-vent",
+  "name": "Left Air Vent",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/7f/TheLeftAirVent.png/revision/latest?cb=20240911155709",
+  "shortDescription": "The Left Air Vent is a location within Freddy Fazbear's Pizza of Five Nights at Freddy's 2. It connects the Office to Party Room 1."
+ },
+ {
+  "id": "place/main-hall",
+  "name": "Main Hall",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f6/Main_Hall.png/revision/latest?cb=20250807130751",
+  "shortDescription": "The Main Hall is a location in Five Nights at Freddy's 2 within Freddy Fazbear's Pizza. It is also the default focus of the Monitor during the Custom Night, as the Show Stage will be disabled."
+ },
+ {
+  "id": "place/parts-service",
+  "name": "Parts/Service",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3b/PartsAndServicesEmpty.png/revision/latest?cb=20141114211504",
+  "shortDescription": "Parts/Service is a location in Five Nights at Freddy's 2 within Freddy Fazbear's Pizza. Withered Freddy, Withered Bonnie, Withered Chica and Withered Foxy start here. Golden Freddy possibly starts here, albeit off-camera. Withered Foxy will return to this room after being flashed off from the hallway outside the office if all the other older animatronics have left."
+ },
+ {
+  "id": "place/party-room-1",
+  "name": "Party Room 1",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d1/Party_Room_1.png/revision/latest?cb=20141111124326",
+  "shortDescription": "Party Room 1 is a location in Five Nights at Freddy's 2 within the second Freddy Fazbear's Pizza location."
+ },
+ {
+  "id": "place/party-room-2",
+  "name": "Party Room 2",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/58/Party_Room_2.png/revision/latest?cb=20141111125017",
+  "shortDescription": "Party Room 2 is a location in Five Nights at Freddy's 2 within the second Freddy Fazbear's Pizza location."
+ },
+ {
+  "id": "place/party-room-3",
+  "name": "Party Room 3",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/48/PartyRoom3.png/revision/latest?cb=20141111103357",
+  "shortDescription": "Party Room 3 is a location in Five Nights at Freddy's 2 within the second Freddy Fazbear's Pizza location."
+ },
+ {
+  "id": "place/party-room-4",
+  "name": "Party Room 4",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/50/Party_Room_4.png/revision/latest?cb=20141111123237",
+  "shortDescription": "Party Room 4 is a location in Five Nights at Freddy's 2 within the 1987 Freddy Fazbear's Pizza location."
+ },
+ {
+  "id": "place/prize-corner",
+  "name": "Prize Corner",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/a1/ThePuppetRising.png/revision/latest?cb=20141113075423",
+  "shortDescription": "The Prize Corner is the Puppet's home area and the location in Five Nights at Freddy's 2 within the 1987 Freddy Fazbear's Pizza."
+ },
+ {
+  "id": "place/right-air-vent",
+  "name": "Right Air Vent",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/ef/TheRightAirVent.png/revision/latest?cb=20141111102643",
+  "shortDescription": "The Right Air Vent is a location within Freddy Fazbear's Pizza of Five Nights at Freddy's 2. It connects the Office to Party Room 2."
+ },
+ {
+  "id": "place/show-stage-fnaf2",
+  "name": "Show Stage (FNaF2)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8b/3NewAnimatronicsOnStage.png/revision/latest?cb=20141111060154",
+  "shortDescription": "The Show Stage is a location in Five Nights at Freddy's 2 within 1987 Freddy Fazbear's Pizza, located across from the Game Area and next to the Prize Corner."
+ },
+ {
+  "id": "place/the-office-fnaf2",
+  "name": "The Office (FNaF2)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "FNaF 2",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f8/The_Office_2_No_Flashlight.png/revision/latest?cb=20141126225944",
+  "shortDescription": "The Office is a location within Freddy Fazbear's Pizza and is the central location of Five Nights at Freddy's 2. As in the first, third, and seventh games, the Office is the only room that the player inhabits."
+ },
+ {
+  "id": "place/fazbears-fright-the-horror-attraction",
+  "name": "Fazbear's Fright: The Horror Attraction",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "FNaF 3",
+   "Help Wanted",
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8e/FazbearsFrightComingSoon.png/revision/latest?cb=20150305203723",
+  "shortDescription": "Fazbear's Fright: The Horror Attraction is the name of the location in which Five Nights at Freddy's 3 takes place. The attraction is a replica of the old Freddy Fazbear's Pizza located inside a local amusement park, meant to invoke, revive, and capitalize on the decades-old urban legends that surrounded the establishment. Outfitted with old animatronic parts and suits, as well as dim lighting and true-to-life decor, patrons would walk through the building like a haunted house, reliving the nightmare of 30 years ago."
+ },
+ {
+  "id": "place/hall-cam-01",
+  "name": "Hall (CAM 01)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c2/CAM_01.png/revision/latest?cb=20200825194339",
+  "shortDescription": "Hall (CAM 01) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-02",
+  "name": "Hall (CAM 02)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d8/CAM_02_Light_On.png/revision/latest?cb=20200825185436",
+  "shortDescription": "Hall (CAM 02) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-03",
+  "name": "Hall (CAM 03)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/82/CAM_03.png/revision/latest?cb=20200825195018",
+  "shortDescription": "Hall (CAM 03) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-04",
+  "name": "Hall (CAM 04)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8e/CAM_04.png/revision/latest?cb=20200825195319",
+  "shortDescription": "Hall (CAM 04) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-05",
+  "name": "Hall (CAM 05)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/02/CAM_05.png/revision/latest?cb=20200825195548",
+  "shortDescription": "Hall (CAM 05) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-06",
+  "name": "Hall (CAM 06)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/74/CAM_06.png/revision/latest?cb=20200825195815",
+  "shortDescription": "Hall (CAM 06) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-07",
+  "name": "Hall (CAM 07)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/66/CAM_07.png/revision/latest?cb=20150307063013",
+  "shortDescription": "Hall (CAM 07) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-08",
+  "name": "Hall (CAM 08)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c6/CAM_08.png/revision/latest?cb=20150307063521",
+  "shortDescription": "Hall (CAM 08) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-09",
+  "name": "Hall (CAM 09)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4c/CAM_09.png/revision/latest?cb=20200825200027",
+  "shortDescription": "Hall (CAM 09) is a location in Five Nights at Freddy's 3 within Fazbear's Fright."
+ },
+ {
+  "id": "place/hall-cam-10",
+  "name": "Hall (CAM 10)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3d/CAM_10.png/revision/latest?cb=20150307063943",
+  "shortDescription": "Hall (CAM 10) is a location in Five Nights at Freddy's 3 within Fazbear's Fright. The attraction intended for the patrons to walk from this location to CAM 01's exit."
+ },
+ {
+  "id": "place/the-office-fnaf3",
+  "name": "The Office (FNaF3)",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/14/FNaF3_Office.png/revision/latest?cb=20150304224158",
+  "shortDescription": "The Office is a location in Fazbear's Fright and the central location of Five Nights at Freddy's 3. Like the previous titles, the Office is the only room that the player inhabits. Phantom Foxy also appears directly in it and Phantom Freddy appears on the other side of the window. Shadow Freddy can appear as an Easter Egg."
+ },
+ {
+  "id": "place/vent-cams",
+  "name": "Vent CAMs",
+  "category": "place",
+  "location": "Fazbear's Fright: The Horror Attraction",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/ee/FNAF3EmptyVent3.png/revision/latest?cb=20150305211722",
+  "shortDescription": "Vent CAMs are a series of locations in Five Nights at Freddy's 3. The vents are visibly seen in the Camera Monitor's vent map system after clicking on the Map Toggle option. Springtrap is able to enter every other vent camera."
+ },
+ {
+  "id": "place/bed",
+  "name": "Bed",
+  "category": "place",
+  "location": "The House",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c5/Bed.png/revision/latest?cb=20150728180100",
+  "shortDescription": "The Bed is a location and a part of the Bedroom in Five Nights at Freddy's 4. It is the place where Nightmare Freddy can attack the player if they don't chase away the three Freddles. It's also where Nightmare Fredbear and Nightmare can appear. Nightmarionne appears here in the Halloween edition replacing Nightmare."
+ },
+ {
+  "id": "place/fredbears-family-diner",
+  "name": "Fredbear's Family Diner",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "FNaF 4"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/a5/Fredbear%27s_family_diner_logo.png/revision/latest?cb=20250323173709",
+  "shortDescription": "Fredbear's Family Diner is a restaurant that is mentioned in Five Nights at Freddy's 2, appears during the Stage01 minigame in Five Nights at Freddy's 3, and is one of the main settings during the end-of-night minigames in Five Nights at Freddy's 4. It is also advertised in several collectible posters found in Five Nights at Freddy's: Security Breach. The posters also appear in Five Nights at Freddy's: Into the Pit and Five Nights at Freddy's: Secret of the Mimic."
+ },
+ {
+  "id": "place/the-house",
+  "name": "The House",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "FNaF 4",
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/76/LeftHall.png/revision/latest?cb=20150730153347",
+  "shortDescription": "The House is the location where the main gameplay of Five Nights at Freddy's 4 takes place. It is also theorized to be Obsv. 2 and an illusionary testing gas chamber where William Afton ran experiments to measure the level of fear invoked by hallucinogenic gas."
+ },
+ {
+  "id": "place/back-alley",
+  "name": "Back Alley",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza Place",
+  "appearsIn": [
+   "Pizzeria Simulator"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0d/TheBackAlley.png/revision/latest?cb=20190825205202",
+  "shortDescription": "The Back Alley is a secondary location in Freddy Fazbear's Pizzeria Simulator. It is where Scrap Baby, Scraptrap, Molten Freddy, or Lefty reside in. This location is also where the player can throw the salvageable animatronics back by choice."
+ },
+ {
+  "id": "place/freddy-fazbears-pizza-place",
+  "name": "Freddy Fazbear's Pizza Place",
+  "category": "place",
+  "location": "Washington County, Utah*",
+  "appearsIn": [
+   "Pizzeria Simulator",
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/04/Pizza_Place_logo_SB.png/revision/latest?cb=20250927130756",
+  "shortDescription": "Not what you were looking for? See Freddy (disambiguation) or Pizza (disambiguation)."
+ },
+ {
+  "id": "place/salvage-room",
+  "name": "Salvage Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza Place",
+  "appearsIn": [
+   "Pizzeria Simulator"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3f/Salvage_Room_spotlight.png/revision/latest?cb=20180731180315",
+  "shortDescription": "The Salvage Room is a location in Freddy Fazbear's Pizzeria Simulator. It is a room of indeterminate size where the player can salvage animatronics found in the Back Alley. The animatronics that can be salvaged are Molten Freddy, Scraptrap, Scrap Baby, and Lefty."
+ },
+ {
+  "id": "place/the-office-ffps",
+  "name": "The Office (FFPS)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza Place",
+  "appearsIn": [
+   "Pizzeria Simulator"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/45/FFPS-Office.png/revision/latest?cb=20171218154148",
+  "shortDescription": "The Office in Freddy Fazbear's Pizzeria Simulator consists of a tiny room flanked by two poorly-maintained, open vents. The player has access to a computer terminal from which they must manage daily tasks as well as utilize safety features in order to avoid death by the animatronics it will reside."
+ },
+ {
+  "id": "place/vents-ffps",
+  "name": "Vents (FFPS)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza Place",
+  "appearsIn": [
+   "Pizzeria Simulator"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5c/Left-Ventilation.png/revision/latest?cb=20180327123112",
+  "shortDescription": "The vents are locations in Freddy Fazbear's Pizzeria Simulator that connect to the Office. The animatronics use the vents to get to the player and kill them."
+ },
+ {
+  "id": "place/ballora-gallery",
+  "name": "Ballora Gallery",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/a2/Ballora_on_Stage.gif/revision/latest?cb=20161103222116",
+  "shortDescription": "Ballora Gallery (also referred to by HandUnit as Ballora Gallery: Party Room and Dance Studio) is a room located from the left in Circus Baby's Entertainment and Rental in Five Nights at Freddy's: Sister Location. This room contains multiple animatronics - Ballora and the Minireenas. The room first appears in Five Nights at Freddy's: Sister Location, and made a latest appearance in Five Nights at Freddy's: Help Wanted 2 as the first level of the Sister Location levels, with a Bidybab lurking by."
+ },
+ {
+  "id": "place/breaker-room",
+  "name": "Breaker Room",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3c/Breaker_Room.jpg/revision/latest?cb=20240703100723",
+  "shortDescription": "The Breaker Room is a room located on the other side of Ballora Gallery of Circus Baby's Entertainment and Rental in Five Nights at Freddy's: Sister Location. From here, the player is assigned to power up the location while fending off Funtime Freddy. This room is only accessible on Night 2."
+ },
+ {
+  "id": "place/circus-babys-entertainment-and-rental",
+  "name": "Circus Baby's Entertainment and Rental",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Help Wanted",
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b9/FNAFSL_CBE%26R_Layout.png/revision/latest?cb=20161008162333",
+  "shortDescription": "Circus Baby's Entertainment and Rental is a robotics facility owned by Fazbear Entertainment, Inc., previously owned by Afton Robotics, LLC, as well as the primary location of Five Nights at Freddy's: Sister Location."
+ },
+ {
+  "id": "place/circus-control",
+  "name": "Circus Control",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/db/Circus_Control-Sister_Location.gif/revision/latest?cb=20161015141935",
+  "shortDescription": "Circus Control is a location from Five Nights at Freddy's: Sister Location. It is located in front of the Circus Gallery of Circus Baby's Entertainment and Rental."
+ },
+ {
+  "id": "place/circus-gallery",
+  "name": "Circus Gallery",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/27/Circusgallery.png/revision/latest?cb=20171214113241",
+  "shortDescription": "Circus Gallery (also referred to as Circus Baby's Auditorium by the HandUnit) is a room in Circus Baby's Entertainment and Rental from Five Nights at Freddy's: Sister Location."
+ },
+ {
+  "id": "place/parts-service-fnaf-sl",
+  "name": "Parts/Service (FNaF: SL)",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/51/Doorway.png/revision/latest?cb=20161030153214",
+  "shortDescription": "Parts & Service returns in Five Nights at Freddy's: Sister Location as a part of Circus Baby's Entertainment and Rental located to the far right of the Funtime Auditorium."
+ },
+ {
+  "id": "place/primary-control-module",
+  "name": "Primary Control Module",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cb/Modulo_de_control-Sister_Location.gif/revision/latest?cb=20161015142006",
+  "shortDescription": "Primary Control Module, or simply known The Control Module, is a location in Five Nights at Freddy's: Sister Location. It is located at the center of Circus Baby's Entertainment and Rental and has crawl spaces leading to the Circus Control, Funtime Auditorium, Ballora Gallery, and Elevator."
+ },
+ {
+  "id": "place/scooping-room",
+  "name": "Scooping Room",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/16/Scooping_Room-Sister_Location.gif/revision/latest?cb=20170124214207",
+  "shortDescription": "The Scooping Room is a secret room in Five Nights at Freddy's: Sister Location, which can only be seen fully in the \"Real Ending\" of the game. It is connected to the Funtime Auditorium from the south."
+ },
+ {
+  "id": "place/vents",
+  "name": "Vents",
+  "category": "place",
+  "location": "Circus Baby's Entertainment and Rental",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/a9/Crawling_In_The_Vent.gif/revision/latest?cb=20161016073842",
+  "shortDescription": "Vents are means of transportation included in Five Nights at Freddy's: Sister Location."
+ },
+ {
+  "id": "place/atrium",
+  "name": "Atrium",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach",
+   "Interactive Novel"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/16/PartyRoom.png/revision/latest?cb=20210313230710",
+  "shortDescription": "The Atrium is a major location in Five Nights at Freddy's: Security Breach. It serves as the gateway to all the attractions in the Mega Pizzaplex."
+ },
+ {
+  "id": "place/bonnie-bowl",
+  "name": "Bonnie Bowl",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach",
+   "Interactive Novel"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/76/BonnieBowlLogo.png/revision/latest?cb=20220119012046",
+  "shortDescription": "Bonnie Bowl is one of the main locations located on Floor 4 in Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach. It's a bowling alley centered around Glamrock Bonnie that was in the process of being re-themed due to Bonnie's decommissioning."
+ },
+ {
+  "id": "place/cupcake-shoppe",
+  "name": "Cupcake Shoppe",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/a4/Leseet.jpg/revision/latest?cb=20220110022610",
+  "shortDescription": "The Cupcake Shoppe is a mini-eating area found in Freddy Fazbear's Mega Pizzaplex, debuting in Five Nights at Freddy's: Security Breach. It's located on the second floor behind the entrance to Monty's Gator Golf. It returns in a dilapidated state in the Security Breach DLC, RUIN."
+ },
+ {
+  "id": "place/daycare-attendants-room",
+  "name": "Daycare Attendant's Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/96/DaycareRoom.png/revision/latest?cb=20221016125242",
+  "shortDescription": "The Daycare Attendant's Room is a secret location in Five Nights at Freddy's: Security Breach. The entrance is located in the Fazbear Theater and it is where the Daycare Attendant resides in before Gregory goes to the Superstar Daycare."
+ },
+ {
+  "id": "place/el-chips-restaurant",
+  "name": "El Chip's (Restaurant)",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/bc/ElChip%27sLogo.png/revision/latest?cb=20220118013109",
+  "shortDescription": "El Chip's is a Mexican food restaurant located on Floor 3 within Freddy Fazbear's Mega Pizzaplex. It appeared in Five Nights at Freddy's: Security Breach. It is based on El Chip and is a way to one of the possible exits and the Prize Counter."
+ },
+ {
+  "id": "place/faz-pad",
+  "name": "Faz-Pad",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d3/FazPadLogo.png/revision/latest?cb=20220202023359",
+  "shortDescription": "Faz-Pad is a location in Five Nights at Freddy's: Security Breach. It is located on top of Customer Service in Lobby Entrance."
+ },
+ {
+  "id": "place/fazbear-theater",
+  "name": "Fazbear Theater",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/53/Daycare_entrance.png/revision/latest?cb=20220121122058",
+  "shortDescription": "The Fazbear Theater is a minor location that is in Freddy Fazbear's Mega PizzaPlex. It is located inside of Superstar Daycare."
+ },
+ {
+  "id": "place/fazcade",
+  "name": "Fazcade",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/57/FazcadeLogo.png/revision/latest?cb=20220119033501",
+  "shortDescription": "Were you looking for Fazcade, the game mode from Five Nights at Freddy's: Help Wanted 2?"
+ },
+ {
+  "id": "place/fazer-blast",
+  "name": "Fazer Blast",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/06/FazerBlastSign.png/revision/latest?cb=20240305014635",
+  "shortDescription": "Fazer Blast is one of the many attractions inside of Freddy Fazbear's Mega Pizzaplex, located on the Ground Floor. It appears in Five Nights at Freddy's: Security Breach as a primary location."
+ },
+ {
+  "id": "place/freddy-fazbears-mega-pizzaplex",
+  "name": "Freddy Fazbear's Mega Pizzaplex",
+  "category": "place",
+  "location": "Washington County, Utah",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach",
+   "Interactive Novel"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fd/Mega_Pizzaplex_logo_no_bg_%28credit_to_Under_Score%29.png/revision/latest?cb=20250322094238",
+  "shortDescription": "Freddy Fazbear's Mega Pizzaplex is an entertainment complex owned by Fazbear Entertainment LLC, as well as the primary location of Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/glamrock-beauty-salon",
+  "name": "Glamrock Beauty Salon",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/eb/GlamrockBeautySalonSign.png/revision/latest?cb=20211228180933",
+  "shortDescription": "Glamrock Beauty Salon is a hair salon and one of the many locations inside of Freddy Fazbear's Mega Pizzaplex, located on Floor 2. It appears in Five Nights at Freddy's: Security Breach. It can be found by taking a right from the Roxy Raceway entrance."
+ },
+ {
+  "id": "place/glamrock-chicas-green-room",
+  "name": "Glamrock Chica's Green Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/54/ChicasRoom.jpeg/revision/latest?cb=20210313232423",
+  "shortDescription": "Glamrock Chica's Green Room is a minor location in Five Nights at Freddy's: Security Breach. It is the last room in Rockstar Row."
+ },
+ {
+  "id": "place/glamrock-freddys-green-room",
+  "name": "Glamrock Freddy's Green Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/48/FreddysRoom.jpeg/revision/latest?cb=20210314114023",
+  "shortDescription": "Glamrock Freddy's Green Room is the starting location of Five Nights at Freddy's: Security Breach. It is the first room in Rockstar Row."
+ },
+ {
+  "id": "place/glamrock-gifts",
+  "name": "Glamrock Gifts",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3e/Glamrock_Gifts.png/revision/latest?cb=20220110031125",
+  "shortDescription": "Glamrock Gifts is one of the gift shops located inside Freddy Fazbear's Mega Pizzaplex, located at the Lobby Entrance."
+ },
+ {
+  "id": "place/ice-cream-parlor",
+  "name": "Ice Cream Parlor",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/85/8A352E3F-292E-479C-BAD5-29388BAC5E40.jpeg/revision/latest?cb=20220107215716",
+  "shortDescription": "Ice Cream Parlor is a minor area located inside Bonnie Bowl in the Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach and its RUIN DLC as one of the main locations."
+ },
+ {
+  "id": "place/kids-cove-fnaf-sb",
+  "name": "Kid's Cove (FNaF: SB)",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b8/Kid%27sCoveLogo.png/revision/latest?cb=20240305014728",
+  "shortDescription": "Kid's Cove is a minor location located in Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/kitchen-fnaf-sb",
+  "name": "Kitchen (FNaF: SB)",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/27/FNaFSBScreenshot3.jpg/revision/latest?cb=20200916221223",
+  "shortDescription": "The Kitchen (FNaF: SB) is a location in Freddy Fazbear's Mega Pizzaplex. It is where Gregory decommissions Glamrock Chica. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/loading-docks",
+  "name": "Loading Docks",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/ca/LoadingDockExit.webp/revision/latest?cb=20220218022710",
+  "shortDescription": "The Loading Docks is a minor location located in Basement 1 within Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach and is used to get the Getaway Ending."
+ },
+ {
+  "id": "place/lobby-entrance",
+  "name": "Lobby Entrance",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c8/TeaserTrailerLobby.png/revision/latest?cb=20250323102015",
+  "shortDescription": "Lobby Entrance is a minor location inside Freddy Fazbear's Mega Pizzaplex on Ground Floor, it serves as the entrance into the Mega Pizzaplex. It first appears in Five Nights at Freddy's: Security Breach"
+ },
+ {
+  "id": "place/mazercise",
+  "name": "Mazercise",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/93/MazerciseSign.png/revision/latest?cb=20220111221612",
+  "shortDescription": "Mazercise is a fitness location inside Freddy Fazbear's Mega Pizzaplex, with Glamrock Chica as the main mascot. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/montgomery-gators-green-room",
+  "name": "Montgomery Gator's Green Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/ed/MontyRoom.jpeg/revision/latest?cb=20210314113937",
+  "shortDescription": "Montgomery Gator's Green Room is a minor location in Five Nights at Freddy's: Security Breach. It is the third room in Rockstar Row."
+ },
+ {
+  "id": "place/montys-gator-golf",
+  "name": "Monty's Gator Golf",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/50/Monty%27s_Logo.png/revision/latest?cb=20230711222828",
+  "shortDescription": "Monty's Gator Golf, also called Monty Golf, is an indoor golf course and one of the many attractions inside of Freddy Fazbear's Mega Pizzaplex, with it located on the Ground Floor. It appears in Five Nights at Freddy's: Security Breach and RUIN."
+ },
+ {
+  "id": "place/montys-ride-repair",
+  "name": "Monty's Ride Repair",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/05/Ruin_Gator_Cart.jpg/revision/latest?cb=20260908155809",
+  "shortDescription": "Monty's Ride Repair is a minor area located inside the abandoned Freddy Fazbear's Mega Pizzaplex. It appears in the Security Breach DLC RUIN."
+ },
+ {
+  "id": "place/parts-service-fnaf-sb",
+  "name": "Parts/Service (FNaF: SB)",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/ae/2AFB116D-BED3-4577-BA33-E3F1B8DB86A0.webp/revision/latest?cb=20220108022042",
+  "shortDescription": "Parts and Service is a location located within Basement 2 in Freddy Fazbear's Mega Pizzaplex where animatronics are taken in for repair. For the player, it is the place where you can upgrade Glamrock Freddy with Chica's voicebox, Monty's claws, and Roxy's eyes."
+ },
+ {
+  "id": "place/prize-counter-fnaf-sb",
+  "name": "Prize Counter (FNaF: SB)",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fa/Prize_sb.jpeg/revision/latest?cb=20220125230649",
+  "shortDescription": "The Prize Counter is a location inside Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/rehearsal-room",
+  "name": "Rehearsal Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/77/RockstarRowRehearsal.jpeg/revision/latest?cb=20220218225701",
+  "shortDescription": "The Rehearsal Room is a minor room located in Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/rockstar-row",
+  "name": "Rockstar Row",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1a/RockstarRowLogo.png/revision/latest?cb=20220111222255",
+  "shortDescription": "Rockstar Row is a large museum-like area located on Floor 1 within the Freddy Fazbear's Mega Pizzaplex for guests to explore. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/roxanne-wolfs-green-room",
+  "name": "Roxanne Wolf's Green Room",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3a/RoxyRoom.jpeg/revision/latest?cb=20210314002931",
+  "shortDescription": "Not what you're looking for? See Roxanne (disambiguation)."
+ },
+ {
+  "id": "place/roxy-raceway",
+  "name": "Roxy Raceway",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/7a/Roxraceway.png/revision/latest?cb=20230528121410",
+  "shortDescription": "Roxy Raceway is a large indoor go-kart track and one of the many locations inside of Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach and RUIN, and is themed around Roxanne Wolf."
+ },
+ {
+  "id": "place/sewers",
+  "name": "Sewers",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/63/Sewer.jpeg/revision/latest?cb=20210314114133",
+  "shortDescription": "The Sewers is a location located underneath Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach and can be accessed after crushing Glamrock Chica."
+ },
+ {
+  "id": "place/storage",
+  "name": "Storage",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "",
+  "shortDescription": "Storage is a location inside Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/superstar-daycare",
+  "name": "Superstar Daycare",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/ca/SuperStarDaycareLogo.webp/revision/latest?cb=20230626220724",
+  "shortDescription": "The Superstar Daycare is a large indoor playground and daycare center located on the ground floor of Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach and its DLC; RUIN."
+ },
+ {
+  "id": "place/superstar-cade",
+  "name": "Superstar-cade",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3a/EastArcade.png/revision/latest?cb=20220217005453",
+  "shortDescription": "Superstar-cade (otherwise known as the East Arcade) is an arcade area located on Floor 3 inside of Freddy Fazbear's Mega Pizzaplex and is connected to El Chip's. It appears inside Five Nights at Freddy's: Security Breach."
+ },
+ {
+  "id": "place/utility-tunnels",
+  "name": "Utility Tunnels",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6f/Utilidoors.png/revision/latest?cb=20210313151500",
+  "shortDescription": "The Utility Tunnels, also known as the Utilidors, is a minor location inside the Freddy Fazbear's Mega Pizzaplex. It appears in Five Nights at Freddy's: Security Breach and acts as another gateway to different attractions for Staff."
+ },
+ {
+  "id": "place/warehouse",
+  "name": "Warehouse",
+  "category": "place",
+  "location": "Freddy Fazbear's Mega Pizzaplex",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/10/993B5DFF-8EA8-4D86-9790-6725A61EC867.webp/revision/latest?cb=20220108021643",
+  "shortDescription": "The Warehouse, also known as the Endo Warehouse, is the minor storage/utility area in Freddy Fazbear's Mega Pizzaplex. It is where all the Glamrock Endoskeletons reside."
+ },
+ {
+  "id": "place/freddy-fazbears-pizza-ucn",
+  "name": "Freddy Fazbear's Pizza (UCN)",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b1/UCN_map.png/revision/latest?cb=20251007194227",
+  "shortDescription": "A new incarnation of Freddy Fazbear's Pizza is the main setting of Ultimate Custom Night. Although its origins are unknown, it does use elements from the previous pizzerias. It has an almost identical map layout to the first game, but all of the rooms have a different interior (even some are completely different). This version appears to be similar. However, the Show Stage is completely absent, and the Office can be customized with four different skins."
+ },
+ {
+  "id": "place/funtime-cove",
+  "name": "Funtime Cove",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/76/1098.png/revision/latest?cb=20190322233010",
+  "shortDescription": "Funtime Cove is one of the locations in Ultimate Custom Night, appearing as CAM 06. In this camera feed, which also bears a similar appearance to Pirate Cove from the first game, Funtime Foxy inhabits the stage. A sign will appear in front of the curtain displaying the time of Funtime Foxy's show, and the player must view CAM 06 as soon as that time occurs, or else Funtime Foxy will jumpscare the player. Like Bonnie and Foxy, Funtime Foxy can be alternatively removed by the Death Coin. Additionally, Plushtrap will also appear on this camera when summoned by Dee Dee, and when this occurs, the player must view him for several seconds to ward him off, or else he will jumpscare the player."
+ },
+ {
+  "id": "place/parts-service-ucn",
+  "name": "Parts/Service (UCN)",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/01/1102.png/revision/latest?cb=20180630142609",
+  "shortDescription": "Parts/Service returns in Ultimate Custom Night as CAM 08. This camera's primary purpose is the location of the retired Toy Freddy, who can be seen in front of a large monitor playing \"Five Nights with Mr. Hugs\". The player has to frequently check CAM 08 in order to help Toy Freddy play his game, by clicking on the cameras in his computer to check for Mr. Hugs and clicking the corresponding green button in order to close the right door to block him off. If the player fails to do so, then Toy Freddy will receive a \"Game Over\" from Mr. Hugs, and, subsequently, will make his way to the player's Office to jumpscare them. Alternatively, the player can use a Death Coin on Toy Freddy to remove him from the night and the need to check on him."
+ },
+ {
+  "id": "place/pirate-cove-ucn",
+  "name": "Pirate Cove (UCN)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/ad/594.png/revision/latest?cb=20180630201931",
+  "shortDescription": "The Pirate Cove is a location in Ultimate Custom Night, labelled as CAM 05."
+ },
+ {
+  "id": "place/prize-corner-ucn",
+  "name": "Prize Corner (UCN)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/7f/Prize_Corner_UCN.png/revision/latest?cb=20180810132849",
+  "shortDescription": "The Prize Corner is a location in Ultimate Custom Night, as one of the eight cameras that the player can view on the Monitor. It takes a form very similar to the Prize Corner from the second game."
+ },
+ {
+  "id": "place/supply-closet-ucn",
+  "name": "Supply Closet (UCN)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/09/722.png/revision/latest?cb=20190322231435",
+  "shortDescription": "The Supply Closet returns in Ultimate Custom Night as CAM 03. The only primary animatronic found here is Lefty, who is exclusively seen in this room."
+ },
+ {
+  "id": "place/the-office-ucn",
+  "name": "The Office (UCN)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/35/UNC_Standard_Office_Light.png/revision/latest?cb=20180705193739",
+  "shortDescription": "The Office that appears in Ultimate Custom Night is far exaggerated beyond reality, with two doors, a vent, a side vent next to the right door, and two giant hoses from the ceiling, resulting in six different paths of entry for the animatronics to attack the player. Added to this, there are two hidden trapdoors used by several animatronics (notably Toy Bonnie, Toy Chica, Withered Bonnie and Dee Dee), and these cannot be closed."
+ },
+ {
+  "id": "place/vents-ucn",
+  "name": "Vents (UCN)",
+  "category": "place",
+  "location": "Freddy Fazbear's Pizza",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f7/562.png/revision/latest?cb=20190323182325",
+  "shortDescription": "Vents are a series of (although unseen) locations in Ultimate Custom Night."
+ },
+ {
+  "id": "place/curse-of-dreadbear-mode",
+  "name": "Curse of Dreadbear (Mode)",
+  "category": "place",
+  "location": "The Freddy Fazbear Virtual Experience",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/bf/FallFest_83.png/revision/latest?cb=20251006142714",
+  "shortDescription": "The Curse of Dreadbear mode (also known as Halloween Hub by HandUnit) is a Halloween-themed DLC released in-universe by Fazbear Entertainment for The Freddy Fazbear Virtual Experience. This expansion features nightmare animatronics, new challenges, and some new faces. Out of game, this mode is included with the purchase of the Curse of Dreadbear DLC pack for Five Nights at Freddy's: Help Wanted."
+ },
+ {
+  "id": "place/game-over-room",
+  "name": "Game Over Room",
+  "category": "place",
+  "location": "The Freddy Fazbear Virtual Experience",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d2/FNaFVR-GameOver.jpg/revision/latest?cb=20200520204544",
+  "shortDescription": "The Game Over Room is the Freddy Fazbear Virtual Experience's location in Five Nights at Freddy's: Help Wanted where the player is sent upon failing the game mode. The player is given the option to restart the level they failed, or go back to the main menu."
+ },
+ {
+  "id": "place/prize-counter",
+  "name": "Prize Counter",
+  "category": "place",
+  "location": "The Freddy Fazbear Virtual Experience",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8f/VRShowtimeAchievement.jpg/revision/latest?cb=20191219023024",
+  "shortDescription": "It shares no resemblance to the Prize Corner in the second game; instead, it looks like a real prize counter that would be found somewhere like Chuck-E-Cheese, or that could be found at a real Freddy Fazbear's Pizzeria. The player can summon items that are unlocked by completing minigames here using the tablet-like device to the right of the player."
+ },
+ {
+  "id": "place/prize-room",
+  "name": "Prize Room",
+  "category": "place",
+  "location": "The Freddy Fazbear Virtual Experience",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/48/VRPrizeRoom.jpg/revision/latest?cb=20191207001347",
+  "shortDescription": "The Prize Room is the Freddy Fazbear Virtual Experience's location in Five Nights at Freddy's: Help Wanted. The room can be entered when beating the level successfully."
+ },
+ {
+  "id": "place/the-freddy-fazbear-virtual-experience",
+  "name": "The Freddy Fazbear Virtual Experience",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5f/HW1_hub.png/revision/latest?cb=20260622130646",
+  "shortDescription": "The Freddy Fazbear Virtual Experience is a virtual reality game released by Fazbear Entertainment and developed by Silver Parasol Games to make light of the rumors spread about the animatronics. It is the in-universe name for Five Nights at Freddy's: Help Wanted."
+ },
+ {
+  "id": "place/fazbear-orientation-program",
+  "name": "Fazbear Orientation Program",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/bf/Fazbear_Orientation_Program.png/revision/latest?cb=20251223185826",
+  "shortDescription": "The Fazbear Orientation Program is a virtual simulation used to train new Fazbear Entertainment employees; it serves as the main setting of Five Nights at Freddy's: Help Wanted 2."
+ },
+ {
+  "id": "place/murrays-costume-manor",
+  "name": "Murray's Costume Manor",
+  "category": "place",
+  "location": "Unknown",
+  "appearsIn": [
+   "Help Wanted 2",
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d1/Murray%27s_Sign.png/revision/latest?cb=20250830204457",
+  "shortDescription": "Murray's Costume Manor, acronymed as MCM, was a workshop owned by Murray Co., as well as serving as the primary location of Five Nights at Freddy's: Secret of the Mimic. The main purpose of the facility was to sell, rent, and house various mascot costumes, animatronics, and amusement attractions. It was first teased in an Update pack of Five Nights at Freddy's: Help Wanted 2."
+ },
+ {
+  "id": "place/prize-room-fnaf-hw2",
+  "name": "Prize Room (FNaF: HW2)",
+  "category": "place",
+  "location": "Fazbear Orientation Program",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/18/Prize_Room_HW2.png/revision/latest?cb=20241225025210",
+  "shortDescription": "The Prize Room is a location in Five Nights at Freddy's: Help Wanted 2. The room can be entered when beating any level successfully."
+ },
+ {
+  "id": "movie/five-nights-at-freddys",
+  "name": "Five Nights at Freddy's",
+  "category": "movie",
+  "releaseDate": "October 26, 2023 (Peacock), October 27, 2023 (Theaters), November 28, 2023 (Digital), December 12, 2023 (Night Shift Edition), June 24, 2024 (On Demand), October 30, 2024 (BlumFest 2024)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/23/FNaFMovie_FinalRelease_Poster.jpg/revision/latest?cb=20231122235947",
+  "shortDescription": "Five Nights at Freddy's is a supernatural horror feature film directed by Emma Tammi and is the first installment in the Five Nights at Freddy's film series, which is based on Scott Cawthon's video game series of the same name. Filming began on February 1, 2023, and wrapped on April 3, 2023, with 6 months of post-production work. The film was produced by Scott Cawthon Productions, LLC and Blumhouse Productions, LLC, distributed by Universal Pictures, and the animatronic cast was built by Jim Henson's Creature Shop."
+ },
+ {
+  "id": "movie/five-nights-at-freddys-2",
+  "name": "Five Nights at Freddy's 2",
+  "category": "movie",
+  "releaseDate": "December 5, 2025",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/dc/FNaF2Film_TheatricalPoster.jpg/revision/latest?cb=20251019032429",
+  "shortDescription": "Five Nights at Freddy's 2 is a supernatural horror feature film directed by Emma Tammi and is the second installment in the Five Nights at Freddy's film series, which is based on Scott Cawthon's video game series of the same name. Filming began on October 28, 2024, and wrapped on February 4, 2025, with under 11 months of post-production work. The film was produced by Scott Cawthon Productions, LLC and Blumhouse Productions, LLC, distributed by Universal Pictures, and the animatronic cast was built by Jim Henson's Creature Shop."
+ },
+ {
+  "id": "book/art-with-edge-five-nights-at-freddys",
+  "name": "Art with Edge, Five Nights at Freddy's",
+  "category": "book",
+  "author": "Crayola",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0e/FNaF-ArtWithEdge-frontcover.jpg/revision/latest?cb=20240728002206",
+  "shortDescription": "Art with Edge, Five Nights at Freddy's is an adult coloring book published on November 17, 2018 by Crayola LLC."
+ },
+ {
+  "id": "book/five-nights-at-freddys-1-the-silver-eyes",
+  "name": "Five Nights at Freddy's 1: The Silver Eyes",
+  "category": "book",
+  "author": "Scott Cawthon, Kira Breed-Wrisley",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/ed/TSECover2.jpg/revision/latest?cb=20241120131933",
+  "shortDescription": "Five Nights at Freddy's #1: The Silver Eyes, known in short as The Silver Eyes, is a horror mystery novel written by Scott Cawthon and Kira Breed-Wrisley, based on the best-selling video game series. It's the first entry in the original trilogy series. It was initially released on December 17, 2015, in various stores, both physically and digitally. It would later be rereleased on September 27, 2016, with a new logo and cover artwork."
+ },
+ {
+  "id": "book/five-nights-at-freddys-2-the-twisted-ones",
+  "name": "Five Nights at Freddy's 2: The Twisted Ones",
+  "category": "book",
+  "author": "Scott Cawthon, Kira Breed-Wrisley",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8c/FNaFTTO.jpg/revision/latest?cb=20231224021135",
+  "shortDescription": "Five Nights at Freddy's #2: The Twisted Ones, known in short as The Twisted Ones, is a horror mystery novel written by Scott Cawthon and Kira Breed-Wrisley. It is the second book in the original trilogy series, and it was published on June 27, 2017."
+ },
+ {
+  "id": "book/five-nights-at-freddys-3-the-fourth-closet",
+  "name": "Five Nights at Freddy's 3: The Fourth Closet",
+  "category": "book",
+  "author": "Scott Cawthon, Kira Breed-Wrisley",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1a/TheFourthClosetcover.jpg/revision/latest?cb=20241120131928",
+  "shortDescription": "Five Nights at Freddy's #3: The Fourth Closet, known in short as The Fourth Closet, is a horror mystery novel written by Scott Cawthon and Kira Breed-Wrisley. It is the third and final book in the original trilogy series, and it was released on June 26, 2018."
+ },
+ {
+  "id": "book/five-nights-at-freddys-graphic-novel-1-the-silver-eyes",
+  "name": "Five Nights at Freddy's Graphic Novel 1: The Silver Eyes",
+  "category": "book",
+  "author": "Scott Cawthon, Kira Breed-Wrisley",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/74/FNaF-Silver-Eyes-Graphic-Novel.jpg/revision/latest?cb=20231224021004",
+  "shortDescription": "Five Nights at Freddy's Graphic Novel #1: The Silver Eyes is a Five Nights at Freddy's graphic novel based on the first novel of the same name, and was published on December 26, 2019. The original story was written by Scott Cawthon and Kira Breed-Wrisley with illustrations done by Claudia Schröder."
+ },
+ {
+  "id": "book/five-nights-at-freddys-graphic-novel-2-the-twisted-ones",
+  "name": "Five Nights at Freddy's Graphic Novel 2: The Twisted Ones",
+  "category": "book",
+  "author": "Scott Cawthon, Kira Breed-Wrisley",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0d/TheTwistedOnes-UpdatedCover.png/revision/latest?cb=20231224021300",
+  "shortDescription": "Five Nights at Freddy's Graphic Novel #2: The Twisted Ones is a Five Nights at Freddy's graphic novel based on the second novel of the same name, and was published on February 2, 2021. The original story was written by Scott Cawthon and Kira Breed-Wrisley, and the novel was adapted into comic form by Christopher Hastings with illustrations done by Claudia Aguirre."
+ },
+ {
+  "id": "book/five-nights-at-freddys-graphic-novel-3-the-fourth-closet",
+  "name": "Five Nights at Freddy's Graphic Novel 3: The Fourth Closet",
+  "category": "book",
+  "author": "Scott Cawthon, Kira Breed-Wrisley",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b0/The_Fourth_Closet_Graphic_Novel.jpeg/revision/latest?cb=20231224020422",
+  "shortDescription": "Five Nights at Freddy's Graphic Novel #3: The Fourth Closet is a Five Nights at Freddy's graphic novel based on the third novel of the same name, and was published on December 28, 2021. The original story was written by Scott Cawthon and Kira Breed-Wrisley, and the novel was adapted into comic form by Christopher Hastings with illustrations done by Diana Camero."
+ },
+ {
+  "id": "book/five-nights-at-freddys-interactive-novel-0-vip",
+  "name": "Five Nights at Freddy's Interactive Novel 0: VIP",
+  "category": "book",
+  "author": "Scott Cawthon, Eugene Myers",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/40/VIP_cover.jpg/revision/latest?cb=20240719190352",
+  "shortDescription": "Five Nights at Freddy's Interactive Novel #0: VIP is the \"zeroth\" entry in the interactive novel series written by Scott Cawthon and Eugene Myers. It released on August 3, 2024, for free by Scholastic as a part of Five Nights at Freddy's 10-year anniversary lineup."
+ },
+ {
+  "id": "book/five-nights-at-freddys-interactive-novel-1-the-week-before",
+  "name": "Five Nights at Freddy's Interactive Novel 1: The Week Before",
+  "category": "book",
+  "author": "Scott Cawthon, Eugene Myers",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cc/FNaF-TheWeekBeforeNewCover.jpg/revision/latest?cb=20240504053611",
+  "shortDescription": "Five Nights at Freddy's Interactive Novel #1: The Week Before is the first entry in the Interactive Novel series written by Scott Cawthon and Eugene Myers that was released on September 3, 2024."
+ },
+ {
+  "id": "book/five-nights-at-freddys-interactive-novel-2-return-to-the-pit",
+  "name": "Five Nights at Freddy's Interactive Novel 2: Return to the Pit",
+  "category": "book",
+  "author": "Scott Cawthon, Adrienne Kress",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0c/RTTPNewCover.jpg/revision/latest?cb=20250428194448",
+  "shortDescription": "Five Nights at Freddy's Interactive Novel #2: Return to the Pit is a choose-your-own adventure book retelling of the Fazbear Frights story Into the Pit and is the second entry in the Interactive Novel series written by Scott Cawthon and Adrienne Kress. It was released on December 24, 2024."
+ },
+ {
+  "id": "book/five-nights-at-freddys-interactive-novel-3-escape-the-pizzaplex",
+  "name": "Five Nights at Freddy's Interactive Novel 3: Escape the Pizzaplex",
+  "category": "book",
+  "author": "Scott Cawthon, Lyndsay Ely",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/23/FNaF_EscapethePizzaplex_Cover2.jpg/revision/latest?cb=20250406223748",
+  "shortDescription": "Five Nights at Freddy's Interactive Novel #3: Escape the Pizzaplex is the fourth and final entry in the Interactive Novel series. The book was written by Scott Cawthon and Lyndsay Ely and published and distributed by Scholastic Corp., which released on April 1, 2025."
+ },
+ {
+  "id": "book/five-nights-at-freddys-secret-artifacts-confidential-evidence-from-the-archives-of-fazbear-entertainment-inc",
+  "name": "Five Nights at Freddy's Secret Artifacts: Confidential Evidence from the Archives of Fazbear Entertainment, Inc.",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6c/SecretArtifacts_PlaceholderCover.jpg/revision/latest?cb=20250117182844",
+  "shortDescription": "Five Nights at Freddy's Secret Artifacts: Confidential Evidence from the Archives of Fazbear Entertainment, Inc. was a novelty book with artifacts from various Fazbear restaurants. The book was being written by Scott Cawthon and was canceled on March 23, 2026."
+ },
+ {
+  "id": "book/five-nights-at-freddys-ultimate-guide-version-2-0",
+  "name": "Five Nights at Freddy's Ultimate Guide Version 2.0",
+  "category": "book",
+  "author": "Scott Cawthon, DJ Sterf, Scholastic Corp., Shari Last, Kelly Parra[1] (Uncredited)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4b/UltimateGuide2_Cover2.jpg/revision/latest?cb=20250702155502",
+  "shortDescription": "Five Nights at Freddy's Ultimate Guide Version 2.0, also known as Ultimate Guide 2.0, is an expanded guidebook detailing information and guides for the Five Nights at Freddy's franchise and is the sixth book in The Freddy Files series, along with being the sequel to Five Nights at Freddy's: The Ultimate Guide. The book was written by Scott Cawthon, DJ Sterf, Scholastic Corp., and Shari Last, with Scholastic publishing it on December 2, 2025."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-10-friendly-face",
+  "name": "Five Nights at Freddy's: Fazbear Frights 10: Friendly Face",
+  "category": "book",
+  "author": "Scott Cawthon, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/d8/10FriendlyFace.jpg/revision/latest?cb=20231211184555",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #10: Friendly Face is the tenth volume of the Fazbear Frights series. Written by Andrea Waggener with Scott Cawthon, it was released on September 7, 2021."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-11-prankster",
+  "name": "Five Nights at Freddy's: Fazbear Frights 11: Prankster",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/0a/FF-Prankster.jpeg/revision/latest?cb=20231211184800",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #11: Prankster is the eleventh volume of the Fazbear Frights series. Written by Elley Cooper and Andrea Waggener with Scott Cawthon, it was released on November 2, 2021."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-12-felix-the-shark",
+  "name": "Five Nights at Freddy's: Fazbear Frights 12: Felix the Shark",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fa/FF-FelixTheSharkUpdated.jpg/revision/latest?cb=20240419055346",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #12: Felix the Shark is the twelfth volume of the Fazbear Frights series. Written by Elley Cooper, Kelly Parra, and Andrea Waggener with Scott Cawthon, it was released on April 19, 2022 as a bonus alongside the third Fazbear Frights box set. While the physical version is exclusive to the box set, a digital version is sold separately. This book contains scrapped stories from the main Fazbear Frights series that were originally supposed to be in the other main eleven books. While this book is the core finale of the series, it is not connected to the main Fazbear Frights timeline and thus serves as a book bearing scrapped content."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-1-into-the-pit",
+  "name": "Five Nights at Freddy's: Fazbear Frights 1: Into the Pit",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/ff/FNaF-Into-The-Pit.jpeg/revision/latest?cb=20231211181447",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #1: Into the Pit is the first volume of the Fazbear Frights series. Written by Elley Cooper with Scott Cawthon, it was released on December 26, 2019. On January 23, 2024, a game for the book under the same name was announced and was released for Five Nights at Freddy's 10th anniversary."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-2-fetch",
+  "name": "Five Nights at Freddy's: Fazbear Frights 2: Fetch",
+  "category": "book",
+  "author": "Scott Cawthon, Andrea Waggener, Carly Anne West",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/20/FNaF-Fetch.jpeg/revision/latest?cb=20231211182354",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #2: Fetch is the second volume of the Fazbear Frights series. Written by Andrea Waggener and Carly Anne West with Scott Cawthon, it was released on March 3, 2020."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-3-1-35am",
+  "name": "Five Nights at Freddy's: Fazbear Frights 3: 1:35AM",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c9/FazbearFrights3.png/revision/latest?cb=20231211182732",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #3: 1:35AM is the third volume of the Fazbear Frights series. Written by Elley Cooper and Andrea Waggener with Scott Cawthon, it was released on May 5, 2020."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-4-step-closer",
+  "name": "Five Nights at Freddy's: Fazbear Frights 4: Step Closer",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/62/FazbearFrights-StepCloser.jpg/revision/latest?cb=20231211182940",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #4: Step Closer is the fourth volume of the Fazbear Frights series. Written by Elley Cooper, Kelly Parra, and Andrea Waggener with Scott Cawthon, it was released on July 7, 2020."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-5-bunny-call",
+  "name": "Five Nights at Freddy's: Fazbear Frights 5: Bunny Call",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fd/FF5_Bunny_Call.jpg/revision/latest?cb=20231211183124",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #5: Bunny Call is the fifth volume of the Fazbear Frights series. Written by Elley Cooper and Andrea Waggener with Scott Cawthon, it was released on September 1, 2020."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-6-blackbird",
+  "name": "Five Nights at Freddy's: Fazbear Frights 6: Blackbird",
+  "category": "book",
+  "author": "Scott Cawthon, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e0/FazbearFrights-Blackbird.jpg/revision/latest?cb=20231211183555",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #6: Blackbird is the sixth volume of the Fazbear Frights series. Written by Kelly Parra and Andrea Waggener with Scott Cawthon, it was released on December 29, 2020."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-7-the-cliffs",
+  "name": "Five Nights at Freddy's: Fazbear Frights 7: The Cliffs",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/83/TheCliff.png/revision/latest?cb=20231211183949",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #7: The Cliffs is the seventh volume of the Fazbear Frights series. Written by Elley Cooper and Andrea Waggener with Scott Cawthon, it was released on March 2, 2021."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-8-gumdrop-angel",
+  "name": "Five Nights at Freddy's: Fazbear Frights 8: Gumdrop Angel",
+  "category": "book",
+  "author": "Scott Cawthon, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c5/FF_GumdropAngel.jpeg/revision/latest?cb=20231211184217",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #8: Gumdrop Angel is the eighth volume of the Fazbear Frights series. Written by Andrea Waggener with Scott Cawthon, it was released on May 4, 2021."
+ },
+ {
+  "id": "book/five-nights-at-freddys-fazbear-frights-9-the-puppet-carver",
+  "name": "Five Nights at Freddy's: Fazbear Frights 9: The Puppet Carver",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1b/The_Puppet_Carver_Cover.jpg/revision/latest?cb=20231211184318",
+  "shortDescription": "Five Nights at Freddy's: Fazbear Frights #9: The Puppet Carver is the ninth volume of the Fazbear Frights series. Written by Elley Cooper with Scott Cawthon, it was released on July 6, 2021."
+ },
+ {
+  "id": "book/five-nights-at-freddys-security-breach-files",
+  "name": "Five Nights at Freddy's: Security Breach Files",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c5/Security_Breach_files_cover.jpeg/revision/latest?cb=20231224021529",
+  "shortDescription": "Five Nights at Freddy's: Security Breach Files is a Freddy Files guidebook that focuses on Security Breach-related information. It was released on September 20, 2022."
+ },
+ {
+  "id": "book/five-nights-at-freddys-security-breach-files-updated-edition",
+  "name": "Five Nights at Freddy's: Security Breach Files Updated Edition",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6a/SecurityBreach_UpdatedEdition_Cover2.jpg/revision/latest?cb=20231224021649",
+  "shortDescription": "Five Nights at Freddy's: Security Breach Files Updated Edition is an expanded Freddy Files guidebook that focuses on Security Breach and RUIN-related information. It was released on April 2, 2024, though despite this Scholastic released the book early on March 1, 2024, exclusively on their shop."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-1-lallys-game",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 1: Lally's Game",
+  "category": "book",
+  "author": "Scott Cawthon, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/7b/TftP1_NewCover2026.jpg/revision/latest?cb=20260810180517",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #1: Lally's Game is the first volume of the Tales from the Pizzaplex series. Written by Kelly Parra and Andrea Waggener with Scott Cawthon, it was released on July 19, 2022."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-2-3-happs-and-somniphobia",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 2/3: HAPPS and Somniphobia",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/2c/TalesFromthePizzaplex_Happs_Somniphobia_and_new_story.jpg/revision/latest?cb=20240611193207",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #2/#3: HAPPS and Somniphobia is a bind-up collection that includes stories from previous entries, \"HAPPS\" and \"Somniphobia.\" This book is exclusive to Walmart stores and contains a never-before-published story and a foldout poster. It was released on July 9, 2024."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-2-happs",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 2: HAPPS",
+  "category": "book",
+  "author": "Scott Cawthon, Elley Cooper, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6e/TftP2_NewCover2026.jpg/revision/latest?cb=20260811180259",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #2: HAPPS is the second volume of the Tales from the Pizzaplex series. Written by Elley Cooper and Andrea Waggener with Scott Cawthon, it was released on September 20, 2022."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-3-somniphobia",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 3: Somniphobia",
+  "category": "book",
+  "author": "Scott Cawthon, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/f2/TftP3_NewCover2026.jpg/revision/latest?cb=20260813180156",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #3: Somniphobia is the third volume of the Tales from the Pizzaplex series. Written by Kelly Parra and Andrea Waggener with Scott Cawthon, it was released on December 6, 2022."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-4-submechanophobia",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 4: Submechanophobia",
+  "category": "book",
+  "author": "Scott Cawthon, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/a/ae/TftP4_NewCover2026.jpg/revision/latest?cb=20260815180137",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #4: Submechanophobia is the fourth volume of the Tales from the Pizzaplex series. Written by Kelly Parra and Andrea Waggener with Scott Cawthon, it was released on December 27, 2022."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-5-the-bobbiedots-conclusion",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 5: The Bobbiedots Conclusion",
+  "category": "book",
+  "author": "Scott Cawthon, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3d/TftP5_NewCover2026.jpg/revision/latest?cb=20260817180110",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #5: The Bobbiedots Conclusion is the fifth volume of the Tales from the Pizzaplex series. Written by Andrea Waggener with Scott Cawthon, it was released on March 7, 2023."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-6-nexie",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 6: Nexie",
+  "category": "book",
+  "author": "Scott Cawthon, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e6/TftP6_NewCover2026.jpg/revision/latest?cb=20260821190213",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #6: Nexie is the sixth volume of the Tales from the Pizzaplex series. Written by Kelly Parra and Andrea Waggener with Scott Cawthon, it was released on May 2, 2023."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-7-tiger-rock",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 7: Tiger Rock",
+  "category": "book",
+  "author": "Scott Cawthon, Kelly Parra, Andrea Waggener",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6e/TftP7_NewCover2026.jpg/revision/latest?cb=20260822180401",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #7: Tiger Rock is the seventh volume of the Tales from the Pizzaplex series. Written by Kelly Parra and Andrea Waggener with Scott Cawthon, it was released on July 18, 2023."
+ },
+ {
+  "id": "book/five-nights-at-freddys-tales-from-the-pizzaplex-8-b7-2",
+  "name": "Five Nights at Freddy's: Tales from the Pizzaplex 8: B7-2",
+  "category": "book",
+  "author": "Scott Cawthon, Andrea Waggener, Kelly Parra",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3f/TftP8_NewCover2026.jpg/revision/latest?cb=20260826180237",
+  "shortDescription": "Five Nights at Freddy's: Tales from the Pizzaplex #8: B7-2 is the eighth and final volume of the Tales from the Pizzaplex series. Written by Andrea Waggener and Kelly Parra with Scott Cawthon, it was released on October 3rd, 2023."
+ },
+ {
+  "id": "book/five-nights-at-freddys-the-art-and-making-of-the-movies",
+  "name": "Five Nights at Freddy's: The Art and Making of the Movies",
+  "category": "book",
+  "author": "Scott Cawthon, Cala Spinner",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1f/ArtandMakingMovies_Cover.jpg/revision/latest?cb=20260405113625",
+  "shortDescription": "Five Nights at Freddy's: The Art and Making of the Movies is a behind-the-scenes book about the making of the 2023 horror film Five Nights at Freddy's and its 2025 sequel Five Nights at Freddy's 2. It's written by Scott Cawthon and Cala Spinner and set to be published by Scholastic Corp. on November 3, 2026 physically and November 17, 2026 digitally."
+ },
+ {
+  "id": "book/five-nights-at-freddys-the-freddy-files",
+  "name": "Five Nights at Freddy's: The Freddy Files",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/61/TFFPaperback.jpg/revision/latest?cb=20170802190553",
+  "shortDescription": "Five Nights at Freddy's: The Freddy Files is the official guidebook for the Five Nights at Freddy's franchise and the first original book of The Freddy Files series. It was released on August 29, 2017 in both paperback and Kindle versions."
+ },
+ {
+  "id": "book/five-nights-at-freddys-the-freddy-files-updated-edition",
+  "name": "Five Nights at Freddy's: The Freddy Files Updated Edition",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/31/TFF-UpdatedEdition.jpg/revision/latest?cb=20231224022617",
+  "shortDescription": "Five Nights at Freddy's: The Freddy Files Updated Edition is an expanded guidebook detailing information and guides for the Five Nights at Freddy's franchise, that was published on June 25, 2019. It is a second version of The Freddy Files."
+ },
+ {
+  "id": "book/five-nights-at-freddys-the-official-movie-novel",
+  "name": "Five Nights at Freddy's: The Official Movie Novel",
+  "category": "book",
+  "author": "Scott Cawthon, Seth Cuddeback, Emma Tammi",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/5e/FNaFMovie_Novel_cover2.webp/revision/latest?cb=20231224020758",
+  "shortDescription": "Five Nights at Freddy's: The Official Movie Novel is a novelization of the 2023 Five Nights at Freddy's film, and the first installment of the film series novelizations. The book was adapted by Andrea Waggener and written by Scott Cawthon, Seth Cuddeback, and Emma Tammi and was released on December 26, 2023, by Scholastic Corp. The audiobook release of the novel was released on the same day by Scholastic Audio and read by Suzanne Elise Freeman."
+ },
+ {
+  "id": "book/five-nights-at-freddys-the-official-movie-novel-2",
+  "name": "Five Nights at Freddy's: The Official Movie Novel 2",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/68/FNAF2NovelUpdatedCover.jpg/revision/latest?cb=20260123155026",
+  "shortDescription": "Five Nights at Freddy's: The Official Movie Novel #2 is a novelization of the 2025 horror film Five Nights at Freddy's 2, and the second installment of the film series novelizations. The book was adapted by Andrea Waggener, with a script written by Scott Cawthon, which released physically on May 5, 2026 and digitally on May 19, 2026 by Scholastic Corp."
+ },
+ {
+  "id": "book/five-nights-at-freddys-the-ultimate-guide",
+  "name": "Five Nights at Freddy's: The Ultimate Guide",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/25/FNaFTheUltimateGuideCover.jpg/revision/latest?cb=20231224021426",
+  "shortDescription": "Five Nights at Freddy's: The Ultimate Guide is an expanded guidebook detailing information and guides for the Five Nights at Freddy's franchise that was published on December 7, 2021."
+ },
+ {
+  "id": "book/five-nights-at-freddys-ticket-to-fun-ephemera-kit",
+  "name": "Five Nights at Freddy's: Ticket to Fun Ephemera Kit",
+  "category": "book",
+  "author": "Sarah Madsen",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c7/TTFEK_Cover.jpg/revision/latest?cb=20250428141702",
+  "shortDescription": "Five Nights at Freddy's: Ticket to Fun Ephemera Kit, also known has just Ticket to Fun, is a games and activities novelty book written by author Sarah Madsen and was published by Insight Editions on September 23, 2025."
+ },
+ {
+  "id": "book/the-official-five-nights-at-freddys-coloring-book",
+  "name": "The Official Five Nights at Freddy's Coloring Book",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/50/FNaF-ColoringBook.jpg/revision/latest?cb=20201226040817",
+  "shortDescription": "The Official Five Nights at Freddy's Coloring Book is the second coloring book by Scott Cawthon. It was published on January 5, 2021 by Scholastic Inc. The illustrator is Claudia Schröder."
+ },
+ {
+  "id": "book/the-official-five-nights-at-freddys-cookbook",
+  "name": "The Official Five Nights at Freddy's Cookbook",
+  "category": "book",
+  "author": "Rob Morris (writer), Kevin Pettman (additional writing)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8b/CookbookCover.png/revision/latest?cb=20231224020219",
+  "shortDescription": "The Official Five Nights at Freddy's Cookbook is a Five Nights at Freddy's book that was published by Scholastic. It is written by Rob Morris, with additional writing by Kevin Pettman."
+ },
+ {
+  "id": "book/the-official-five-nights-at-freddys-glow-in-the-dark-coloring-book",
+  "name": "The Official Five Nights at Freddy's Glow-in-the-Dark Coloring Book",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6d/FNaFBook_GlowinTheDarkCover.jpg/revision/latest?cb=20230913120850",
+  "shortDescription": "The Official Five Nights at Freddy's Glow-in-the-Dark Coloring Book is the third coloring book by Scott Cawthon, that was published by Scholastic Corp. on August 6, 2024. A deluxe version would release on July 17, 2025."
+ },
+ {
+  "id": "book/the-official-five-nights-at-freddys-how-to-draw",
+  "name": "The Official Five Nights at Freddy's How to Draw",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/14/How_to_Draw_Fnaf_cover.jpeg/revision/latest?cb=20211014015854",
+  "shortDescription": "The Official Five Nights at Freddy's How to Draw is a Five Nights at Freddy's activity book that published on January 4, 2022. The illustrator is Claudia Schröder."
+ },
+ {
+  "id": "book/the-official-five-nights-at-freddys-stickerpedia",
+  "name": "The Official Five Nights at Freddy's Stickerpedia",
+  "category": "book",
+  "author": "Scott Cawthon",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/35/FNaFStickerpedia_Cover2.jpg/revision/latest?cb=20250106164236",
+  "shortDescription": "The Official Five Nights at Freddy's Stickerpedia is a sticker activity book by author Scott Cawthon and published by Scholastic Corp. on May 6, 2025."
+ },
+ {
+  "id": "game/dead-by-daylight-chapter-36-five-nights-at-freddys",
+  "name": "Dead by Daylight Chapter 36: Five Nights at Freddy's",
+  "category": "game",
+  "releaseDate": "June 17, 2025",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/88/DbD_DieselGameBox.jpg/revision/latest?cb=20250617171126",
+  "shortDescription": "Dead by Daylight Chapter 36: Five Nights at Freddy's, also known as Dead by Daylight: Five Nights at Freddy's or DbD: FNaF, is a crossover chapter in the multiplayer asymmetrical survival horror game Dead by Daylight. The Chapter includes a new Killer, William Afton, known in-game as The Animatronic, a new map, Freddy Fazbear's Pizza, based on the location of the same name, and other content from the Five Nights at Freddy's franchise. The Chapter released on June 17, 2025, by Behaviour Interactive, Inc. for Windows via Steam and Epic Games, PlayStation consoles, XBOX consoles, and Nintendo Switch consoles."
+ },
+ {
+  "id": "game/five-laps-at-freddys",
+  "name": "Five Laps at Freddy's",
+  "category": "game",
+  "releaseDate": "August 7, 2024 (Demo), 2026 (Full Game)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/3e/Five_Laps_at_Freddy%27s_Logo.png/revision/latest?cb=20240803212027",
+  "shortDescription": "Five Laps at Freddy's, commonly abbreviated as FLaF, is an upcoming go-kart racing spin-off game, developed by Clickteam LLC. The demo was announced by Scottgames and was released on August 7, 2024, as a part of Five Nights at Freddy's 10-year anniversary lineup."
+ },
+ {
+  "id": "game/five-nights-at-freddys",
+  "name": "Five Nights at Freddy's",
+  "category": "game",
+  "releaseDate": "July 23, 2014 (Amazon; Demo), July 24, 2014 (IndieDB; Demo), August 8, 2014 (Desura), August 18, 2014 (Steam), August 24, 2014 (Android), August 26, 2014 (Amazon Fire OS), August 2014 (Android; Demo), September 11, 2014 (iOS), December 2, 2014 (Windows Phone), July 30, 2019 (iOS; RMST), August 19, 2019 (Android; RMST), November 11, 2019 (PlayStation), November 28, 2019 (Xbox), November 29, 2019 (Nintendo)",
+  "appearsIn": [
+   "FNaF 1"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/da/FNaF1.jpg/revision/latest?cb=20230410020858",
+  "shortDescription": "Five Nights at Freddy's, commonly abbreviated as FNaF and often referred to as Five Nights at Freddy's 1 or FNaF 1, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on August 8, 2014, for Windows, as the first installment in the Five Nights at Freddy's series. Shortly after, the game was ported to Android on August 24, 2014, Amazon Fire OS on August 26, 2014, iOS on September 11, 2014, and Windows Phone on December 2, 2014."
+ },
+ {
+  "id": "game/five-nights-at-freddys-2",
+  "name": "Five Nights at Freddy's 2",
+  "category": "game",
+  "releaseDate": "November 10, 2014 (Steam/Amazon), November 11, 2014 (IndieDB; demo), November 13, 2014 (Amazon Fire OS), November 14, 2014 (Desura), November 15, 2014 (Android), November 20, 2014 (iOS), December 2, 2014 (Windows Phone), October 29, 2019 (Android/iOS), (RMST), November 28, 2019 (Xbox), November 29, 2019 (PlayStation/Nintendo Switch)",
+  "appearsIn": [
+   "FNaF 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/e3/FNaF_2_Switch.jpg/revision/latest?cb=20210405111155",
+  "shortDescription": "Five Nights at Freddy's 2, commonly abbreviated as FNaF 2, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on November 10, 2014, for Windows, as the second installment in the Five Nights at Freddy's series. Shortly after, the game was ported to Amazon Fire OS on November 13, 2014, released on Desura on November 14, 2014, ported to Android on November 15, 2014, iOS on November 20, 2014, and Windows Phone on December 2, 2014."
+ },
+ {
+  "id": "game/five-nights-at-freddys-3",
+  "name": "Five Nights at Freddy's 3",
+  "category": "game",
+  "releaseDate": "March 2, 2015 (Steam), March 6, 2015 (Android), March 8, 2015 (Amazon Fire OS), March 11, 2015 (iOS), November 28, 2019 (Xbox), November 29, 2019 (PlayStaion/Nintendo Switch), February 4, 2020 (Mobile), (RMST)",
+  "appearsIn": [
+   "FNaF 3"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fd/FNaF_3_Switch.jpg/revision/latest?cb=20210405111619",
+  "shortDescription": "Five Nights at Freddy's 3, commonly abbreviated as FNaF 3, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on March 2, 2015, for Windows, as the third installment in the Five Nights at Freddy's series. The game was ported to Android on March 6, 2015, Amazon Fire OS on March 8, 2015, and iOS on March 11, 2015."
+ },
+ {
+  "id": "game/five-nights-at-freddys-4",
+  "name": "Five Nights at Freddy's 4",
+  "category": "game",
+  "releaseDate": "July 23, 2015 (Steam; Full Game/IndieDB; Demo), July 25, 2015 (Android), July 26, 2015 (Amazon Fire OS), August 3, 2015 (iOS), November 28, 2019 (Xbox), November 29, 2019 (PlayStation/Nintendo Switch), January 16, 2020 (Mobile), (RMST)",
+  "appearsIn": [
+   "FNaF 4"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/5/55/FNaF_4_Switch.jpg/revision/latest?cb=20210405111240",
+  "shortDescription": "Five Nights at Freddy's 4, originally named Five Nights at Freddy's 4: The Final Chapter during development and abbreviated as FNaF 4, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on July 23, 2015, for Windows, as the fourth installment in the Five Nights at Freddy's series. The game was ported to Android on July 25, 2015, Amazon Fire OS on July 26, 2015, and iOS on August 3, 2015."
+ },
+ {
+  "id": "game/five-nights-at-freddys-4-halloween-edition",
+  "name": "Five Nights at Freddy's 4: Halloween Edition",
+  "category": "game",
+  "releaseDate": "October 30, 2015",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fb/FNaF4-Halloween-Edition-Banner.png/revision/latest?cb=20260821232840",
+  "shortDescription": "Five Nights at Freddy's 4: Halloween Edition, commonly abbreviated as FNaF 4: HE, is an independent point-and-click sit-and-survive horror DLC add-on for Five Nights at Freddy's 4 developed and published by Scottgames, LLC, which released on October 30, 2015, for Windows."
+ },
+ {
+  "id": "game/five-nights-at-freddys-aaa-game",
+  "name": "Five Nights at Freddy's AAA Game",
+  "category": "game",
+  "releaseDate": "TBA",
+  "appearsIn": [],
+  "image": "",
+  "shortDescription": "The Five Nights at Freddy's AAA Game is an upcoming project relating to the Five Nights at Freddy's franchise. It is currently in development and is said to be a multiplayer game."
+ },
+ {
+  "id": "game/five-nights-at-freddys-ar-special-delivery",
+  "name": "Five Nights at Freddy's AR: Special Delivery",
+  "category": "game",
+  "releaseDate": "November 25, 2019",
+  "appearsIn": [
+   "AR: Special Delivery"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/87/FNaF-AR-icon.png/revision/latest?cb=20200417030513",
+  "shortDescription": "Five Nights at Freddy's AR: Special Delivery, also known as just Five Nights at Freddy's AR or Special Delivery, and abbreviated as FNaF AR or FNaF: SD, is an independent augmented reality horror game developed and published by Illumix, Inc., which released on November 25, 2019, for Android and iOS, and is the second spin-off in the Five Nights at Freddy's series."
+ },
+ {
+  "id": "game/five-nights-at-freddys-ar-special-delivery-dark-circus-encore",
+  "name": "Five Nights at Freddy's AR: Special Delivery - Dark Circus: Encore!",
+  "category": "game",
+  "releaseDate": "December 13, 2021",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/4/4d/DarkCircusEncore.png/revision/latest?cb=20211214024815",
+  "shortDescription": "Five Nights at Freddy's AR: Special Delivery - Dark Circus: Encore!, also known as just Dark Circus: Encore!, was an independent mixed reality episodic DLC for Five Nights at Freddy's AR: Special Delivery developed and published by Illumix, Inc., which released on December 13, 2021, for Android and iOS."
+ },
+ {
+  "id": "game/five-nights-at-freddys-help-wanted",
+  "name": "Five Nights at Freddy's: Help Wanted",
+  "category": "game",
+  "releaseDate": "May 28, 2019 (PCVR/PSVR), December 17, 2019 (Non-VR), May 21, 2020 (Nintendo Switch), July 16, 2020 (Meta Quest), October 30, 2020 (Xbox), October 27, 2020 (Mobile), November 21, 2023 (PS5/PSVR2)",
+  "appearsIn": [
+   "Help Wanted"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/ff/HelpWanted_SwitchKeyArt.jpg/revision/latest?cb=20250120215221",
+  "shortDescription": "Five Nights at Freddy's: Help Wanted, commonly abbreviated to FNaF: HW and also known as Five Nights at Freddy's VR or FNaF VR, is an independent sit-and-survive action horror game developed by Steel Wool Studios, Inc. and published by Scottgames, LLC, which released on May 28, 2019, for SteamVR, PlayStation VR, Oculus Rift, and HTC Vive, as the eighth installment in the Five Nights at Freddy's series. A non-VR mode was released on December 17, 2019, for Windows and PlayStation 4."
+ },
+ {
+  "id": "game/five-nights-at-freddys-help-wanted-curse-of-dreadbear",
+  "name": "Five Nights at Freddy's: Help Wanted - Curse of Dreadbear",
+  "category": "game",
+  "releaseDate": "October 23, 2019 (PCVR/PSVR), December 17, 2019 (Non-VR), December 15, 2020 (Meta Quest), September 28, 2021 (Nintendo Switch)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c9/CurseofDreadbear_SwitchKeyArt.jpg/revision/latest?cb=20250120215220",
+  "shortDescription": "Five Nights at Freddy's: Help Wanted - Curse of Dreadbear, also known as just Curse of Dreadbear and abbreviated as CoD, is an independent sit-and-survive action horror DLC for Five Nights at Freddy's: Help Wanted developed by Steel Wool Studios, Inc. and published by Scottgames, LLC, which released on October 23, 2019, for SteamVR, PlayStation VR, Oculus Rift, and HTC Vive. A non-VR mode was released on December 17, 2019, for Windows and PlayStation 4."
+ },
+ {
+  "id": "game/five-nights-at-freddys-help-wanted-2",
+  "name": "Five Nights at Freddy's: Help Wanted 2",
+  "category": "game",
+  "releaseDate": "December 14, 2023 (VR), May 9, 2024 (Meta Quest), June 20, 2024 (Non-VR), November 14, 2024 (Nintendo Switch), September 10, 2024 (PICO), December 3, 2024 (Xbox)",
+  "appearsIn": [
+   "Help Wanted 2"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/33/HelpWanted2_KeyArt_WithLogo.jpg/revision/latest?cb=20241117040341",
+  "shortDescription": "Five Nights at Freddy's: Help Wanted 2, commonly abbreviated to FNaF: HW2, is an independent sit-and-survive action horror game developed by Steel Wool Studios, Inc. and published by Scottgames, LLC, which released on December 14, 2023, for SteamVR and PlayStation VR2, as the tenth installment in the Five Nights at Freddy's series and the second installment in the Help Wanted sub-series. A non-VR mode was released on June 20, 2024, for Windows and PlayStation 5."
+ },
+ {
+  "id": "game/five-nights-at-freddys-into-madness",
+  "name": "Five Nights at Freddy's: Into Madness",
+  "category": "game",
+  "releaseDate": "TBA",
+  "appearsIn": [],
+  "image": "",
+  "shortDescription": "Five Nights at Freddy's: Into Madness is an upcoming game relating to Five Nights at Freddy's."
+ },
+ {
+  "id": "game/five-nights-at-freddys-into-the-pit",
+  "name": "Five Nights at Freddy's: Into the Pit",
+  "category": "game",
+  "releaseDate": "August 7, 2024 (Windows), September 27, 2024 (PlayStation and Xbox), October 31, 2024 (Nintendo Switch), June 20, 2025 (Physical), October 30, 2025 (Epic Games)",
+  "appearsIn": [
+   "Into the Pit"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/0/05/IntothePit_Keyart.png/revision/latest?cb=20240901154339",
+  "shortDescription": "Five Nights at Freddy's: Into the Pit, commonly abbreviated as FNaF: ItP, is an indie action-adventure horror video game adaptation of the Fazbear Frights story of the same name, Into the Pit. it was developed and published by Mega Cat Studios in partnership with Scottgames and is the seventh spin-off installment of the Five Nights at Freddy's series. The game was initially released on August 7, 2024, on Steam. It was originally going to released on August 8 for the franchise's 10-year anniversary, but following an accidental release on Nintendo Switch, the game was released a day early. This would be followed by PlayStation and Xbox ports on September 27, 2024, and Nintendo Switch on October 31, 2024."
+ },
+ {
+  "id": "game/five-nights-at-freddys-secret-of-the-mimic",
+  "name": "Five Nights at Freddy's: Secret of the Mimic",
+  "category": "game",
+  "releaseDate": "June 13, 2025, October 31, 2025 (PS5 Physical), December 16, 2025 (Xbox Series X/S/Nintendo Switch), April 28, 2026 (PSVR2), May 20, 2026 (VR)",
+  "appearsIn": [
+   "Secret of the Mimic"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cf/SecretoftheMimic_PSIcon2.jpg/revision/latest?cb=20250213015424",
+  "shortDescription": "Five Nights at Freddy's: Secret of the Mimic, commonly abbreviated to FNaF: SotM, is an independent free-roam survival horror video game developed by Steel Wool Studios, Inc. and published by Scottgames, LLC. It was released on June 13, 2025 for Windows and PlayStation 5 and is the eleventh installment in the Five Nights at Freddy's series. Ports to the Xbox Series X/S and Nintendo Switch released on December 16, 2025. A VR mode port was released on April 28, 2026 for PlayStation VR2 and May 20, 2026 for Windows."
+ },
+ {
+  "id": "game/five-nights-at-freddys-security-breach",
+  "name": "Five Nights at Freddy's: Security Breach",
+  "category": "game",
+  "releaseDate": "December 16, 2021 (PC/PS4/PS5), July 1, 2022 (Google Stadia), November 22, 2022 (Xbox), April 19, 2023 (Nintendo Switch)",
+  "appearsIn": [
+   "Security Breach"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1c/SecurityBreach_SwitchKeyArt.jpg/revision/latest?cb=20250120215222",
+  "shortDescription": "Five Nights at Freddy's: Security Breach, commonly abbreviated to FNaF: SB, is an independent free-roam survival horror game developed by Steel Wool Studios, Inc. and published by Scottgames, LLC, which released on December 16, 2021, for Windows and PlayStation, as the ninth installment in the Five Nights at Freddy's series. The game received Steam Deck \"Verified\" compatibility status on April 26, 2022. The game was ported to Google Stadia on July 1, 2022, Xbox on November 22, 2022, and, with the help of Pingle Studio, Ltd., Nintendo Switch on April 19, 2023. Steam Machine received the \"Verified\" compatibility status on July 10, 2026."
+ },
+ {
+  "id": "game/five-nights-at-freddys-security-breach-ruin",
+  "name": "Five Nights at Freddy's: Security Breach - RUIN",
+  "category": "game",
+  "releaseDate": "July 25, 2023 (Windows/PlayStation), April 23, 2024 (Xbox), December 12, 2024 (Nintendo Switch)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/12/RUIN.jpg/revision/latest?cb=20230725202429",
+  "shortDescription": "Five Nights at Freddy's: Security Breach - RUIN, commonly referred to as just RUIN, is an independent free-roam survival horror DLC for Five Nights at Freddy's: Security Breach developed by Steel Wool Studios, Inc. and published by Scottgames, LLC, which released on July 25, 2023, for Windows, Steam Deck, PlayStation 4, and PlayStation 5. The game was ported to Xbox consoles on April 23, 2024 and Nintendo Switch on December 12, 2024. Steam Machine received the \"Verified\" compatibility status on July 10, 2026."
+ },
+ {
+  "id": "game/five-nights-at-freddys-security-breach-2",
+  "name": "Five Nights at Freddy's: Security Breach 2",
+  "category": "game",
+  "releaseDate": "TBA",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/f/fc/Can_you_guess%3F/revision/latest?cb=20260809002545",
+  "shortDescription": "Five Nights at Freddy's: Security Breach 2 (Colloquial Title) is an upcoming independent game developed by Steel Wool Studios, Inc., and is the presumed twelfth installment of the Five Nights at Freddy's series. The title was teased on the franchise's 12-year anniversary."
+ },
+ {
+  "id": "game/five-nights-at-freddys-sister-location",
+  "name": "Five Nights at Freddy's: Sister Location",
+  "category": "game",
+  "releaseDate": "October 7, 2016 (Steam), December 22, 2016 (Android), January 3, 2017 (iOS), March 20, 2020 (Mobile), (RMST), June 18, 2020 (Nintendo Switch), July 9, 2020 (Xbox), July 22, 2020 (PlayStaion)",
+  "appearsIn": [
+   "Sister Location"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/c6/FNAFSL-NintendoSwitch.jpg/revision/latest?cb=20200619153939",
+  "shortDescription": "Five Nights at Freddy's: Sister Location, commonly abbreviated as FNaF: SL and often referred to as Five Nights at Freddy's 5 or FNaF 5, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on October 7, 2016, for Windows, as the fifth installment in the Five Nights at Freddy's series. The game was ported to Android on December 22, 2016 and iOS on January 3, 2017."
+ },
+ {
+  "id": "game/five-nights-at-freddys-sister-location-custom-night",
+  "name": "Five Nights at Freddy's: Sister Location - Custom Night",
+  "category": "game",
+  "releaseDate": "December 1, 2016 (Steam), December 22, 2016 (Android), January 3, 2017 (iOS), March 20, 2020 (Mobile; RMST), June 18, 2020 (Nintendo Switch), July 9, 2020 (Xbox), July 22, 2020 (PlayStation)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/6f/RoundTwo.JPG/revision/latest?cb=20161128021409",
+  "shortDescription": "Five Nights at Freddy's: Sister Location - Custom Night, primarily known as Custom Night, is an independent point-and-click sit-and-survive horror content update for Five Nights at Freddy's: Sister Location developed and published by Scottgames, LLC, which released on December 1, 2016, for Windows. Shortly after, the update would be ported to Android on December 22, 2016 and iOS on January 3, 2017."
+ },
+ {
+  "id": "game/five-nights-at-freddys-survival-crew",
+  "name": "Five Nights at Freddy's: Survival Crew",
+  "category": "game",
+  "releaseDate": "December 20, 2023 (Beta), N/A (Full Release)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/14/SurvivalCrew-icon.png/revision/latest?cb=20240823215548",
+  "shortDescription": "Five Nights at Freddy's: Survival Crew is an upcoming survival experience on Roblox created by Metaverse Team Frights."
+ },
+ {
+  "id": "game/fnaf-world",
+  "name": "FNaF World",
+  "category": "game",
+  "releaseDate": "January 21, 2016 (Steam), February 8, 2016 (Game Jolt; Rerelease), January 12, 2017 (Android)",
+  "appearsIn": [
+   "FNaF World"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/6/62/FNaFWorld-Steam-artwork.jpg/revision/latest?cb=20230811201320",
+  "shortDescription": "FNaF World, fully titled Five Nights at Freddy's World and also known as FNaF World 1, is an independent fantasy role-playing adventure game developed and published by Scottgames, LLC, which released on January 21, 2016, for Windows via Steam, and is the first spin-off in the Five Nights at Freddy's series. Shortly after the release, the game was removed from Steam on January 25, 2016 due to polarizing reviews, with an updated, free rerelease landing on Game Jolt on February 8, 2016."
+ },
+ {
+  "id": "game/fnaf-world-2",
+  "name": "FNaF World 2",
+  "category": "game",
+  "releaseDate": "TBA",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/bb/MegaCat_FNaFWorld2_Teaser.jpg/revision/latest?cb=20260808200506",
+  "shortDescription": "FNaF World 2 (Conjectural Title) is an upcoming independent game developed by Mega Cat Studios, Inc., and is the sequel to FNaF World. It was announced on the franchise's 12-year anniversary."
+ },
+ {
+  "id": "game/fnaf-world-halloween-edition",
+  "name": "FNaF World: Halloween Edition",
+  "category": "game",
+  "releaseDate": "October 28, 2015",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/c/cf/Fnafworldhalloweentitle.png/revision/latest?cb=20151029021234",
+  "shortDescription": "FNaF World: Halloween Edition, fully titled Five Nights at Freddy's World: Halloween Edition, is an independent action-adventure role-playing troll game developed and published by Scott Cawthon, which released on October 28, 2015, for Windows, as the second troll game in the Five Nights at Freddy's franchise, posing as the leaked release of FNaF World; the game is truly an edited version of Fighter Mage Bard, a previous title released by Scott Cawthon in 2014 for mobile devices."
+ },
+ {
+  "id": "game/fnaf-world-update-2",
+  "name": "FNaF World: Update 2",
+  "category": "game",
+  "releaseDate": "May 13, 2016 (Game Jolt), January 12, 2017 (Android)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/9b/Fnafworld23.jpg/revision/latest?cb=20190125171249",
+  "shortDescription": "FNaF World: Update 2, commonly referred to as Update 2, fully known as Five Nights at Freddy's World: Update 2, is an independent fantasy role-playing adventure DLC add-on for FNaF World developed and published by Scottgames, LLC, which released on May 13, 2016, for Windows. The update was also included in the Android port, which released on January 12, 2017, only to be removed from the store the following day."
+ },
+ {
+  "id": "game/freddy-fazbears-pizzeria-simulator",
+  "name": "Freddy Fazbear's Pizzeria Simulator",
+  "category": "game",
+  "releaseDate": "December 4, 2017 (Steam), December 13, 2017 (Game Jolt), August 13, 2019 (Mobile), October 30, 2020 (Xbox), October 31, 2020 (Nintendo Switch), March 31, 2021 (PlayStation)",
+  "appearsIn": [
+   "Pizzeria Simulator"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/3/38/FFPS_Switch.jpg/revision/latest?cb=20210405111047",
+  "shortDescription": "Freddy Fazbear's Pizzeria Simulator, commonly abbreviated to FFPS and also known as FNaF 6: Pizzeria Simulator, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on December 4, 2017, for Windows, and is the sixth installment of the Five Nights at Freddy's series."
+ },
+ {
+  "id": "game/freddy-in-space-2",
+  "name": "Freddy in Space 2",
+  "category": "game",
+  "releaseDate": "December 3, 2019",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/8/8d/FreddyInSpace2.png/revision/latest?cb=20260824003348",
+  "shortDescription": "Freddy in Space 2 is an independent side-scrolling shoot-'em-up adventure game developed and published by Scottgames, LLC, which released on December 3, 2019, for Windows, and is the third spin-off in the Five Nights at Freddy's series and the second installment in the Freddy in Space sub-series. It was created to bring awareness to the St. Jude Children's Research Hospital fundraiser hosted by Team Theorist."
+ },
+ {
+  "id": "game/freddy-in-space-3-chica-in-space",
+  "name": "Freddy in Space 3: Chica in Space",
+  "category": "game",
+  "releaseDate": "October 18, 2023",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/1/1a/Freddy_in_Space_3-_Chica_in_Space.png/revision/latest?cb=20231020103128",
+  "shortDescription": "Freddy in Space 3: Chica in Space, also known as just Freddy in Space 3 or Chica in Space, and released under FNAF: The Movie: The Game, is an independent side-scrolling shoot-'em-up adventure game developed and published by Scottgames, LLC, which released on October 18, 2023, for Windows via Game Jolt, and is the sixth spin-off in the Five Nights at Freddy's series and the third installment in the Freddy in Space sub-series."
+ },
+ {
+  "id": "game/funko-fusion-five-nights-at-freddys",
+  "name": "Funko Fusion - Five Nights at Freddy's",
+  "category": "game",
+  "releaseDate": "September 13, 2024 (Windows, PlayStation 5, Xbox Series X/S), December 6, 2024 (Nintendo Switch, PlayStation 4)",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/94/FunkoFusion-FranchisePageHeader.jpg/revision/latest?cb=20250121033628",
+  "shortDescription": "Funko Fusion is a third-person action-adventure game developed by 10:10 Games Ltd. in partnership with Funko Inc. and was released on September 13, 2024, for Windows, PlayStation 5, and Xbox Series X/S, followed by an Nintendo Switch and PlayStation 4 release on December 6, 2024."
+ },
+ {
+  "id": "game/halloween-update-fnaf1-3",
+  "name": "Halloween Update (FNaF1-3)",
+  "category": "game",
+  "releaseDate": "October 27, 2015",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/e/ec/Spooky_office.png/revision/latest?cb=20151028185748",
+  "shortDescription": "The Halloween Update is a minor seasonal update added to the first three Five Nights at Freddy's installments. In the fourth game, this Halloween update is a special optional update that either introduces new unlockable cheats and challenges or a reskin that replaces the original antagonists with new animatronics."
+ },
+ {
+  "id": "game/security-breach-furys-rage",
+  "name": "Security Breach: Fury's Rage",
+  "category": "game",
+  "releaseDate": "April 28, 2021",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/28/FurysRage-Menu.png/revision/latest?cb=20250924003110",
+  "shortDescription": "Security Breach: Fury's Rage is an independent side-scrolling beat-'em-up game developed and published by Scottgames, LLC, which released on April 28, 2021, for Windows, and is the fourth spin-off in the Five Nights at Freddy's series."
+ },
+ {
+  "id": "game/sister-location-ma",
+  "name": "Sister Location: MA",
+  "category": "game",
+  "releaseDate": "October 5, 2016",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/7/72/SL-TrollMenu.jpg/revision/latest?cb=20190515123731",
+  "shortDescription": "Sister Location: MA, fully known as Five Nights at Freddy's: Sister Location - Mature Audiences, is an independent sit-and-survive strategy troll game developed and published by Scott Cawthon, which released on October 5, 2016, for Windows, as the third troll game in the Five Nights at Freddy's franchise, posing as a mature version of Sister Location; the game is truly an edited version of Sit 'N Survive, a previous title released by Scott Cawthon in 2014 for mobile devices."
+ },
+ {
+  "id": "game/ultimate-custom-night",
+  "name": "Ultimate Custom Night",
+  "category": "game",
+  "releaseDate": "June 27, 2018 (Windows), April 24, 2020 (Android), April 28, 2020 (iOS), April 29, 2021 (Xbox), April 30, 2021 (PlayStation/Nintendo Switch)",
+  "appearsIn": [
+   "Ultimate Custom Night"
+  ],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/d/dc/UCN_Switch.jpg/revision/latest?cb=20230707005816",
+  "shortDescription": "Ultimate Custom Night, commonly abbreviated as UCN, is an independent point-and-click sit-and-survive horror game developed and published by Scottgames, LLC, which released on June 27, 2018, for Windows, and is the seventh installment of the Five Nights at Freddy's series."
+ },
+ {
+  "id": "game/ultimate-custom-night-demo",
+  "name": "Ultimate Custom Night Demo",
+  "category": "game",
+  "releaseDate": "June 21, 2018",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/9/9f/UCNDemo-Menu.jpg/revision/latest?cb=20190515131427",
+  "shortDescription": "The Ultimate Custom Night Demo is an independent adventure troll game developed and published by Scott Cawthon, which released on June 21, 2018, for Windows, as the fourth troll game in the Five Nights at Freddy's franchise, posing as the demo of Ultimate Custom Night; the game is truly an edited version of Doofas, a previous title by Scott Cawthon in 1994 and later publicly released in 2017 after being given to YouTuber Dawko during a charity stream."
+ },
+ {
+  "id": "game/youtooz-presents-five-nights-at-freddys",
+  "name": "Youtooz Presents: Five Nights at Freddy's",
+  "category": "game",
+  "releaseDate": "April 29, 2022",
+  "appearsIn": [],
+  "image": "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/2/2c/YoutoozPresentsIcon.jpg/revision/latest?cb=20220430015829",
+  "shortDescription": "Youtooz Presents: Five Nights at Freddy's, often shortened to Youtooz Presents: FNaF, was an independent arcade-like augmented reality game developed and published by Youtooz Inc., which released on April 29, 2022, for Android and iOS, and is the fifth spin-off in the Five Nights at Freddy's series. Augmio was removed off app stores on July 17, 2024, making Youtooz Presents: FNaF unplayable."
+ }
+]

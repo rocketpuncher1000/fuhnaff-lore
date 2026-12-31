@@ -1,17 +1,10 @@
-// Vercel serverless function: GET /api/lore
-// Auto-discovers lore data (characters, places, movies, books, games) from
-// the FNAF Fandom wiki's own categories and caches it at the edge, so the
-// wiki itself only gets hit roughly once a day regardless of visitor
-// traffic (see Cache-Control below).
-import * as manifest from "../lib/lore/manifest.mjs";
-import { fetchLoreData } from "../lib/lore/wiki.mjs";
-
-// Discovering across 10 games' worth of categories means fetching several
-// hundred wiki pages on a cache miss (~10s locally) — comfortably past
-// Vercel's 10s default, so this asks for more room. stale-while-revalidate
-// below means visitors essentially never wait on this: they get the cached
-// response while a slow cache-refresh happens in the background.
-export const config = { maxDuration: 60 };
+// GET /api/lore: every entry, from Neon. Vercel's CDN holds the answer for
+// five minutes, so the database sees a handful of reads an hour no matter how
+// many people visit. Falls back to the saved snapshot if the database is
+// missing, empty or down.
+import { getPool, hasDatabase } from "../lib/db/client.mjs";
+import { listEntries } from "../lib/db/lore.mjs";
+import { readSnapshot } from "../lib/lore/snapshot.mjs";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -19,12 +12,20 @@ export default async function handler(req, res) {
     return;
   }
 
-  try {
-    const data = await fetchLoreData(manifest);
-    res.setHeader("Cache-Control", "s-maxage=86400, stale-while-revalidate=604800");
-    res.status(200).json(data);
-  } catch (err) {
-    console.error(err);
-    res.status(502).json({ error: "Failed to fetch lore from the wiki" });
+  if (hasDatabase) {
+    try {
+      const entries = await listEntries(getPool());
+      if (entries.length > 0) {
+        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=86400");
+        res.status(200).json({ source: "database", entries });
+        return;
+      }
+      console.warn("lore_entries is empty; serving the snapshot");
+    } catch (err) {
+      console.error("Database read failed; serving the snapshot:", err);
+    }
   }
+
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60");
+  res.status(200).json({ source: "snapshot", entries: readSnapshot() });
 }

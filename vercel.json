@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run vercel-build",
+  "functions": {
+    "api/lore.js": { "includeFiles": "lib/lore/snapshot.json" }
+  },
+  "crons": [{ "path": "/api/sync", "schedule": "0 9 * * *" }]
+}

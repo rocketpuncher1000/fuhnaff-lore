@@ -1,0 +1,34 @@
+// GET /api/sync: refreshes the database from the wiki. Vercel calls it once a
+// day (see vercel.json) and sends CRON_SECRET as a bearer token; without that
+// variable set, the route refuses everyone.
+import { getPool, hasDatabase } from "../lib/db/client.mjs";
+import { upsertEntries } from "../lib/db/lore.mjs";
+import * as manifest from "../lib/lore/manifest.mjs";
+import { toEntries } from "../lib/lore/normalize.mjs";
+import { fetchLoreData } from "../lib/lore/wiki.mjs";
+
+// Several hundred wiki pages, eight at a time.
+export const config = { maxDuration: 60 };
+
+export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+  if (!hasDatabase) {
+    res.status(503).json({ error: "DATABASE_URL is not set" });
+    return;
+  }
+
+  try {
+    const entries = toEntries(await fetchLoreData(manifest));
+    if (entries.length === 0) throw new Error("The wiki returned no entries");
+    const written = await upsertEntries(getPool(), entries);
+    res.status(200).json({ found: entries.length, written });
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: "Sync failed; the database was left as it was" });
+  }
+}
