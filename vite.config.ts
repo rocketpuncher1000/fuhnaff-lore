@@ -21,11 +21,8 @@ export default defineConfig({
       ],
     },
   ],
-  // GitHub Pages serves this project from a /fuhnaff-lore subpath, so it
-  // needs that as the base; Vercel (and any other root-domain host) serves
-  // from "/". Vercel sets VERCEL=1 during its builds, so this picks the
-  // right one automatically. Override with BASE_PATH if neither fits.
-  base: process.env.BASE_PATH ?? (process.env.VERCEL ? "/" : "/fuhnaff-lore"),
+  // Served from the root of its domain. Set BASE_PATH to build for a subpath.
+  base: process.env.BASE_PATH ?? "/",
   // Vercel's image resizer (/_vercel/image, set up in vercel.json) only
   // exists on Vercel deployments, so other builds skip it.
   define: {
