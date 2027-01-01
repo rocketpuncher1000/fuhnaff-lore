@@ -23,13 +23,18 @@ create table if not exists lore_ratings (
   primary key (entry_id, visitor_id)
 );
 
--- Minigame high scores: each browser's best, signed with three initials.
+-- Minigame high scores: each browser's best, with no name.
 create table if not exists game_scores (
   game       text not null,                        -- a key of GAMES in lib/games.mjs
   visitor_id uuid not null,
-  initials   text not null check (initials ~ '^[A-Z0-9]{3}$'),
   score      integer not null check (score > 0),
   updated_at timestamptz not null default now(),
   primary key (game, visitor_id)
 );
+-- The public id of a score, which its browser remembers to recognise it.
+-- visitor_id must stay private: it's what lets a browser change its score.
+alter table game_scores add column if not exists entry_id uuid not null default gen_random_uuid();
+-- Scores were signed with initials for a while. The column is no longer used.
+alter table game_scores add column if not exists initials text;
+alter table game_scores alter column initials drop not null;
 create index if not exists game_scores_top on game_scores (game, score desc);

@@ -20,6 +20,11 @@ export const SHIFTS: { stalker: string; name: string; drain: number }[] = [
   { stalker: "character/golden-freddy", name: "Golden Freddy", drain: 1.5 },
 ];
 
+// What the browser remembers. `best` is per survived night; `top` is the best
+// shift of all, survived or not.
+export type Progress = { unlocked: number; best: Record<number, number>; top?: number };
+export const bestShift = (p: Progress | null) => Math.max(0, p?.top ?? 0, ...Object.values(p?.best ?? {}));
+
 export type Option = { id: string; label: string };
 export type Question = {
   type: "camera" | "closeup" | "file" | "debut";

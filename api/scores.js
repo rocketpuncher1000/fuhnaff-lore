@@ -1,12 +1,12 @@
-// GET  /api/scores                          -> { enabled, scores: { [game]: [{ initials, score }] } }
-// POST /api/scores {game, initials, score}  -> { scores }
+// GET  /api/scores                          -> { enabled, scores: { [game]: [{ id, score }] } }
+// POST /api/scores {game, score}            -> { scores, mine: { id, score } }
 //
 // One score per browser per game, its best. No account, IP address or other
 // personal data is stored.
 import { getPool, hasDatabase } from "../lib/db/client.mjs";
 import { listScores, saveScore } from "../lib/db/scores.mjs";
 import { getVisitor, rememberVisitor } from "../lib/db/visitor.mjs";
-import { cleanInitials, isValidScore } from "../lib/games.mjs";
+import { isValidScore } from "../lib/games.mjs";
 
 export default async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "POST") {
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const scores = await listScores(getPool());
-      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=15, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
       res.status(200).json({ enabled: true, scores });
       return;
     }
@@ -41,17 +41,16 @@ export default async function handler(req, res) {
       body = null;
     }
     const { game, score } = body ?? {};
-    const initials = cleanInitials(body?.initials);
-    if (!initials || !isValidScore(game, score)) {
-      res.status(400).json({ error: initials ? "That score can't be right" : "Pick other initials" });
+    if (!isValidScore(game, score)) {
+      res.status(400).json({ error: "That score can't be right" });
       return;
     }
 
     const visitorId = getVisitor(req);
-    await saveScore(getPool(), { game, visitorId, initials, score });
+    const mine = await saveScore(getPool(), { game, visitorId, score });
     rememberVisitor(res, visitorId);
     res.setHeader("Cache-Control", "no-store");
-    res.status(200).json({ scores: await listScores(getPool()) });
+    res.status(200).json({ scores: await listScores(getPool()), mine });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "High scores are unavailable" });

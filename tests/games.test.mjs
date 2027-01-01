@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, cleanInitials, isValidScore } from "../lib/games.mjs";
+import { GAMES, isValidScore } from "../lib/games.mjs";
 import { readSnapshot } from "../lib/lore/snapshot.mjs";
 import { BLACKOUT, NIGHTS, QUESTIONS, SHIFTS, blackOutName, cluesFor, dealNight, pointsFor } from "../src/games/nightShift/rules.ts";
 import { HOLES, PLUSHIES, multiplier, newGame, step, whack } from "../src/games/whack/engine.ts";
@@ -101,9 +101,7 @@ test("a perfect night stays under the score cap", () => {
   assert.ok(total < GAMES["night-shift"].maxScore, `total ${total}`);
 });
 
-test("only sensible scores and initials are accepted", () => {
-  assert.equal(cleanInitials(" tyn "), "TYN");
-  for (const bad of ["TY", "TYNE", "T N", "<b>", "fuk", null, 123]) assert.equal(cleanInitials(bad), null);
+test("only sensible scores are accepted", () => {
   assert.ok(isValidScore("night-shift", 500));
   for (const [game, score] of [["night-shift", 1e9], ["night-shift", 1.5], ["night-shift", 0], ["toString", 5], ["whack-a-plush", "9"]]) {
     assert.ok(!isValidScore(game, score));

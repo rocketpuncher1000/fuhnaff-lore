@@ -1,28 +1,37 @@
-import { useState } from "react";
-import { useStored } from "@/hooks/useStored";
-import { cleanInitials, type GameId } from "../../lib/games.mjs";
 import LedText from "./LedText";
-import type { Score, Scores } from "./useScores";
+import type { Score } from "./useScores";
 
-type BoardProps = { scores: Score[]; rows?: number; className?: string };
+const PLACES = ["1st", "2nd", "3rd", "4th", "5th"];
 
-// The top scores, on a digital scoreboard.
-export function HighScoreBoard({ scores, rows = 10, className = "" }: BoardProps) {
+const say = (row: Score | undefined, place: number) =>
+  row ? `${PLACES[place]}: ${row.score} points${row.mine ? ", your score" : ""}` : `${PLACES[place]}: nobody yet`;
+
+// The top five: a podium for the first three and two rows under it. Nobody is
+// named; only your own score is marked, and only on the device that set it.
+export function HighScoreBoard({ scores, className = "" }: { scores: Score[]; className?: string }) {
   return (
     <section aria-label="High scores" className={`led-board ${className}`}>
-      <h3 className="led-board-label text-center">High scores</h3>
-      <ol className="mt-2 flex flex-col gap-1.5">
-        {Array.from({ length: rows }, (_, i) => {
-          const row = scores[i];
+      <h3 className="led-board-label text-center">Top 5</h3>
+      <ol className="podium">
+        {[0, 1, 2].map((place) => {
+          const row = scores[place];
           return (
-            <li
-              key={i}
-              aria-label={row ? `${row.initials}, ${row.score} points` : "Empty"}
-              className={`flex items-center justify-between gap-3 ${i === 0 ? "text-amber" : "text-led"}`}
-            >
-              <LedText text={String(i + 1).padStart(2)} className="h-4 opacity-60" />
-              <LedText text={row?.initials ?? "---"} className="h-4" />
-              <LedText text={String(row?.score ?? 0).padStart(5)} className="h-4" />
+            <li key={place} aria-label={say(row, place)} data-place={place + 1} data-mine={row?.mine}>
+              {row?.mine && <span className="you-tag">You</span>}
+              <LedText text={row ? String(row.score) : "---"} className="h-4 text-led" />
+              <span className="podium-step">{place + 1}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <ol start={4} className="mt-2 flex flex-col gap-1">
+        {[3, 4].map((place) => {
+          const row = scores[place];
+          return (
+            <li key={place} aria-label={say(row, place)} className="flex items-center gap-2 px-1 py-1 text-led">
+              <span className="w-4 font-stamp text-lg leading-none text-muted">{place + 1}</span>
+              {row?.mine && <span className="you-tag">You</span>}
+              <LedText text={row ? String(row.score) : "---"} className="h-4 ml-auto" />
             </li>
           );
         })}
@@ -31,58 +40,12 @@ export function HighScoreBoard({ scores, rows = 10, className = "" }: BoardProps
   );
 }
 
-type EntryProps = { game: GameId; score: number; scores: Scores };
-
-// Sign a finished game with three initials, as on an arcade machine.
-export function SignScore({ game, score, scores }: EntryProps) {
-  const [initials, setInitials] = useStored("initials", "");
-  const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
-  const [error, setError] = useState<string | null>(null);
-  if (!scores.enabled || score <= 0) return null;
-  if (state === "saved") {
-    return (
-      <p role="status" className="font-mono text-sm text-marquee">
-        Saved. The board keeps your best score.
-      </p>
-    );
-  }
+// After a game: says so when the score just made the board.
+export function PlaceNews({ scores, score }: { scores: Score[]; score: number }) {
+  const place = scores.findIndex((s) => s.mine && s.score === score);
   return (
-    <form
-      className="flex flex-wrap items-center gap-2"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        const signed = cleanInitials(initials);
-        if (!signed) {
-          setError("Use three letters or numbers. Some initials aren't allowed.");
-          return;
-        }
-        setState("saving");
-        const problem = await scores.submit(game, signed, score);
-        setError(problem);
-        setState(problem ? "idle" : "saved");
-      }}
-    >
-      <label className="font-mono text-xs text-muted" htmlFor="initials">
-        Your initials
-      </label>
-      <input
-        id="initials"
-        value={initials}
-        onChange={(e) => setInitials(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
-        maxLength={3}
-        autoComplete="off"
-        autoCapitalize="characters"
-        spellCheck={false}
-        className="w-20 bg-void border border-hairline rounded-sm px-2 py-2 text-center font-mono text-lg tracking-[0.3em] uppercase text-marquee focus-visible:outline-2 focus-visible:outline-amber"
-      />
-      <button type="submit" disabled={state === "saving"} className="game-button">
-        {state === "saving" ? "Saving…" : "Save score"}
-      </button>
-      {error && (
-        <p role="alert" className="w-full font-mono text-xs text-amber">
-          {error}
-        </p>
-      )}
-    </form>
+    <p role="status" className="font-mono text-sm text-marquee empty:hidden">
+      {place >= 0 && score > 0 && `That's ${PLACES[place]} place on the board.`}
+    </p>
   );
 }
