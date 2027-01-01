@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useStored } from "@/hooks/useStored";
 import GameBar from "../GameBar";
-import { HighScoreBoard, SignScore } from "../HighScores";
+import { HighScoreBoard, PlaceNews } from "../HighScores";
 import LedText from "../LedText";
 import { sounds, unlock } from "../sound";
 import type { GameProps } from "../types";
@@ -48,17 +48,19 @@ export default function WhackAPlush({ active, scores, onBack, onOpen }: GameProp
     setPhase(next);
   }, []);
 
+  const { report } = scores;
   const finish = useCallback(() => {
     const game = gameRef.current;
     const record = game.score > bestRef.current;
     if (record) {
       bestRef.current = game.score;
       setBest(game.score);
+      report("whack-a-plush", game.score);
     }
     sounds.win();
     setResult({ game, record });
     go("done");
-  }, [go, setBest]);
+  }, [go, setBest, report]);
 
   // The drawing loop. Only the scoreboard inside the scene changes each frame,
   // so React stays out of it.
@@ -202,6 +204,7 @@ export default function WhackAPlush({ active, scores, onBack, onOpen }: GameProp
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [active, go, swing]);
 
+  const top = scores.top["whack-a-plush"] ?? [];
   const playing = phase === "playing" || phase === "countdown";
 
   const guide = (
@@ -236,7 +239,7 @@ export default function WhackAPlush({ active, scores, onBack, onOpen }: GameProp
             <h2 className="font-display text-lg mb-2">Plush prizes</h2>
             {guide}
           </div>
-          {scores.enabled && <HighScoreBoard scores={scores.top["whack-a-plush"] ?? []} rows={5} />}
+          {scores.enabled && <HighScoreBoard scores={top} />}
         </aside>
 
         <div className="relative flex-1 min-w-0 overflow-hidden arcade-room">
@@ -335,8 +338,8 @@ export default function WhackAPlush({ active, scores, onBack, onOpen }: GameProp
                         </li>
                       ))}
                     </ul>
-                    <SignScore game="whack-a-plush" score={result.game.score} scores={scores} />
-                    {scores.enabled && <HighScoreBoard scores={scores.top["whack-a-plush"] ?? []} rows={5} className="lg:hidden" />}
+                    <PlaceNews scores={top} score={result.game.score} />
+                    {scores.enabled && <HighScoreBoard scores={top} className="lg:hidden" />}
                     <div className="flex flex-wrap gap-2">
                       <button type="button" onClick={start} className="game-button is-main">
                         Play again

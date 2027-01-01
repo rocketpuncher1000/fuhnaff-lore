@@ -8,7 +8,7 @@ import { isClassified } from "@/lib/clearance";
 import { preloadImages } from "@/lib/lore";
 import type { LoreCardData } from "@/types/lore";
 import GameBar from "../GameBar";
-import { HighScoreBoard, SignScore } from "../HighScores";
+import { HighScoreBoard, PlaceNews } from "../HighScores";
 import LedText from "../LedText";
 import { shuffle } from "../random";
 import { sounds, unlock } from "../sound";
@@ -26,6 +26,7 @@ import {
   clockAt,
   dealNight,
   pointsFor,
+  type Progress,
   type Question,
 } from "./rules";
 
@@ -60,8 +61,6 @@ type Shift = {
   log: boolean[];
   ending: Ending | null;
 };
-
-export type Progress = { unlocked: number; best: Record<number, number> };
 
 type Props = GameProps & { cards: LoreCardData[] };
 
@@ -133,6 +132,15 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
     if (ending === "blackout") sounds.powerDown();
   }, [ending]);
 
+  // However a shift ends, its score counts.
+  const { report } = scores;
+  const finalScore = shift?.ending && !shift.training ? shift.score : 0;
+  useEffect(() => {
+    if (!finalScore) return;
+    setProgress((p) => ({ ...p, top: Math.max(p.top ?? 0, finalScore) }));
+    report("night-shift", finalScore);
+  }, [finalScore, report, setProgress]);
+
   // The next picture should be there when its question comes up.
   const upcoming = shift?.questions[shift.index + 1];
   useEffect(() => preloadImages([upcoming?.about.image], feedWidth(upcoming?.type)), [upcoming]);
@@ -198,6 +206,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
       setShift({ ...shift, score, ending: "clear" });
       if (!shift.training) {
         setProgress((p) => ({
+          ...p,
           unlocked: Math.max(p.unlocked, Math.min(NIGHTS, shift.night + 1)),
           best: { ...p.best, [shift.night]: Math.max(p.best[shift.night] ?? 0, score) },
         }));
@@ -279,7 +288,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
             <span className="block text-xs text-muted">Any night, no power drain, nothing comes for you. Scores don't count.</span>
           </span>
         </label>
-        {scores.enabled && <HighScoreBoard scores={top} rows={5} className="w-full max-w-xs" />}
+        {scores.enabled && <HighScoreBoard scores={top} className="w-full max-w-xs" />}
       </div>
     );
   } else if (shift.ending) {
@@ -306,7 +315,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
             <LedText text={`${String(right).padStart(2)}/${shift.questions.length}`} className="h-10 mt-1.5 text-amber" />
           </div>
         </div>
-        {!shift.training && <SignScore game="night-shift" score={shift.score} scores={scores} />}
+        {!shift.training && <PlaceNews scores={top} score={shift.score} />}
         {missed.length > 0 && (
           <div>
             <h3 className="font-display text-lg">Files to study</h3>
@@ -338,7 +347,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
             All nights
           </button>
         </div>
-        {scores.enabled && !shift.training && <HighScoreBoard scores={top} rows={5} />}
+        {scores.enabled && !shift.training && <HighScoreBoard scores={top} />}
       </div>
     );
   } else if (question) {

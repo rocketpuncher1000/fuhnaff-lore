@@ -5,7 +5,8 @@ import type { LoreCardData } from "@/types/lore";
 import type { GameId } from "../../lib/games.mjs";
 import plushies from "./whack/plushies.webp";
 import LedText from "./LedText";
-import NightShift, { type Progress } from "./nightShift/NightShift";
+import NightShift from "./nightShift/NightShift";
+import { bestShift, type Progress } from "./nightShift/rules";
 import { useScores, type Score, type Scores } from "./useScores";
 
 // Brings Three.js with it, so it's only downloaded when someone plays.
@@ -25,7 +26,7 @@ type CabinetProps = {
   color: string;
   blurb: string;
   best: number;
-  leader?: Score;
+  leader?: Score; // the top score on the board
   onPlay: () => void;
   onPeek?: () => void;
   children: ReactNode; // what's on the screen
@@ -45,8 +46,8 @@ function Cabinet({ title, color, blurb, best, leader, onPlay, onPeek, children }
           </span>
           {leader && (
             <span className="text-right">
-              <span className="led-board-label block">Leader</span>
-              <LedText text={`${leader.initials} ${String(leader.score).padStart(5)}`} className="h-5 mt-1.5 text-amber" />
+              <span className="led-board-label block">{leader.mine ? "Top score, yours" : "Top score"}</span>
+              <LedText text={String(leader.score).padStart(5, "0")} className="h-5 mt-1.5 text-amber" />
             </span>
           )}
         </span>
@@ -86,7 +87,7 @@ function Arcade({ cards, onPlay, scores }: ArcadeProps) {
           title="Night Shift"
           color="#7a1f1c"
           blurb="Name who's on camera before the power runs out. Five nights."
-          best={Math.max(0, ...Object.values(night.best))}
+          best={bestShift(night)}
           leader={scores.top["night-shift"]?.[0]}
           onPlay={() => onPlay("night-shift")}
         >
@@ -99,8 +100,20 @@ function Arcade({ cards, onPlay, scores }: ArcadeProps) {
   );
 }
 
+// A game's best score on this device.
+function localBest(game: GameId): number {
+  const read = (key: string) => {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? "null");
+    } catch {
+      return null;
+    }
+  };
+  return (game === "whack-a-plush" ? read("whackBest") : bestShift(read("nightShift"))) || 0;
+}
+
 export default function GamesPage({ play, active, cards, onPlay, onBack, onOpen }: Props) {
-  const scores = useScores();
+  const scores = useScores(localBest);
   const shared = { active, scores, onBack, onOpen };
   if (play === ("night-shift" satisfies GameId)) return <NightShift {...shared} cards={cards} />;
   if (play === ("whack-a-plush" satisfies GameId)) {
