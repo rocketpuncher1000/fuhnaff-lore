@@ -14,6 +14,7 @@ import { shuffle } from "../random";
 import { sounds, unlock } from "../sound";
 import type { GameProps } from "../types";
 import { useSound } from "../useSound";
+import type { Who } from "./Jumpscare";
 import {
   BOOST_COST,
   LURE_COST,
@@ -63,7 +64,7 @@ type Shift = {
 };
 
 // Only people who play with jumpscares on download it. If that fails, there's no scare.
-type Scare = { default: ComponentType<{ dark: number; onDone: () => void }> };
+type Scare = { default: ComponentType<{ who: Who; play: boolean; onDone: () => void }> };
 const loadJumpscare = (): Promise<Scare> =>
   import("./Jumpscare").catch(() => ({
     default: function NoScare({ onDone }: { onDone: () => void }) {
@@ -72,6 +73,7 @@ const loadJumpscare = (): Promise<Scare> =>
     },
   }));
 const Jumpscare = lazy(loadJumpscare);
+const TURNS: Who[] = ["burlap", "merrily", "tallow"];
 
 type Props = GameProps & { cards: LoreCardData[] };
 
@@ -84,7 +86,8 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   const [progress, setProgress] = useStored<Progress>("nightShift", { unlocked: 1, best: {} });
   const [training, setTraining] = useState(false);
   const [shift, setShift] = useState<Shift | null>(null);
-  const [scare, setScare] = useState<{ dark: number } | null>(null); // ms of darkness first
+  const [scare, setScare] = useState<Who | null>(null); // waiting out of sight until a night is lost
+  const turn = useRef(0);
   const endScare = useCallback(() => setScare(null), []);
   const [scares, setScares] = useStored("jumpscares", true);
   const [muted, setMuted] = useSound();
@@ -101,8 +104,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
 
   function clockIn(night: number) {
     unlock();
-    if (scares) void loadJumpscare(); // so it's there when it's needed
-    setScare(null);
+    setScare(scares && !training ? TURNS[turn.current % TURNS.length] : null);
     setShift({
       night,
       training,
@@ -143,9 +145,10 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
 
   const ending = shift?.ending;
   useEffect(() => {
-    if (ending === "blackout") sounds.powerDown();
-    if (scares && (ending === "blackout" || ending === "caught")) setScare({ dark: ending === "blackout" ? 1700 : 350 });
-    // Only when a shift ends, not when the setting changes.
+    if (ending === "clear") setScare(null);
+    else if (ending && scare) turn.current++; // they take turns
+    else if (ending === "blackout") sounds.powerDown();
+    // Only when a shift ends, not when the scare does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ending]);
 
@@ -198,17 +201,14 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
       const room = streak % PUSH_BACK === 0 ? Math.max(0, shift.room - 1) : shift.room;
       setShift({ ...shift, picked: id, log, streak, gained, score: shift.score + gained, room });
     } else {
-      sounds.wrong();
-      const room = shift.training ? 0 : Math.min(ROOMS.length - 1, shift.room + 1);
-      setShift({ ...shift, picked: id, log, streak: 0, gained: 0, room });
+      const room = shift.training ? 0 : shift.room + 1;
+      const caught = room === ROOMS.length - 1;
+      if (!caught || !scare) sounds.wrong();
+      setShift({ ...shift, picked: id, log, streak: 0, gained: 0, room, ending: caught ? "caught" : null });
     }
   }
   function next() {
     if (!shift || !answered) return;
-    if (shift.room === ROOMS.length - 1) {
-      setShift({ ...shift, ending: "caught" });
-      return;
-    }
     if (shift.index + 1 === shift.questions.length) {
       const score = shift.score + (shift.training ? 0 : Math.round(shift.power * 3));
       sounds.win();
@@ -265,7 +265,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
           <TriangleAlert aria-hidden="true" className="w-7 h-7 shrink-0 text-amber" />
           <div>
             <p className="font-display text-lg leading-tight">Warning: this game has jumpscares</p>
-            <p className="mt-1 text-sm text-muted">If you lose a night, Old Tallow, our own burnt wax animatronic, jumps at the screen with a loud scream.</p>
+            <p className="mt-1 text-sm text-muted">The moment you lose a night, one of our own animatronics jumps at the screen with a loud scream.</p>
             <label className="mt-3 flex items-center gap-3 font-mono text-sm cursor-pointer w-fit">
               <input type="checkbox" checked={scares} onChange={(e) => setScares(e.target.checked)} className="w-5 h-5 shrink-0 accent-marquee" />
               Jumpscares on
@@ -316,7 +316,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
     const right = shift.log.filter(Boolean).length;
     const text = {
       clear: ["6:00 AM", shift.training ? "Training done." : shift.night < NIGHTS ? `Night ${shift.night + 1} is open.` : "You survived every night."],
-      caught: ["Caught", `${SHIFTS[shift.night - 1].name} reached your office at ${clockAt(shift.index)} AM.${scares ? " It let Old Tallow in." : ""}`],
+      caught: ["Caught", `${SHIFTS[shift.night - 1].name} reached your office at ${clockAt(shift.index)} AM.${question ? ` The answer was ${question.options.find((o) => o.id === question.answer)?.label}.` : ""}`],
       blackout: ["Power out", `The lights went at ${clockAt(shift.index)} AM. Think faster, or boost less.`],
     }[shift.ending];
     body = (
@@ -494,12 +494,12 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
                   {shift.gained > 0
                     ? `Right. +${shift.gained} points.${shift.streak % PUSH_BACK === 0 && !shift.training ? " It backs off." : ""}`
                     : `It was ${question.options.find((o) => o.id === question.answer)?.label}.${
-                        shift.training ? "" : shift.room === ROOMS.length - 1 ? " Something is at your door." : " It moves closer."
+                        shift.training ? "" : " It moves closer."
                       }`}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <button ref={nextButton} type="button" onClick={next} className="game-button is-main">
-                    {shift.room === ROOMS.length - 1 ? "Look up" : shift.index + 1 === shift.questions.length ? "Finish the shift" : "Next"}
+                    {shift.index + 1 === shift.questions.length ? "Finish the shift" : "Next"}
                   </button>
                   <button type="button" onClick={() => onOpen(about.id)} className="game-link text-sm">
                     Read this file
@@ -545,9 +545,9 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
         )}
       </GameBar>
       {body}
-      {scare && (
-        <Suspense fallback={<div className="jumpscare" />}>
-          <Jumpscare dark={scare.dark} onDone={endScare} />
+      {shift && scare && (
+        <Suspense fallback={shift.ending && <div className="jumpscare" />}>
+          <Jumpscare who={scare} play={!!shift.ending} onDone={endScare} />
         </Suspense>
       )}
     </div>

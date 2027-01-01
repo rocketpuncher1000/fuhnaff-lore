@@ -86,12 +86,6 @@ export const sounds = {
   right: () => tune([587, 880], 0.08, "triangle", 0.12),
   wrong: () => tone({ from: 160, to: 70, length: 0.4, type: "sawtooth", gain: 0.09 }),
   tool: () => noise(0.16, 2600, 0.12),
-  // Something in the dark, breathing in.
-  dread: () => {
-    tone({ from: 46, to: 62, length: 1, type: "sawtooth", gain: 0.16 });
-    tone({ from: 49, to: 67, length: 1, type: "sawtooth", gain: 0.12 });
-    [0.35, 0.45, 0.55, 0.65, 0.75].forEach((at, i) => tone({ from: 1400 - i * 90, to: 500, at, length: 0.04, gain: 0.03 }));
-  },
   // A goat's scream through a broken speaker: voices that don't agree.
   jumpscare: () => {
     noise(1.3, 5200, 0.34);
