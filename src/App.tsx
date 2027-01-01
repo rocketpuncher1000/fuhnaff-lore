@@ -16,7 +16,7 @@ import { buildIndex, gamesIn, loadLongText, loadLore, preloadImages, withLongTex
 import { buildVariants } from "./lib/variants";
 import type { LoreCardData } from "./types/lore";
 
-const NightShift = lazy(() => import("./components/NightShift"));
+const GamesPage = lazy(() => import("./games/GamesPage"));
 const CorkBoard = lazy(() => import("./components/CorkBoard"));
 
 const CATEGORY_TABS = [
@@ -28,6 +28,8 @@ const CATEGORY_TABS = [
   { value: "movie", label: "Films" },
   { value: "saved", label: "Pinned" },
 ];
+
+const GAME_TITLES: Record<string, string> = { "whack-a-plush": "Whack-a-Plush", "night-shift": "Night shift quiz" };
 
 const ITEMS_PER_PAGE = 20;
 const NO_CARDS: LoreCardData[] = [];
@@ -65,7 +67,7 @@ function App() {
   }, []);
   const cards = useMemo(() => (loaded && long ? withLongText(loaded, long) : (loaded ?? NO_CARDS)), [loaded, long]);
 
-  const { view, setFilters, openBoard, openEntry, swapEntry, closeEntry } = useUrlState();
+  const { view, setFilters, openBoard, openGame, openEntry, swapEntry, closeEntry } = useUrlState();
   const { enabled: ratingsEnabled, ratings, mine, rate } = useRatings();
   const [savedList, setSavedList] = useStored<string[]>("savedEntries", []);
   const wide = useMediaQuery("(min-width: 768px)");
@@ -76,7 +78,6 @@ function App() {
   const [storedClearance, setClearance] = useStored<Clearance>("clearance", 0);
   const clearance: Clearance = storedClearance === 1 || storedClearance === 2 ? storedClearance : 0;
   const archive = useMemo(() => ({ clearance, setClearance, ratings }), [clearance, setClearance, ratings]);
-  const [quizOpen, setQuizOpen] = useState(false);
 
   const savedIds = useMemo(() => new Set(savedList), [savedList]);
   const toggleSaved = useCallback(
@@ -156,15 +157,14 @@ function App() {
       ? isClassified(openCard, clearance)
         ? "Classified file"
         : openCard.name
-      : view.board && "Case board";
+      : view.board
+        ? "Case board"
+        : view.play && (GAME_TITLES[view.play] ?? "Minigames");
     document.title = name ? `${name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
-  }, [openCard, clearance, view.board]);
+  }, [openCard, clearance, view.board, view.play]);
 
-  const quizCharacters = useMemo(
-    () => cards.filter((c) => c.category === "character" && c.image && !isClassified(c, clearance)),
-    [cards, clearance]
-  );
-  const closeQuiz = useCallback(() => setQuizOpen(false), []);
+  // The board and the 3D cabinet fit the window instead of scrolling.
+  const fillsScreen = !!view.board || view.play === "whack-a-plush";
 
   let emptyMessage = "No files match. Try another search or game.";
   if (loadFailed) emptyMessage = "The archive didn't load. Check your connection and refresh the page.";
@@ -181,7 +181,7 @@ function App() {
           onCloseDrawer={closeDrawer}
           tabs={tabs}
           category={view.cat}
-          onCategory={(cat) => setFilters({ cat, board: "" })}
+          onCategory={(cat) => setFilters({ cat, board: "", play: "" })}
           searchQuery={view.q}
           onSearch={(q) => setFilters({ q })}
           game={view.game}
@@ -191,17 +191,19 @@ function App() {
           onSort={(sort) => setFilters({ sort })}
           canSortByFear={ratingsEnabled}
           onShuffle={() => openEntry(cards[Math.floor(Math.random() * cards.length)].id)}
-          onNightShift={() => setQuizOpen(true)}
           boardOpen={!!view.board}
           onBoard={() => view.board !== "all" && openBoard("all")}
+          gamesOpen={!!view.play}
+          onGames={() => view.play !== "all" && openGame("all")}
           ready={cards.length > 0}
         />
 
         <div
           inert={!wide && drawerOpen}
-          className={`min-w-0 flex-1 flex flex-col ${view.board ? "h-dvh" : "min-h-dvh"}`}
+          className={`min-w-0 flex-1 flex flex-col ${fillsScreen ? "h-dvh" : "min-h-dvh"}`}
         >
-          {!wide && (
+          {/* A minigame has its own bar, with the way back to the arcade. */}
+          {!wide && (!view.play || view.play === "all") && (
             <div className="sticky top-0 z-20 shrink-0 h-13 px-1.5 pr-3 flex items-center gap-1.5 bg-panel border-b border-hairline">
               <button
                 type="button"
@@ -213,16 +215,20 @@ function App() {
               >
                 <Menu className="w-5 h-5" />
               </button>
-              {view.board ? (
-                <p className="font-display text-lg text-parchment">Case board</p>
+              {view.board || view.play ? (
+                <p className="font-display text-lg text-parchment">{view.board ? "Case board" : "Minigames"}</p>
               ) : (
                 <SearchBox value={view.q} onChange={(q) => setFilters({ q })} />
               )}
             </div>
           )}
 
-          <main className={`flex-1 ${view.board ? "min-h-0 flex flex-col" : ""}`}>
-            {view.board ? (
+          <main className={`flex-1 ${fillsScreen ? "min-h-0 flex flex-col" : ""}`}>
+            {view.play ? (
+              <Suspense fallback={<p className="p-10 text-center font-mono text-xs text-muted uppercase">Opening the arcade…</p>}>
+                <GamesPage play={view.play} active={!openCard} cards={cards} onPlay={openGame} onBack={() => openGame("all")} onOpen={openEntry} />
+              </Suspense>
+            ) : view.board ? (
               loaded && textSettled ? (
                 <Suspense fallback={<p className="p-10 text-center font-mono text-xs text-muted uppercase">Pinning up the board…</p>}>
                   <CorkBoard
@@ -277,7 +283,7 @@ function App() {
             )}
           </main>
 
-          {!view.board && <Footer />}
+          {!view.board && (!view.play || view.play === "all") && <Footer />}
         </div>
       </div>
 
@@ -290,7 +296,7 @@ function App() {
           onToggleSaved={toggleSaved}
           onOpen={openEntry}
           onSwap={swapEntry}
-          onPickGame={(game) => setFilters({ cat: "all", game, q: "", entry: "", board: "" })}
+          onPickGame={(game) => setFilters({ cat: "all", game, q: "", entry: "", board: "", play: "" })}
           ratingsEnabled={ratingsEnabled}
           rating={ratings[openCard.id]}
           myRating={mine[openCard.id]}
@@ -301,19 +307,6 @@ function App() {
           isFirst={position <= 0}
           isLast={position === siblings.length - 1}
         />
-      )}
-
-      {quizOpen && (
-        <Suspense fallback={null}>
-          <NightShift
-            characters={quizCharacters}
-            onClose={closeQuiz}
-            onOpen={(id) => {
-              closeQuiz();
-              openEntry(id);
-            }}
-          />
-        </Suspense>
       )}
     </ArchiveContext.Provider>
   );

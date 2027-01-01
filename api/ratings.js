@@ -3,17 +3,9 @@
 //
 // One vote per browser per entry, tied to a random cookie. No account, IP
 // address or other personal data is stored.
-import { randomUUID } from "node:crypto";
 import { getPool, hasDatabase } from "../lib/db/client.mjs";
 import { listRatings, saveRating } from "../lib/db/lore.mjs";
-
-const COOKIE = "lore_visitor";
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-
-function readVisitor(req) {
-  const match = (req.headers.cookie ?? "").match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
-  return match && UUID.test(match[1]) ? match[1] : null;
-}
+import { getVisitor, rememberVisitor } from "../lib/db/visitor.mjs";
 
 export default async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "POST") {
@@ -53,13 +45,13 @@ export default async function handler(req, res) {
       return;
     }
 
-    const visitorId = readVisitor(req) ?? randomUUID();
+    const visitorId = getVisitor(req);
     const totals = await saveRating(getPool(), { entryId: id, visitorId, rating });
     if (!totals) {
       res.status(404).json({ error: "No such entry" });
       return;
     }
-    res.setHeader("Set-Cookie", `${COOKIE}=${visitorId}; Path=/api; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`);
+    rememberVisitor(res, visitorId);
     res.setHeader("Cache-Control", "no-store");
     res.status(200).json(totals);
   } catch (err) {
