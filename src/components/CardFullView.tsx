@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowBigLeft, ArrowBigRight, Heart, Link, Lock, Paperclip, X } from "lucide-react";
 import { useArchive } from "@/hooks/useArchive";
+import { backdropFor } from "@/lib/backdrops";
 import { useDialog } from "@/hooks/useDialog";
 import {
   clearanceTitle,
@@ -16,6 +17,7 @@ import type { VariantIndex } from "@/lib/variants";
 import type { LoreCardData, Rating } from "@/types/lore";
 import FearRating from "./FearRating";
 import FeedImage from "./FeedImage";
+import FeedMedia from "./FeedMedia";
 import Mention, { ThreatPips } from "./Mention";
 import { RedactedBlock, RedactedTerm } from "./Redacted";
 import Stamp from "./Stamp";
@@ -254,7 +256,7 @@ export default function CardFullView({
                     {classified ? (
                       <span className="font-mono text-xs text-paper/80 uppercase tracking-widest">photo withheld</span>
                     ) : (
-                      <FeedImage src={card.image} alt={card.name} width={1000} className="p-3" eager />
+                      <FeedMedia key={card.id} card={card} />
                     )}
                   </div>
                   <figcaption className="font-hand text-lg text-ink text-center mt-1.5 truncate">
@@ -420,7 +422,7 @@ export default function CardFullView({
                             {hidden ? (
                               <span className="font-mono text-[9px] text-paper/80 uppercase">withheld</span>
                             ) : (
-                              <FeedImage src={other.image} alt="" width={200} className="p-1" />
+                              <FeedImage src={other.image} alt="" width={200} className="p-1" backdrop={backdropFor(other)} />
                             )}
                           </span>
                           <span className="block px-2 py-1.5 font-mono text-[10px] text-ink truncate">

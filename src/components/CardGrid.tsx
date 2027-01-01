@@ -26,13 +26,14 @@ export default function CardGrid({ cards, savedIds, ratings, clearance, emptyMes
     <div className="flex flex-col items-center" aria-busy={!cards}>
       <div className="w-fit grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-6 px-4 py-6 sm:p-10 justify-center">
         {cards
-          ? cards.map((card) => (
+          ? cards.map((card, i) => (
               <LoreCard
                 key={card.id}
                 card={card}
                 saved={savedIds.has(card.id)}
                 rating={ratings[card.id]}
                 clearance={clearance}
+                eager={i < 6}
                 onOpen={onOpen}
                 onToggleSaved={onToggleSaved}
               />

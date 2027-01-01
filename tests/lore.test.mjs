@@ -4,7 +4,8 @@ import * as cheerio from "cheerio";
 import { entryToRow, normalizeGame, rowToEntry, toEntries } from "../lib/lore/normalize.mjs";
 import { readSnapshot } from "../lib/lore/snapshot.mjs";
 import { deriveAppearsIn, extractDescriptions, gameTags } from "../lib/lore/wiki.mjs";
-import { buildIndex, resizedImage } from "../src/lib/lore.ts";
+import { resizedImage } from "../lib/lore/pictures.mjs";
+import { buildIndex } from "../src/lib/lore.ts";
 
 const snapshot = readSnapshot();
 const byId = new Map(snapshot.map((e) => [e.id, e]));

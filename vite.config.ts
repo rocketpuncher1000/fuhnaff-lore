@@ -5,7 +5,22 @@ import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Start fetching the cards alongside the script instead of after it. Only
+    // Vercel builds write lore.json (scripts/db-setup.mjs).
+    Boolean(process.env.VERCEL) && {
+      name: "preload-lore",
+      transformIndexHtml: () => [
+        {
+          tag: "link",
+          attrs: { rel: "preload", href: "/lore.json", as: "fetch", crossorigin: "anonymous" },
+          injectTo: "head" as const,
+        },
+      ],
+    },
+  ],
   // GitHub Pages serves this project from a /fuhnaff-lore subpath, so it
   // needs that as the base; Vercel (and any other root-domain host) serves
   // from "/". Vercel sets VERCEL=1 during its builds, so this picks the
