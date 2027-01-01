@@ -120,7 +120,7 @@ function Arcade({ cards, onPlay, scores }: ArcadeProps) {
         <Cabinet
           title="Night Shift"
           color="#7a1f1c"
-          blurb="Name who's on camera before the power runs out. Five nights."
+          blurb="Name who's on camera before the power runs out. Five nights, with jumpscares."
           best={bestShift(night)}
           leader={scores.top["night-shift"]?.[0]}
           onPlay={() => onPlay("night-shift")}

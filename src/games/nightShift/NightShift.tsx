@@ -1,4 +1,4 @@
-import { Lock, Radio, Volume1, Zap } from "lucide-react";
+import { Lock, Radio, TriangleAlert, Volume1, Zap } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import FeedImage from "@/components/FeedImage";
 import { useArchive } from "@/hooks/useArchive";
@@ -73,7 +73,9 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   const [progress, setProgress] = useStored<Progress>("nightShift", { unlocked: 1, best: {} });
   const [training, setTraining] = useState(false);
   const [shift, setShift] = useState<Shift | null>(null);
-  const [scare, setScare] = useState(false);
+  // The lights go out for `dark` ms, then it lunges.
+  const [scare, setScare] = useState<{ dark: number } | "lunge" | null>(null);
+  const [scares, setScares] = useStored("jumpscares", true);
   const [muted, setMuted] = useSound();
   const nextButton = useRef<HTMLButtonElement>(null);
 
@@ -88,7 +90,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
 
   function clockIn(night: number) {
     unlock();
-    setScare(false);
+    setScare(null);
     setShift({
       night,
       training,
@@ -130,6 +132,9 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   const ending = shift?.ending;
   useEffect(() => {
     if (ending === "blackout") sounds.powerDown();
+    if (scares && (ending === "blackout" || ending === "caught")) setScare({ dark: ending === "blackout" ? 1700 : 450 });
+    // Only when a shift ends, not when the setting changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ending]);
 
   // However a shift ends, its score counts.
@@ -147,7 +152,8 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
 
   useEffect(() => {
     if (!scare) return;
-    const id = setTimeout(() => setScare(false), 1100);
+    if (scare === "lunge") sounds.jumpscare();
+    const id = setTimeout(() => setScare(scare === "lunge" ? null : "lunge"), scare === "lunge" ? 1100 : scare.dark);
     return () => clearTimeout(id);
   }, [scare]);
 
@@ -195,8 +201,6 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   function next() {
     if (!shift || !answered) return;
     if (shift.room === ROOMS.length - 1) {
-      sounds.jumpscare();
-      setScare(true);
       setShift({ ...shift, ending: "caught" });
       return;
     }
@@ -251,6 +255,17 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
             Name what the cameras and files show you. The power drains while you think, and every wrong answer brings the animatronic one room closer. {PUSH_BACK} right
             answers in a row send it back.
           </p>
+        </div>
+        <div role="note" className="scare-warning max-w-2xl">
+          <TriangleAlert aria-hidden="true" className="w-7 h-7 shrink-0 text-amber" />
+          <div>
+            <p className="font-display text-lg leading-tight">Warning: this game has jumpscares</p>
+            <p className="mt-1 text-sm text-muted">If you lose a night, an animatronic jumps at the screen with a loud noise.</p>
+            <label className="mt-3 flex items-center gap-3 font-mono text-sm cursor-pointer w-fit">
+              <input type="checkbox" checked={scares} onChange={(e) => setScares(e.target.checked)} className="w-5 h-5 shrink-0 accent-marquee" />
+              Jumpscares on
+            </label>
+          </div>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {SHIFTS.map(({ name }, i) => {
@@ -526,7 +541,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
       </GameBar>
       {body}
       {scare && stalker && (
-        <div aria-hidden="true" className="jumpscare" onClick={() => setScare(false)}>
+        <div aria-hidden="true" className="jumpscare" data-lunge={scare === "lunge" || undefined} onClick={() => setScare(null)}>
           <FeedImage src={stalker.image} alt="" width={1000} eager previewWidth={200} />
         </div>
       )}
