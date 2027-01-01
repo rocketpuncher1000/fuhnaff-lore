@@ -42,12 +42,33 @@ export async function loadLore(show: (entries: LoreCardData[]) => void): Promise
   }
 }
 
-// The longer text shown on an opened card, fetched after the cards are up.
-export async function addLongText(entries: LoreCardData[]): Promise<LoreCardData[]> {
-  if (entries.some((e) => e.longDescription)) return entries; // the saved copy already has it
-  const res = await fetch("/api/lore?part=long");
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const { long } = (await res.json()) as { long: Record<string, string> };
+type LongText = Record<string, string>;
+
+// The longer text shown on an opened card, by entry id. Calls `show` the same
+// way loadLore does: the build's copy first, then the live one if it differs.
+export async function loadLongText(show: (long: LongText) => void): Promise<void> {
+  const get = async (url: string) => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+    const { long } = (await res.json()) as { long?: LongText };
+    if (!long) throw new Error(`${url}: no long text`);
+    return long;
+  };
+  let live: LongText | undefined;
+  const fromBuild = get(`${import.meta.env.BASE_URL}lore-long.json`).then((long) => {
+    if (!live) show(long);
+    return long;
+  });
+  const fromApi = get("/api/lore?part=long").then(async (long) => {
+    live = long;
+    const built = await fromBuild.catch(() => undefined);
+    if (!built || JSON.stringify(built) !== JSON.stringify(long)) show(long);
+  });
+  // Fails only when neither copy loads.
+  await Promise.any([fromBuild, fromApi]);
+}
+
+export function withLongText(entries: LoreCardData[], long: LongText): LoreCardData[] {
   return entries.map((e) => (long[e.id] ? { ...e, longDescription: long[e.id] } : e));
 }
 

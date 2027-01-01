@@ -605,8 +605,9 @@ function seeded(text: string) {
 }
 
 // Spreads the pins out with a small force simulation: strings pull, pins
-// push each other away, and overlapping pins are nudged apart.
-export function layoutBoard(board: Board): Record<string, Point> {
+// push each other away, and overlapping pins are nudged apart. `tall` makes
+// the board narrow and long, for a phone held upright.
+export function layoutBoard(board: Board, tall = false): Record<string, Point> {
   const random = seeded(board.thread);
   const n = board.pins.length;
   const radius = 120 + n * 26;
@@ -615,8 +616,8 @@ export function layoutBoard(board: Board): Record<string, Point> {
     return {
       id: pin.id,
       size: PIN_SIZE[pin.kind],
-      x: Math.cos(angle) * radius + (random() - 0.5) * 40,
-      y: Math.sin(angle) * radius * 0.7 + (random() - 0.5) * 40,
+      x: Math.cos(angle) * radius * (tall ? 0.5 : 1) + (random() - 0.5) * 40,
+      y: Math.sin(angle) * radius * (tall ? 1 : 0.7) + (random() - 0.5) * 40,
     };
   });
   const at = new Map(pos.map((p, i) => [p.id, i]));
@@ -660,8 +661,8 @@ export function layoutBoard(board: Board): Record<string, Point> {
     }
     for (let i = 0; i < n; i++) {
       // A gentle pull to the middle keeps loose pins from drifting off.
-      dx[i] -= pos[i].x * 0.004;
-      dy[i] -= pos[i].y * 0.006;
+      dx[i] -= pos[i].x * (tall ? 0.014 : 0.004);
+      dy[i] -= pos[i].y * (tall ? 0.003 : 0.006);
       const len = Math.hypot(dx[i], dy[i]);
       const max = 40 * cool + 2;
       const scale = len > max ? max / len : 1;

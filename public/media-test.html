@@ -76,7 +76,9 @@
           return { el: await load(kind, src), text: Math.round(performance.now() - start) + " ms" };
         }
         const start = performance.now();
-        const res = await fetch(src, { cache: "reload" });
+        // Vercel stores pictures per accepted format, so ask the way <img> does.
+        const headers = { accept: "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8" };
+        const res = await fetch(src, { cache: "reload", headers });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const blob = await res.blob();
         const ms = Math.round(performance.now() - start);

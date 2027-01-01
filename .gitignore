@@ -34,3 +34,4 @@ dist-ssr
 
 # Written by scripts/db-setup.mjs on each build
 public/lore.json
+public/lore-long.json
