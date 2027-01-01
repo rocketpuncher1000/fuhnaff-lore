@@ -73,6 +73,7 @@ const loadJumpscare = (): Promise<Scare> =>
     },
   }));
 const Jumpscare = lazy(loadJumpscare);
+const TURNS: Who[] = ["burlap", "merrily", "tallow"];
 
 type Props = GameProps & { cards: LoreCardData[] };
 
@@ -86,7 +87,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   const [training, setTraining] = useState(false);
   const [shift, setShift] = useState<Shift | null>(null);
   const [scare, setScare] = useState<Who | null>(null); // waiting out of sight until a night is lost
-  const lastScare = useRef<Who>("tallow");
+  const turn = useRef(0);
   const endScare = useCallback(() => setScare(null), []);
   const [scares, setScares] = useStored("jumpscares", true);
   const [muted, setMuted] = useSound();
@@ -103,7 +104,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
 
   function clockIn(night: number) {
     unlock();
-    setScare(scares && !training ? (lastScare.current === "tallow" ? "merrily" : "tallow") : null);
+    setScare(scares && !training ? TURNS[turn.current % TURNS.length] : null);
     setShift({
       night,
       training,
@@ -145,7 +146,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   const ending = shift?.ending;
   useEffect(() => {
     if (ending === "clear") setScare(null);
-    else if (ending && scare) lastScare.current = scare; // they take turns
+    else if (ending && scare) turn.current++; // they take turns
     else if (ending === "blackout") sounds.powerDown();
     // Only when a shift ends, not when the scare does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -264,7 +265,7 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
           <TriangleAlert aria-hidden="true" className="w-7 h-7 shrink-0 text-amber" />
           <div>
             <p className="font-display text-lg leading-tight">Warning: this game has jumpscares</p>
-            <p className="mt-1 text-sm text-muted">The moment you lose a night, one of our own two animatronics jumps at the screen with a loud scream.</p>
+            <p className="mt-1 text-sm text-muted">The moment you lose a night, one of our own animatronics jumps at the screen with a loud scream.</p>
             <label className="mt-3 flex items-center gap-3 font-mono text-sm cursor-pointer w-fit">
               <input type="checkbox" checked={scares} onChange={(e) => setScares(e.target.checked)} className="w-5 h-5 shrink-0 accent-marquee" />
               Jumpscares on

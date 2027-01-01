@@ -43,6 +43,11 @@ export function strut(pile: Pile, from: THREE.Vector3, to: THREE.Vector3, r: num
   pile.add(new THREE.CylinderGeometry(end, r, along.length(), 14), color, { at: [middle.x, middle.y, middle.z], turn: [turn.x, turn.y, turn.z] });
 }
 
+// A hanging wire or rope through some points.
+export function cord(pile: Pile, points: THREE.Vector3[], r: number, color: string, steps = 14) {
+  pile.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), steps, r, 6), color);
+}
+
 // Scorch marks and dirt, over the plain colours.
 export function weather(shape: THREE.BufferGeometry, amount: number) {
   const { position, color } = shape.attributes;

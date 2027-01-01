@@ -2,7 +2,7 @@
 // peeling, a cheek is gone, and her lower jaw is bare metal on one good hinge.
 import * as THREE from "three";
 import { Pile, ball, ring, tube, type Vec } from "../three/pile";
-import { IRON, RUST, SOOT, drip, sculpt, strut, wobble, type Animatronic, type Kit } from "./scare";
+import { IRON, RUST, SOOT, cord, drip, sculpt, strut, wobble, type Animatronic, type Kit } from "./scare";
 
 const PAINT = new THREE.Color("#8d9ea3");
 const PRIMER = new THREE.Color("#a58a6c");
@@ -53,11 +53,6 @@ function peel(shape: THREE.BufferGeometry, amount = 1) {
   }
   shape.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   return shape;
-}
-
-// A hanging wire or rope through some points.
-function cord(pile: Pile, points: THREE.Vector3[], r: number, color: string, steps = 14) {
-  pile.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), steps, r, 6), color);
 }
 
 export function buildMerrily({ scene, skin, metal, bright, rng, mesh }: Kit): Animatronic {

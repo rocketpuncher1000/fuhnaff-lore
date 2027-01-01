@@ -47,7 +47,7 @@ The **Case board** in the side menu pins files to a corkboard. Red string joins 
 **Minigames** in the side menu opens the arcade (`?play=all`). Each game is a folder in [`src/games`](src/games), with its rules in a file of their own that the tests can run:
 
 - **Whack-a-Plush:** points, timing and how often each plushie shows are in [`whack/engine.ts`](src/games/whack/engine.ts). The cabinet and the plushies are built from shapes in code with Three.js, which is only downloaded when someone plays.
-- **Night shift quiz:** the nights, power costs and question types are in [`nightShift/rules.ts`](src/games/nightShift/rules.ts). Questions come from the archive's own files, within the reader's clearance. Losing a night plays one of two original animatronics, in turn: [`tallow.ts`](src/games/nightShift/tallow.ts) and [`merrily.ts`](src/games/nightShift/merrily.ts), on the stage in [`scare.ts`](src/games/nightShift/scare.ts).
+- **Night shift quiz:** the nights, power costs and question types are in [`nightShift/rules.ts`](src/games/nightShift/rules.ts). Questions come from the archive's own files, within the reader's clearance. Losing a night plays one of three original animatronics, in turn: [`burlap.ts`](src/games/nightShift/burlap.ts), [`merrily.ts`](src/games/nightShift/merrily.ts) and [`tallow.ts`](src/games/nightShift/tallow.ts), on the stage in [`scare.ts`](src/games/nightShift/scare.ts).
 
 - **Pizza Box Tower:** the slide speed, how close counts as lined up, and the points are in [`tower/engine.ts`](src/games/tower/engine.ts).
 - **Run, Foxy, Run!:** the speed, the jump and the obstacles are in [`run/engine.ts`](src/games/run/engine.ts). A test plays 4 km of random course to prove that it can always be cleared.

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { sounds } from "../sound";
+import { buildBurlap } from "./burlap";
 import { buildMerrily } from "./merrily";
 import { SCARE_SECONDS, createScare } from "./scare";
 import { buildTallow } from "./tallow";
 
-const WHO = { merrily: buildMerrily, tallow: buildTallow };
+const WHO = { burlap: buildBurlap, merrily: buildMerrily, tallow: buildTallow };
 export type Who = keyof typeof WHO;
 type Props = { who: Who; play: boolean; onDone: () => void };
 
