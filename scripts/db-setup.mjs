@@ -1,5 +1,6 @@
 // Creates the tables and adds any snapshot entries the database doesn't have,
-// then writes public/lore.json, the copy the site shows while /api/lore loads.
+// then writes public/lore.json and public/lore-long.json, the copies the site shows
+// while /api/lore loads.
 // Runs before every Vercel build, and by hand with: npm run db:setup
 // Never fails a deploy: the site can run from the snapshot.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -24,7 +25,9 @@ if (!hasDatabase) {
   }
 }
 
-// The long text is left out, as in /api/lore.
+// The same two parts as /api/lore.
 const json = JSON.stringify({ source: "build", entries: entries.map((e) => ({ ...e, longDescription: undefined })) });
+const long = Object.fromEntries(entries.filter((e) => e.longDescription).map((e) => [e.id, e.longDescription]));
 await mkdir(new URL("../public/", import.meta.url), { recursive: true });
 await writeFile(new URL("../public/lore.json", import.meta.url), json);
+await writeFile(new URL("../public/lore-long.json", import.meta.url), JSON.stringify({ long }));

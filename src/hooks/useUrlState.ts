@@ -50,6 +50,13 @@ export function useUrlState() {
   }, []);
 
   const setFilters = useCallback((patch: Partial<View>) => apply({ page: 1, ...patch }, false), [apply]);
+  // Its own step in the history, so Back leaves the board (or a case on it).
+  const openBoard = useCallback((board: string) => {
+    const next = { ...readView(), page: 1, entry: "", board };
+    window.history.pushState({ depth: 0 }, "", toUrl(next));
+    setView(next);
+    window.scrollTo(0, 0);
+  }, []);
   const openEntry = useCallback((id: string) => apply({ entry: id }, true), [apply]);
   const swapEntry = useCallback((id: string) => apply({ entry: id }, false), [apply]);
   const closeEntry = useCallback(() => {
@@ -57,5 +64,5 @@ export function useUrlState() {
     else apply({ entry: "" }, false); // arrived on a shared link
   }, [apply]);
 
-  return { view, setFilters, openEntry, swapEntry, closeEntry };
+  return { view, setFilters, openBoard, openEntry, swapEntry, closeEntry };
 }

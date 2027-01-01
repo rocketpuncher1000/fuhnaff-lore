@@ -9,7 +9,7 @@ A security-camera-styled archive of Five Nights at Freddy's characters, places, 
 - **`/api/ratings`** reads and saves ratings, one per browser per entry.
 - **`/api/sync`** refreshes the entries from the [FNAF Fandom wiki](https://freddy-fazbears-pizza.fandom.com) once a day. It never deletes an entry.
 - **Pictures** come from the Fandom wiki's image server. On Vercel they go through Vercel's image resizer first (`/_vercel/image`, set up under `images` in `vercel.json`): it makes a WebP copy of each picture at four widths and keeps it on Vercel's CDN for 31 days. If that fails, for example once the free Hobby allowance of 5,000 new copies a month runs out, the site falls back to Fandom's own copy. The daily refresh makes copies ahead of visitors; after a new deployment, `npm run warm:pictures -- https://your-site.vercel.app` makes them all at once.
-- **`/lore.json`** is written by each Vercel build and shows the cards at once, while `/api/lore` checks for newer edits.
+- **`/lore.json`** and **`/lore-long.json`** are written by each Vercel build and show the cards and the case board at once, while `/api/lore` checks for newer edits.
 - **`lib/lore/snapshot.json`** is a saved copy. It fills an empty database, and the site shows it when there is no database or the database is down.
 
 ## Setting up on Vercel
@@ -39,7 +39,7 @@ Edit rows of `lore_entries` in the Neon console.
 
 ## The case board
 
-The **Case board** tab pins files to a corkboard. Red string joins two files when one's text names the other, using the same links the open cards show, so new links from the wiki appear on their own. The case folders, their sticky-note leads and theories, and the clearance each note needs are in [`src/lib/board.ts`](src/lib/board.ts): add a case there by listing entry ids (`category/slug`) and its notes. Pins that visitors drag are remembered in their browser.
+The **Case board** in the side menu pins files to a corkboard. Red string joins two files when one's text names the other, using the same links the open cards show, so new links from the wiki appear on their own. The case folders, their sticky-note leads and theories, and the clearance each note needs are in [`src/lib/board.ts`](src/lib/board.ts): add a case there by listing entry ids (`category/slug`) and its notes. Pins that visitors drag are remembered in their browser. With a finger, dragging pans the board and holding a pin picks it up; panning and zooming move one CSS transform outside React ([`CorkBoard.tsx`](src/components/CorkBoard.tsx)), which keeps them smooth on phones.
 
 ## Working on it locally
 

@@ -1,15 +1,18 @@
+import { Menu, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import CardFullView from "./components/CardFullView";
 import CardGrid from "./components/CardGrid";
 import Footer from "./components/Footer";
-import HeaderMenu from "./components/HeaderMenu";
 import Pagination from "./components/Pagination";
+import SearchBox from "./components/SearchBox";
+import SidePanel from "./components/SidePanel";
 import { ArchiveContext } from "./hooks/useArchive";
+import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useRatings } from "./hooks/useRatings";
 import { useStored } from "./hooks/useStored";
 import { useUrlState } from "./hooks/useUrlState";
 import { isClassified, type Clearance } from "./lib/clearance";
-import { addLongText, buildIndex, loadLore, gamesIn, preloadImages } from "./lib/lore";
+import { buildIndex, gamesIn, loadLongText, loadLore, preloadImages, withLongText } from "./lib/lore";
 import { buildVariants } from "./lib/variants";
 import type { LoreCardData } from "./types/lore";
 
@@ -29,26 +32,18 @@ const CATEGORY_TABS = [
 const ITEMS_PER_PAGE = 20;
 const NO_CARDS: LoreCardData[] = [];
 
-// Rare, brief "signal interference" — like a monitor hiccupping, not a
-// constant tic. Skipped entirely for reduced-motion users rather than
-// just relying on the CSS override, so no timers churn for nothing.
-function useAmbientGlitch() {
-  const [glitching, setGlitching] = useState(false);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timeoutId: number;
-    function scheduleNext() {
-      const delay = 25000 + Math.random() * 35000; // 25-60s
-      timeoutId = window.setTimeout(() => {
-        setGlitching(true);
-        window.setTimeout(() => setGlitching(false), 450);
-        scheduleNext();
-      }, delay);
-    }
-    scheduleNext();
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-  return glitching;
+function FilterChip({ label, onClear }: { label: string; onClear: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClear}
+      aria-label={`Clear filter: ${label}`}
+      className="flex items-center gap-1.5 max-w-full font-mono text-xs text-ink bg-manila hover:brightness-110 px-2 py-1 rounded-[3px] cursor-pointer focus-visible:outline-2 focus-visible:outline-amber"
+    >
+      <span className="truncate">{label}</span>
+      <X aria-hidden="true" className="w-3 h-3 shrink-0" />
+    </button>
+  );
 }
 
 function App() {
@@ -56,33 +51,32 @@ function App() {
   const [loadFailed, setLoadFailed] = useState(false);
   // The case board waits for the long text: its red string comes from it,
   // and pins would jump if it arrived after the board was laid out.
+  const [long, setLong] = useState<Record<string, string> | null>(null);
   const [textSettled, setTextSettled] = useState(false);
   useEffect(() => {
-    loadLore(setLoaded).then(
-      (entries) => {
-        // Without the long text, cards keep showing their short one.
-        addLongText(entries)
-          .then(setLoaded, (err) => console.warn("Long text didn't load:", err))
-          .finally(() => setTextSettled(true));
-      },
-      (err) => {
-        console.error(err);
-        setLoadFailed(true);
-      }
-    );
+    loadLore(setLoaded).catch((err) => {
+      console.error(err);
+      setLoadFailed(true);
+    });
+    // Without the long text, cards keep showing their short one.
+    loadLongText(setLong)
+      .catch((err) => console.warn("Long text didn't load:", err))
+      .finally(() => setTextSettled(true));
   }, []);
-  const cards = loaded ?? NO_CARDS;
+  const cards = useMemo(() => (loaded && long ? withLongText(loaded, long) : (loaded ?? NO_CARDS)), [loaded, long]);
 
-  const { view, setFilters, openEntry, swapEntry, closeEntry } = useUrlState();
+  const { view, setFilters, openBoard, openEntry, swapEntry, closeEntry } = useUrlState();
   const { enabled: ratingsEnabled, ratings, mine, rate } = useRatings();
   const [savedList, setSavedList] = useStored<string[]>("savedEntries", []);
-  const [crtEnabled, setCrtEnabled] = useStored("crtEnabled", false);
+  const wide = useMediaQuery("(min-width: 768px)");
+  const [menuExpanded, setMenuExpanded] = useStored("menuExpanded", window.innerWidth >= 1100);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   // New readers start as a night guard: surface lore only.
   const [storedClearance, setClearance] = useStored<Clearance>("clearance", 0);
   const clearance: Clearance = storedClearance === 1 || storedClearance === 2 ? storedClearance : 0;
   const archive = useMemo(() => ({ clearance, setClearance, ratings }), [clearance, setClearance, ratings]);
   const [quizOpen, setQuizOpen] = useState(false);
-  const ambientGlitch = useAmbientGlitch();
 
   const savedIds = useMemo(() => new Set(savedList), [savedList]);
   const toggleSaved = useCallback(
@@ -178,12 +172,13 @@ function App() {
 
   return (
     <ArchiveContext.Provider value={archive}>
-      <div
-        className={`relative isolate w-full min-h-screen desk ${crtEnabled ? "scanlines crt-mode" : ""} ${
-          ambientGlitch ? "ambient-glitching" : ""
-        }`}
-      >
-        <HeaderMenu
+      <div className="desk isolate flex w-full min-h-dvh">
+        <SidePanel
+          wide={wide}
+          expanded={menuExpanded}
+          onExpanded={setMenuExpanded}
+          drawerOpen={drawerOpen}
+          onCloseDrawer={closeDrawer}
           tabs={tabs}
           category={view.cat}
           onCategory={(cat) => setFilters({ cat, board: "" })}
@@ -198,59 +193,94 @@ function App() {
           onShuffle={() => openEntry(cards[Math.floor(Math.random() * cards.length)].id)}
           onNightShift={() => setQuizOpen(true)}
           boardOpen={!!view.board}
-          onBoard={() => setFilters({ board: view.board || "all" })}
+          onBoard={() => view.board !== "all" && openBoard("all")}
           ready={cards.length > 0}
-          crtEnabled={crtEnabled}
-          setCrtEnabled={setCrtEnabled}
         />
 
-        <main>
-          {view.board ? (
-            loaded && textSettled ? (
-              <Suspense fallback={<p className="p-10 text-center font-mono text-xs text-muted uppercase">Pinning up the board…</p>}>
-                <CorkBoard
-                  cards={cards}
-                  index={index}
-                  games={gameOptions}
-                  thread={view.board}
-                  onThread={(board) => setFilters({ board })}
-                  onOpen={openEntry}
-                  onClose={() => setFilters({ board: "" })}
-                />
-              </Suspense>
-            ) : (
-              <p className="p-10 text-center font-mono text-xs text-muted uppercase">
-                {loadFailed ? "The archive didn't load. Check your connection and refresh the page." : "Pulling the files…"}
-              </p>
-            )
-          ) : (
-            <>
-              <CardGrid
-                cards={loaded || loadFailed ? pageCards : null}
-                savedIds={savedIds}
-                ratings={ratings}
-                clearance={clearance}
-                emptyMessage={emptyMessage}
-                onOpen={openEntry}
-                onToggleSaved={toggleSaved}
-              />
-              {totalPages > 1 && (
-                <Pagination
-                  currentPage={page}
-                  totalPages={totalPages}
-                  onPrev={() => goToPage(page - 1)}
-                  onNext={() => goToPage(page + 1)}
-                />
+        <div
+          inert={!wide && drawerOpen}
+          className={`min-w-0 flex-1 flex flex-col ${view.board ? "h-dvh" : "min-h-dvh"}`}
+        >
+          {!wide && (
+            <div className="sticky top-0 z-20 shrink-0 h-13 px-1.5 pr-3 flex items-center gap-1.5 bg-panel border-b border-hairline">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-expanded={drawerOpen}
+                aria-controls="side-panel"
+                aria-label="Open the menu"
+                className="panel-toggle text-parchment"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              {view.board ? (
+                <p className="font-display text-lg text-parchment">Case board</p>
+              ) : (
+                <SearchBox value={view.q} onChange={(q) => setFilters({ q })} />
               )}
-            </>
+            </div>
           )}
-        </main>
 
-        <Footer />
+          <main className={`flex-1 ${view.board ? "min-h-0 flex flex-col" : ""}`}>
+            {view.board ? (
+              loaded && textSettled ? (
+                <Suspense fallback={<p className="p-10 text-center font-mono text-xs text-muted uppercase">Pinning up the board…</p>}>
+                  <CorkBoard
+                    cards={cards}
+                    index={index}
+                    games={gameOptions}
+                    thread={view.board}
+                    // Opening a folder from the full board is a step Back can undo.
+                    onThread={(board) => (view.board === "all" ? openBoard(board) : setFilters({ board }))}
+                    onOpen={openEntry}
+                  />
+                </Suspense>
+              ) : (
+                <p className="p-10 text-center font-mono text-xs text-muted uppercase">
+                  {loadFailed ? "The archive didn't load. Check your connection and refresh the page." : "Pulling the files…"}
+                </p>
+              )
+            ) : (
+              <>
+                <div className="px-4 sm:px-7 pt-4 sm:pt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+                  <h1 className="w-full font-display text-2xl text-parchment md:sr-only">The FNAF Lore Archive</h1>
+                  <h2 className="font-mono text-xs md:font-display md:text-2xl text-marquee md:text-parchment uppercase md:normal-case tracking-wide">
+                    {CATEGORY_TABS.find((t) => t.value === view.cat)?.label ?? "Files"}
+                  </h2>
+                  {loaded && (
+                    <p role="status" className="font-mono text-xs text-muted tabular-nums">
+                      {visible.length} {visible.length === 1 ? "file" : "files"}
+                    </p>
+                  )}
+                  {/* The filters can be out of sight in the panel, so what's narrowing the list shows here. */}
+                  {view.game && <FilterChip label={view.game} onClear={() => setFilters({ game: "" })} />}
+                  {view.q && <FilterChip label={`“${view.q}”`} onClear={() => setFilters({ q: "" })} />}
+                </div>
+                <CardGrid
+                  cards={loaded || loadFailed ? pageCards : null}
+                  savedIds={savedIds}
+                  ratings={ratings}
+                  clearance={clearance}
+                  emptyMessage={emptyMessage}
+                  onOpen={openEntry}
+                  onToggleSaved={toggleSaved}
+                />
+                {totalPages > 1 && (
+                  <Pagination
+                    currentPage={page}
+                    totalPages={totalPages}
+                    onPrev={() => goToPage(page - 1)}
+                    onNext={() => goToPage(page + 1)}
+                  />
+                )}
+              </>
+            )}
+          </main>
+
+          {!view.board && <Footer />}
+        </div>
       </div>
 
-      {/* Outside the wrapper above: its CRT/glitch filters would otherwise pin
-          these to the page instead of the screen. */}
       {openCard && (
         <CardFullView
           card={openCard}
@@ -260,7 +290,7 @@ function App() {
           onToggleSaved={toggleSaved}
           onOpen={openEntry}
           onSwap={swapEntry}
-          onPickGame={(game) => setFilters({ cat: "all", game, q: "", entry: "" })}
+          onPickGame={(game) => setFilters({ cat: "all", game, q: "", entry: "", board: "" })}
           ratingsEnabled={ratingsEnabled}
           rating={ratings[openCard.id]}
           myRating={mine[openCard.id]}
@@ -270,7 +300,6 @@ function App() {
           onNext={() => swapEntry(siblings[position + 1].id)}
           isFirst={position <= 0}
           isLast={position === siblings.length - 1}
-          crtEnabled={crtEnabled}
         />
       )}
 

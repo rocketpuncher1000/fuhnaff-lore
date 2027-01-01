@@ -85,7 +85,7 @@ export default function NightShift({ characters, onClose, onOpen }: Props) {
       aria-modal="true"
       aria-label="Night shift quiz"
       tabIndex={-1}
-      className="fixed outline-none isolate inset-0 z-50 bg-void scanlines text-parchment overflow-y-auto"
+      className="fixed outline-none isolate inset-0 z-50 bg-void text-parchment overflow-y-auto"
     >
       <button
         type="button"

@@ -24,7 +24,7 @@ export default function CardGrid({ cards, savedIds, ratings, clearance, emptyMes
   }
   return (
     <div className="flex flex-col items-center" aria-busy={!cards}>
-      <div className="w-fit grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-6 px-4 py-6 sm:p-10 justify-center">
+      <div className="w-full grid grid-cols-[repeat(auto-fill,150px)] sm:grid-cols-[repeat(auto-fill,220px)] gap-x-4 gap-y-6 px-3 py-4 sm:px-6 justify-center">
         {cards
           ? cards.map((card, i) => (
               <LoreCard

@@ -41,7 +41,6 @@ type Props = {
   onNext: () => void;
   isFirst: boolean;
   isLast: boolean;
-  crtEnabled: boolean;
 };
 
 const SECTION: Record<LoreCardData["category"], string> = {
@@ -91,7 +90,6 @@ export default function CardFullView({
   onNext,
   isFirst,
   isLast,
-  crtEnabled,
 }: Props) {
   const dialogRef = useDialog<HTMLDivElement>();
   const { clearance, setClearance } = useArchive();
@@ -194,9 +192,7 @@ export default function CardFullView({
       aria-modal="true"
       aria-label={classified ? "Classified file" : card.name}
       tabIndex={-1}
-      className={`fixed outline-none isolate inset-0 z-50 desk text-ink overflow-y-auto [perspective:1000px] ${
-        crtEnabled ? "scanlines crt-mode" : ""
-      }`}
+      className="fixed outline-none isolate inset-0 z-50 desk text-ink overflow-y-auto [perspective:1000px]"
     >
       <button onClick={handleClose} aria-label="Close file" className="glitch-self close-file fixed top-3 right-3 z-10">
         <X className="w-4 h-4" />
