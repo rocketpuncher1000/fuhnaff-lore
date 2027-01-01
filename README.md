@@ -49,7 +49,10 @@ The **Case board** in the side menu pins files to a corkboard. Red string joins 
 - **Whack-a-Plush:** points, timing and how often each plushie shows are in [`whack/engine.ts`](src/games/whack/engine.ts). The cabinet and the plushies are built from shapes in code with Three.js, which is only downloaded when someone plays.
 - **Night shift quiz:** the nights, power costs and question types are in [`nightShift/rules.ts`](src/games/nightShift/rules.ts). Questions come from the archive's own files, within the reader's clearance.
 
-To add a game, add a cabinet and a route in [`GamesPage.tsx`](src/games/GamesPage.tsx), its title in `App.tsx`, and its id and score cap in [`lib/games.mjs`](lib/games.mjs) if it keeps high scores.
+- **Pizza Box Tower:** the slide speed, how close counts as lined up, and the points are in [`tower/engine.ts`](src/games/tower/engine.ts).
+- **Run, Foxy, Run!:** the speed, the jump and the obstacles are in [`run/engine.ts`](src/games/run/engine.ts). A test plays 4 km of random course to prove that it can always be cleared.
+
+To add a 3D game, write its rules and its scene, and wrap them with [`useArcade`](src/games/arcade/useArcade.ts) and [`ArcadeShell`](src/games/arcade/ArcadeShell.tsx), which bring the drawing loop, pausing, scoreboard and high scores. Then add a cabinet in [`GamesPage.tsx`](src/games/GamesPage.tsx), its title in `App.tsx`, and its id and score cap in [`lib/games.mjs`](lib/games.mjs).
 
 ## Working on it locally
 

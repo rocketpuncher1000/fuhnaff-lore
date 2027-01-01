@@ -72,6 +72,17 @@ export const sounds = {
   count: () => tone({ from: 440, length: 0.14, gain: 0.07 }),
   go: () => tone({ from: 880, length: 0.35, gain: 0.07 }),
   rush: () => tune([523, 659, 523, 659, 784], 0.08),
+  perfect: (row: number) => tune([523 * 1.06 ** Math.min(row * 2, 24), 784 * 1.06 ** Math.min(row * 2, 24)], 0.07, "triangle", 0.13),
+  thud: () => {
+    noise(0.12, 420, 0.4);
+    tone({ from: 130, to: 70, length: 0.12, type: "sine", gain: 0.2 });
+  },
+  whoosh: () => noise(0.14, 1400, 0.1),
+  hop: () => tone({ from: 300, to: 620, length: 0.13, type: "triangle", gain: 0.12 }),
+  crash: () => {
+    noise(0.35, 2400, 0.35);
+    tone({ from: 220, to: 50, length: 0.45, type: "sawtooth", gain: 0.1 });
+  },
   right: () => tune([587, 880], 0.08, "triangle", 0.12),
   wrong: () => tone({ from: 160, to: 70, length: 0.4, type: "sawtooth", gain: 0.09 }),
   tool: () => noise(0.16, 2600, 0.12),

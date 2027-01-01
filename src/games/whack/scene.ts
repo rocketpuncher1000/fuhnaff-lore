@@ -2,6 +2,7 @@
 // and reports which hole was tapped; it knows none of the rules.
 import * as THREE from "three";
 import { drawLed } from "../led";
+import { canvasTexture } from "../three/stage";
 import { HOLES, KINDS, type Kind, type Slot } from "./engine";
 import { createPlushFactory, type PlushHead } from "./plush";
 
@@ -18,17 +19,6 @@ const SWING_SECONDS = 0.2;
 const LED_COLOR = "#ff3b2f";
 
 const holeAt = (i: number) => new THREE.Vector3(((i % 3) - 1) * PITCH.x, 0, (Math.floor(i / 3) - 1) * PITCH.z + 0.12);
-
-function canvasTexture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  draw(canvas.getContext("2d")!);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-  return texture;
-}
 
 function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, turn = 0) {
   ctx.fillStyle = color;

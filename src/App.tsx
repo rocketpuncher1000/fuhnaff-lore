@@ -29,7 +29,7 @@ const CATEGORY_TABS = [
   { value: "saved", label: "Pinned" },
 ];
 
-const GAME_TITLES: Record<string, string> = { "whack-a-plush": "Whack-a-Plush", "night-shift": "Night shift quiz" };
+const GAME_TITLES: Record<string, string> = { "whack-a-plush": "Whack-a-Plush", "night-shift": "Night shift quiz", "pizza-box-tower": "Pizza Box Tower", "run-foxy-run": "Run, Foxy, Run!" };
 
 const ITEMS_PER_PAGE = 20;
 const NO_CARDS: LoreCardData[] = [];
@@ -163,8 +163,8 @@ function App() {
     document.title = name ? `${name} | The FNAF Lore Archive` : "The FNAF Lore Archive";
   }, [openCard, clearance, view.board, view.play]);
 
-  // The board and the 3D cabinet fit the window instead of scrolling.
-  const fillsScreen = !!view.board || view.play === "whack-a-plush";
+  // The board and the 3D games fit the window instead of scrolling.
+  const fillsScreen = !!view.board || ["whack-a-plush", "pizza-box-tower", "run-foxy-run"].includes(view.play);
 
   let emptyMessage = "No files match. Try another search or game.";
   if (loadFailed) emptyMessage = "The archive didn't load. Check your connection and refresh the page.";
