@@ -61,10 +61,10 @@ function sideArt(ctx: CanvasRenderingContext2D) {
 
 // The sky from the car park to space, by how many boxes are up.
 const SKY: [boxes: number, color: string][] = [
-  [0, "#2c2350"],
-  [14, "#3d2c6b"],
-  [30, "#1e2a5c"],
-  [50, "#0c1233"],
+  [0, "#171528"],
+  [14, "#221c3d"],
+  [30, "#151d3f"],
+  [50, "#0a0f29"],
   [80, "#05060f"],
 ];
 
@@ -73,8 +73,8 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   const { scene, camera, renderer } = stage;
   const sky = new THREE.Color(SKY[0][1]);
   scene.background = sky;
-  scene.add(new THREE.HemisphereLight("#ffe6cf", "#44306a", 1.7));
-  const lamp = stage.lamp("#ffe9c4", 2.6, [5, 12, 3], 7);
+  scene.add(new THREE.HemisphereLight("#c9cbe8", "#241b36", 1.05));
+  const lamp = stage.lamp("#ffd9a0", 2.9, [5, 12, 3], 7);
 
   const lid = canvasTexture(512, 512, lidArt);
   lid.wrapS = lid.wrapT = THREE.RepeatWrapping;
@@ -117,10 +117,11 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     .add(tube(), "#4a4450", { at: [0, -2.2, 0], size: [0.3, 4, 0.3] })
     .add(tube(0.3), "#4a4450", { at: [0, -4, 0], size: [1.7, 0.5, 1.7] });
   const building = new Pile()
-    .add(block(), "#7c2b26", { at: [0, 0, 0], size: [15, 7, 4] })
-    .add(block(), "#e9e0cc", { at: [0, 3.7, 0.2], size: [15.6, 0.6, 4.6] })
+    .add(block(), "#5a2f2b", { at: [0, 0, 0], size: [15, 7, 4] })
+    .add(block(), "#8f8778", { at: [0, 3.7, 0.2], size: [15.6, 0.6, 4.6] })
     .add(block(), "#2b1f2e", { at: [0, -1.7, 2.02], size: [2.2, 3.6, 0.1] });
-  for (const x of [-5, -2.6, 2.6, 5]) building.add(block(), "#ffc95a", { at: [x, -0.4, 2.02], size: [1.6, 2, 0.1] });
+  // Boarded up, but someone left the lights on.
+  for (const [x, turn] of [[-5, 0.12], [2.6, -0.2], [5, 0.3]]) building.add(block(), "#4a3a2a", { at: [x, -0.4, 2.14], turn: [0, 0, turn], size: [1.9, 0.3, 0.06] });
   for (const [pile, x, y, z, turn] of [[table, 0, 0, 0, 0], [building, -9, -0.8, -9, Math.PI / 4]] as const) {
     const mesh = new THREE.Mesh(pile.merge(), painted);
     mesh.position.set(x, y, z);
@@ -128,6 +129,14 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     mesh.castShadow = mesh.receiveShadow = true;
     scene.add(mesh);
   }
+  const windows = [-5, -2.6, 2.6, 5].map((x) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2, 0.1), new THREE.MeshBasicMaterial({ color: "#c98f3c" }));
+    // Out from the front of the building, which is turned 45 degrees.
+    mesh.position.set(-9 + (x + 2.04) * Math.SQRT1_2, -1.2, -9 + (2.04 - x) * Math.SQRT1_2);
+    mesh.rotation.y = Math.PI / 4;
+    scene.add(mesh);
+    return mesh;
+  });
   const sign = canvasTexture(512, 128, (ctx) => {
     ctx.fillStyle = "#5a1f86";
     ctx.fillRect(0, 0, 512, 128);
@@ -141,7 +150,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   signMesh.position.set(-9 + 1.7, 4.2, -9 + 1.7);
   signMesh.rotation.y = Math.PI / 4;
   scene.add(signMesh);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(40, 40), new THREE.MeshStandardMaterial({ color: "#332b45", roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(40, 40), new THREE.MeshStandardMaterial({ color: "#26222f", roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -4.3;
   ground.receiveShadow = true;
@@ -165,7 +174,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     const far = 8 + (i % 4) * 2;
     const [x, y, z] = [Math.cos(a) * far - 3, 9 + i * 1.3, Math.sin(a) * far - 3];
     if (x + z > 2) continue; // nothing between the camera and the tower
-    for (const [dx, r] of [[-1.1, 0.7], [0, 1], [1.2, 0.65]]) clouds.add(ball(12, 8), "#cfc4e6", { at: [x + dx, y, z - dx], size: [r * 1.5, r * 0.7, r] });
+    for (const [dx, r] of [[-1.1, 0.7], [0, 1], [1.2, 0.65]]) clouds.add(ball(12, 8), "#6d6788", { at: [x + dx, y, z - dx], size: [r * 1.5, r * 0.7, r] });
   }
   const cloudMesh = new THREE.Mesh(clouds.merge(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, transparent: true, opacity: 0.85 }));
   scene.add(cloudMesh);
@@ -194,6 +203,8 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   glow.rotation.x = -Math.PI / 2;
   scene.add(glow);
   let shine = 0;
+  let settle = 1; // 0 as a box lands, 1 once it lies still
+  let jolt = 0;
 
   function remove(mesh: THREE.Mesh) {
     scene.remove(mesh);
@@ -213,6 +224,10 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   // Shows how a box landed.
   function landed(game: Game, landing: Landing) {
     const count = game.tower.length - 1;
+    if (landing.type !== "miss" && !calm) {
+      settle = 0;
+      jolt = landing.type === "perfect" ? 0.5 : 1;
+    }
     if (landing.type === "cut") {
       const { piece, axis, side } = landing;
       fling(boxMesh(piece, levelY(count)), axis === "x" ? side : 0, axis === "z" ? side : 0);
@@ -260,6 +275,10 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     if (loose) {
       loose.visible = phase !== "ready";
       loose.position.set(game.box.x, levelY(top) + (game.box.falling ? game.box.drop : HANG), game.box.z);
+      // It leans into its slide, and stretches as it drops.
+      const lean = calm || game.box.falling ? 0 : game.box.dir * 0.07;
+      loose.rotation.set(game.box.axis === "z" ? lean : 0, 0, game.box.axis === "x" ? -lean : 0);
+      loose.scale.y = game.box.falling && !calm ? 1 + Math.min(0.25, game.box.speed * 0.02) : 1;
     }
     for (let i = pieces.length - 1; i >= 0; i--) {
       const { mesh, speed, spin } = pieces[i];
@@ -272,6 +291,22 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
       pieces.splice(i, 1);
     }
     bits.move(dt);
+    // A new box squashes the top of the stack, which springs back.
+    settle = Math.min(1, settle + dt * 2.6);
+    const give = Math.exp(-settle * 5) * Math.cos(settle * 17) * (1 - settle) * 0.34;
+    let sunk = 0;
+    for (let i = Math.max(0, layers.length - 4); i < layers.length; i++) {
+      const press = give * [0.25, 0.45, 0.7, 1][i - layers.length + 4];
+      layers[i].scale.set(1 + press * 0.12, 1 - press, 1 + press * 0.12);
+      layers[i].position.y = levelY(i) - sunk - (press * BOX_HEIGHT) / 2;
+      sunk += press * BOX_HEIGHT;
+    }
+    jolt = Math.max(0, jolt - dt * 5);
+    // Two windows with bad wiring.
+    windows.forEach(({ material }, i) => {
+      const out = !calm && i % 2 && Math.sin(clock * (0.9 + i * 0.3) + i) > 0.8 && Math.sin(clock * (37 + i * 5)) > 0;
+      material.color.set(out ? "#3b2a17" : "#c98f3c");
+    });
     shine = Math.max(0, shine - dt * 2.5);
     (glow.material as THREE.MeshBasicMaterial).opacity = shine * 0.9;
     crowd.forEach((head, i) => (head.rotation.z = calm ? 0 : Math.sin(clock * 2 + i * 2) * 0.08));
@@ -282,6 +317,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     look.y += ((ended ? height / 2 : height + 0.3) - look.y) * ease;
     back += ((ended ? Math.max(1, (height + 7) / 11) : 1) - back) * ease;
     camera.position.copy(look).addScaledVector(from, near * back);
+    camera.position.y -= Math.sin(jolt * Math.PI) * 0.1;
     camera.lookAt(look);
     // The light and its shadow climb with the tower.
     lamp.position.set(5, look.y + 12, 3);

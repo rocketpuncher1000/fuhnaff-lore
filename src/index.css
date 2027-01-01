@@ -1213,6 +1213,14 @@
       radial-gradient(ellipse 45% 40% at 8% 65%, rgba(40, 150, 190, 0.2), transparent 75%), #130d18;
   }
 
+  /* Dark corners over a 3D game. */
+  .arcade-gloom {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 48%, transparent 55%, rgba(6, 3, 8, 0.62));
+  }
+
   /* A cabinet in the arcade, seen from the front. */
   .cabinet {
     display: flex;

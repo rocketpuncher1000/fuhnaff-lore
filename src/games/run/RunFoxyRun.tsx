@@ -74,17 +74,19 @@ export default function RunFoxyRun({ active, scores, onBack, onOpen }: GameProps
     onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
   });
 
-  const [distance, speed] = arcade.readout.split("|");
   return (
     <ArcadeShell
       {...arcade}
       title="Run, Foxy, Run!"
       label="Foxy running down a hall of the pizzeria"
-      readouts={[
-        { label: "Metres", text: distance.padStart(5, "0"), className: "text-led" },
-        { label: "Km/h", text: speed.padStart(2), className: "text-crt" },
-        { label: "Your best", text: String(Math.max(arcade.best, Number(distance))).padStart(5, "0"), className: "text-amber" },
-      ]}
+      readouts={(readout) => {
+        const [distance, speed] = readout.split("|");
+        return [
+          { label: "Metres", text: distance.padStart(5, "0"), className: "text-led" },
+          { label: "Km/h", text: speed.padStart(2), className: "text-crt" },
+          { label: "Your best", text: String(Math.max(arcade.best, Number(distance))).padStart(5, "0"), className: "text-amber" },
+        ];
+      }}
       intro={{ title: "Get Foxy down the hall", text: "He won't stop, and he only gets faster. One bump ends the run." }}
       help={
         <ul className="flex flex-col gap-2 text-sm text-muted">
@@ -124,7 +126,14 @@ export default function RunFoxyRun({ active, scores, onBack, onOpen }: GameProps
       onPress={press}
       controls={
         <div className="hidden pointer-coarse:flex absolute inset-x-0 bottom-0 p-3 justify-between pointer-events-none">
-          <button type="button" className="thumb-button" {...hold(() => crouch(true), () => crouch(false))}>
+          <button
+            type="button"
+            className="thumb-button"
+            {...hold(
+              () => crouch(true),
+              () => crouch(false),
+            )}
+          >
             <ArrowDown aria-hidden="true" className="w-6 h-6" />
             Duck
           </button>

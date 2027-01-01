@@ -4,6 +4,7 @@ import type { Phase } from "../arcade/useArcade";
 import { canvasTexture, createBits, createStage } from "../three/stage";
 import { Pile, ball, block, cone, ring, tube } from "../three/pile";
 import { createPlushFactory } from "../whack/plush";
+import { seeded } from "../random";
 import { START_SPEED, type Game, type Kind, type Obstacle } from "./engine";
 
 const LOOP = 16; // metres before the hall repeats
@@ -13,11 +14,11 @@ const STEEL = "#9aa0a8";
 
 // The halls change every 250 m: wall, trim, light.
 const ROOMS = [
-  ["#5a2c6e", "#ffc22e", "#ffe3b8"],
-  ["#1f5f6b", "#ff8a5c", "#d6f4ff"],
-  ["#7a2b2b", "#f3dd6d", "#ffd9b0"],
-  ["#2c3a6e", "#37d6c0", "#d8dcff"],
-  ["#3c4a2c", "#e2a63c", "#e6ffc8"],
+  ["#6b4a63", "#9c7a34", "#ffdca8"],
+  ["#3f6468", "#a5603f", "#d3ecec"],
+  ["#74433a", "#948546", "#ffd0a0"],
+  ["#434c70", "#4a8c80", "#cfd4f4"],
+  ["#555c3c", "#94703a", "#e4efbd"],
 ];
 const ROOM_LENGTH = 250;
 
@@ -111,40 +112,110 @@ function posterArt(ctx: CanvasRenderingContext2D) {
   });
 }
 
+// Specks, stains and drips, the same every time.
+function grime(ctx: CanvasRenderingContext2D, seed: number, stains: number, drips: number) {
+  const { width: w, height: h } = ctx.canvas;
+  const rng = seeded(seed);
+  for (let i = 0; i < stains; i++) {
+    const [x, y, r] = [rng() * w, rng() * h, 12 + rng() * 60];
+    const blot = ctx.createRadialGradient(x, y, 0, x, y, r);
+    blot.addColorStop(0, `rgba(38,24,14,${0.1 + rng() * 0.22})`);
+    blot.addColorStop(1, "rgba(38,24,14,0)");
+    ctx.fillStyle = blot;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  for (let i = 0; i < drips; i++) {
+    const [x, y, long] = [rng() * w, h * (0.56 + rng() * 0.12), 40 + rng() * 190];
+    const run = ctx.createLinearGradient(0, y, 0, y + long);
+    run.addColorStop(0, "rgba(28,16,12,0.42)");
+    run.addColorStop(1, "rgba(28,16,12,0)");
+    ctx.fillStyle = run;
+    ctx.fillRect(x, y, 2 + rng() * 6, long);
+  }
+}
+// Light from the hanging lamps, painted on, so it costs nothing to draw.
+function pools(ctx: CanvasRenderingContext2D, y: number, rx: number, ry: number, dark: number) {
+  const { width: w, height: h } = ctx.canvas;
+  const shade = document.createElement("canvas");
+  shade.width = w;
+  shade.height = h;
+  const over = shade.getContext("2d")!;
+  over.fillStyle = `rgba(8,4,12,${dark})`;
+  over.fillRect(0, 0, w, h);
+  over.globalCompositeOperation = "destination-out";
+  for (const x of LAMPS) {
+    over.setTransform(rx, 0, 0, ry, (x / LOOP) * w, y);
+    const pool = over.createRadialGradient(0, 0, 0, 0, 0, 1);
+    pool.addColorStop(0, "rgba(0,0,0,1)");
+    pool.addColorStop(0.45, "rgba(0,0,0,0.7)");
+    pool.addColorStop(1, "rgba(0,0,0,0)");
+    over.fillStyle = pool;
+    over.fillRect(-1, -1, 2, 2);
+  }
+  ctx.drawImage(shade, 0, 0);
+}
+const LAMPS = [4, 12]; // metres into each stretch
+const FLOOR_DEPTH = 24;
+const WALL_HEIGHT = 16;
+
+function floorArt(ctx: CanvasRenderingContext2D) {
+  const { width: w, height: h } = ctx.canvas;
+  const rng = seeded(4);
+  for (let x = 0; x < LOOP; x++) {
+    for (let z = 0; z < FLOOR_DEPTH; z++) {
+      const worn = 8 - rng() * 14;
+      ctx.fillStyle = (x + z) % 2 ? `hsl(38 20% ${72 + worn}%)` : `hsl(280 12% ${13 + worn * 0.4}%)`;
+      ctx.fillRect((x * w) / LOOP, (z * h) / FLOOR_DEPTH, w / LOOP - 1, h / FLOOR_DEPTH - 1);
+    }
+  }
+  grime(ctx, 9, 46, 0);
+  pools(ctx, h * (4 / FLOOR_DEPTH), w * 0.25, h * 0.36, 0.6);
+}
+// Painted in greys; the room's colour goes over it.
+function wallArt(ctx: CanvasRenderingContext2D) {
+  const { width: w, height: h } = ctx.canvas;
+  const metre = h / WALL_HEIGHT;
+  ctx.fillStyle = "#e6e0da";
+  ctx.fillRect(0, 0, w, h);
+  // Faded stripes above, boards below.
+  ctx.fillStyle = "rgba(0,0,0,0.09)";
+  for (let i = 0; i < 16; i++) ctx.fillRect((i * w) / 16, 0, w / 32, h);
+  ctx.fillStyle = "#93887f";
+  ctx.fillRect(0, h - 1.7 * metre, w, 1.7 * metre);
+  ctx.fillStyle = "#5d534d";
+  for (let i = 0; i < 32; i++) ctx.fillRect((i * w) / 32, h - 1.7 * metre, 2, 1.7 * metre);
+  grime(ctx, 21, 40, 26);
+  pools(ctx, h - 4 * metre, w * 0.24, metre * 5, 0.58);
+}
+
 export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean }) {
-  const stage = createStage(canvas);
+  const stage = createStage(canvas, { shadows: false }); // round shadows are painted below
   const { scene, camera, renderer } = stage;
-  const backdrop = new THREE.Color("#1a0f22");
+  const backdrop = new THREE.Color("#0c0710");
   scene.background = backdrop;
-  scene.fog = new THREE.Fog(backdrop, 24, 58);
-  const fill = new THREE.HemisphereLight("#ffe9d2", "#3a2450", 1.5);
+  scene.fog = new THREE.Fog(backdrop, 16, 48);
+  const fill = new THREE.HemisphereLight("#ffe9d2", "#2c1f3a", 1.35);
   scene.add(fill);
-  const lamp = stage.lamp("#fff1d6", 2.4, [-2, 10, 7], 11);
+  const lamp = stage.lamp("#fff1d6", 2.3, [-2, 10, 7], 11);
   lamp.target.position.set(5, 0, 0);
-  const painted = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6 });
+  const painted = new THREE.MeshLambertMaterial({ vertexColors: true });
 
   // ---- the hall ----
-  const tiles = canvasTexture(128, 128, (ctx) => {
-    ctx.fillStyle = "#e8dfcb";
-    ctx.fillRect(0, 0, 128, 128);
-    ctx.fillStyle = "#26202c";
-    ctx.fillRect(0, 0, 64, 64);
-    ctx.fillRect(64, 64, 64, 64);
-  });
-  tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping;
-  tiles.repeat.set(60, 12);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 24), new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.35 }));
+  const LENGTH = 112;
+  const lining = (height: number, draw: (ctx: CanvasRenderingContext2D) => void) => {
+    const art = canvasTexture(1024, 1024, draw);
+    art.wrapS = THREE.RepeatWrapping;
+    art.repeat.set(LENGTH / LOOP, 1);
+    return new THREE.Mesh(new THREE.PlaneGeometry(LENGTH, height), new THREE.MeshLambertMaterial({ map: art }));
+  };
+  const floor = lining(FLOOR_DEPTH, floorArt);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.set(40, 0, 8.4);
-  floor.receiveShadow = true;
-  scene.add(floor);
-
-  const wallMaterial = new THREE.MeshStandardMaterial({ roughness: 0.9 });
-  const trimMaterial = new THREE.MeshStandardMaterial({ roughness: 0.4 });
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(120, 16), wallMaterial);
-  wall.position.set(40, 8, -3.6);
-  wall.receiveShadow = true;
-  scene.add(wall);
+  floor.position.set(LENGTH / 2 - LOOP, 0, FLOOR_DEPTH / 2 - 3.6);
+  const wall = lining(WALL_HEIGHT, wallArt);
+  wall.position.set(LENGTH / 2 - LOOP, WALL_HEIGHT / 2, -3.6);
+  scene.add(floor, wall);
+  const wallMaterial = wall.material;
+  const trimMaterial = new THREE.MeshLambertMaterial();
   for (const [y, h] of [[0.2, 0.4], [1.7, 0.14], [6.6, 0.3]]) {
     const trim = new THREE.Mesh(new THREE.BoxGeometry(120, h, 0.14), trimMaterial);
     trim.position.set(40, y, -3.54);
@@ -155,19 +226,26 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   const decor = new Pile();
   for (const x of [0, LOOP / 2]) {
     decor
-      .add(tube(0.9), "#e9e0cc", { at: [x, 3.3, -3.3], size: [0.34, 6.6, 0.34] })
-      .add(block(), "#b99a5c", { at: [x, 0.25, -3.3], size: [0.9, 0.5, 0.9] });
+      .add(tube(0.9), "#a39a8a", { at: [x, 3.3, -3.3], size: [0.34, 6.6, 0.34] })
+      .add(block(), "#6f5a38", { at: [x, 0.25, -3.3], size: [0.9, 0.5, 0.9] });
   }
-  // Bunting between the pillars.
-  const flags = ["#ff6b4a", "#ffd23e", "#37d6c0", "#8d6bd1"];
+  // Hanging lamps.
+  for (const x of LAMPS) {
+    decor
+      .add(tube(), "#1d1a20", { at: [x, 7.6, -1.6], size: [0.02, 2.6, 0.02] })
+      .add(tube(0.25), "#3d5a4c", { at: [x, 6.25, -1.6], size: [0.62, 0.36, 0.62] })
+      .add(ball(12, 8), "#fff3c4", { at: [x, 6.08, -1.6], size: 0.2 });
+  }
+  // Bunting between the pillars, some of it gone.
+  const flags = ["#a84c38", "#b3934a", "#3f8279", "#665489"];
   for (let i = 1; i < 32; i++) {
     const t = (i % 16) / 16;
-    if (!t) continue;
-    decor.add(cone(3), flags[i % 4], { at: [i * (LOOP / 32), 5.9 - Math.sin(t * Math.PI) * 0.9, -3.1], turn: [0, 0, Math.PI], size: [0.2, 0.42, 0.04] });
+    if (!t || i % 7 === 3) continue;
+    decor.add(cone(3), flags[i % 4], { at: [i * (LOOP / 32), 5.9 - Math.sin(t * Math.PI) * 0.9, -3.1], turn: [0, 0, Math.PI + ((i * 13) % 5) * 0.12 - 0.2], size: [0.2, 0.42, 0.04] });
   }
   // Balloons and a present.
-  for (const [x, y, color] of [[3, 3.9, "#e3262f"], [3.5, 4.5, "#ffc22e"], [2.6, 4.7, "#2f7fd6"]] as const) {
-    decor.add(ball(), color, { at: [x, y, -2.9], size: [0.32, 0.4, 0.32] });
+  for (const [x, y, color] of [[3, 3.9, "#a3292e"], [3.5, 4.5, "#b88c2c"], [2.6, 4.7, "#30608f"]] as const) {
+    decor.add(ball(14, 10), color, { at: [x, y, -2.9], size: [0.32, 0.4, 0.32] });
     decor.add(tube(), "#ddd", { at: [(x + 3) / 2, (y + 0.8) / 2, -2.9], turn: [0, 0, (3 - x) / (y - 0.8)], size: [0.012, y - 0.8, 0.012] });
   }
   decor
@@ -175,13 +253,12 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     .add(block(), "#ffc22e", { at: [3, 0.45, -2.9], size: [0.16, 0.92, 0.92] });
   const decorShape = decor.merge();
   const posters = canvasTexture(512, 192, posterArt);
-  const posterMaterial = new THREE.MeshStandardMaterial({ map: posters, roughness: 0.8 });
+  const posterMaterial = new THREE.MeshLambertMaterial({ map: posters, color: "#b5a898" });
   const stretches: THREE.Group[] = [];
   const COPIES = 5;
   for (let i = 0; i < COPIES; i++) {
     const group = new THREE.Group();
     const mesh = new THREE.Mesh(decorShape, painted);
-    mesh.receiveShadow = true;
     group.add(mesh);
     [5.8, 10.6, 13.4].forEach((x, p) => {
       const shape = new THREE.PlaneGeometry(1.5, 2.25);
@@ -189,7 +266,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
       for (let v = 0; v < uv.count; v++) uv.setX(v, (uv.getX(v) + ((i + p) % 4)) / 4);
       const poster = new THREE.Mesh(shape, posterMaterial);
       poster.position.set(x, 3.5, -3.55);
-      poster.rotation.z = p % 2 ? 0.04 : -0.03;
+      poster.rotation.z = p === 1 ? 0.13 : -0.03;
       group.add(poster);
     });
     scene.add(group);
@@ -203,7 +280,6 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   scene.add(foxy);
   const part = (pile: Pile, parent: THREE.Object3D, x: number, y: number, z: number) => {
     const mesh = new THREE.Mesh(pile.merge(), painted);
-    mesh.castShadow = true;
     const joint = new THREE.Group();
     joint.position.set(x, y, z);
     joint.add(mesh);
@@ -226,6 +302,8 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     0
   );
   const { group: head, eyes, hurt } = factory.make("foxy");
+  // The plush felt is dear to draw, and too small to see here.
+  head.traverse((o) => o instanceof THREE.Mesh && (o.material = painted));
   head.scale.setScalar(0.52);
   head.position.set(0, 0.86, 0.05);
   torso.add(head);
@@ -252,35 +330,87 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   const LEG = 0.72; // hips to soles
 
   // ---- obstacles on screen ----
-  const shapes = new Map<string, THREE.BufferGeometry>();
-  const shown = new Map<number, THREE.Mesh>();
-  function meshFor(o: Obstacle) {
-    const key = `${o.kind}${o.size}`;
-    let shape = shapes.get(key);
-    if (!shape) shapes.set(key, (shape = BUILD[o.kind](o.size).merge()));
-    const mesh = new THREE.Mesh(shape, painted);
-    mesh.castShadow = mesh.receiveShadow = true;
-    scene.add(mesh);
-    shown.set(o.id, mesh);
+  const shadowArt = canvasTexture(64, 64, (ctx) => {
+    const blob = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    blob.addColorStop(0, "rgba(0,0,0,0.75)");
+    blob.addColorStop(0.5, "rgba(0,0,0,0.5)");
+    blob.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = blob;
+    ctx.fillRect(0, 0, 64, 64);
+  });
+  const shadowShape = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const shadowMaterial = new THREE.MeshBasicMaterial({ map: shadowArt, transparent: true, depthWrite: false });
+  const shadow = (wide: number, deep: number) => {
+    const mesh = new THREE.Mesh(shadowShape, shadowMaterial);
+    mesh.scale.set(wide, 1, deep);
+    mesh.position.y = 0.015;
     return mesh;
+  };
+  const foxyShadow = shadow(1.5, 1.1);
+  scene.add(foxyShadow);
+
+  // Every obstacle is built before the run and used again, because building
+  // one halfway makes a phone stutter.
+  const EACH = 3;
+  const spare = new Map<string, THREE.Mesh[]>();
+  const shown = new Map<number, { mesh: THREE.Mesh; key: string }>();
+  function build(kind: Kind, size: number, shape: THREE.BufferGeometry) {
+    const mesh = new THREE.Mesh(shape, painted);
+    const { min, max } = shape.boundingBox!;
+    mesh.add(shadow((max.x - min.x) * 1.5, (max.z - min.z) * 1.5));
+    scene.add(mesh);
+    spare.get(kind + size)!.push(mesh);
+  }
+  for (const kind of Object.keys(BUILD) as Kind[]) {
+    for (let size = 0; size < 3; size++) {
+      spare.set(kind + size, []);
+      const shape = BUILD[kind](size).merge();
+      shape.computeBoundingBox();
+      for (let i = 0; i < EACH; i++) build(kind, size, shape);
+    }
+  }
+  function meshFor(o: Obstacle) {
+    const key = o.kind + o.size;
+    const pile = spare.get(key)!;
+    if (!pile.length) {
+      const twin = [...shown.values()].find((other) => other.key === key)!;
+      build(o.kind, o.size, twin.mesh.geometry);
+    }
+    const mesh = pile.pop()!;
+    shown.set(o.id, { mesh, key });
+    return mesh;
+  }
+  function putAway(id: number) {
+    const { mesh, key } = shown.get(id)!;
+    mesh.visible = false;
+    spare.get(key)!.push(mesh);
+    shown.delete(id);
   }
 
   const bits = createBits(scene, 40);
   let current: Game | null = null;
   let strolled = 0; // metres Foxy jogs while nobody plays
   let duckiness = 0;
+  let airiness = 0;
+  let squash = 0; // a landing, bouncing out
+  let squashSpeed = 0;
   let fallen = 0;
   let clock = 0;
 
   const show = {
     jump: () => bits.burst(-0.1, 0.1, 0, calm ? 2 : 5, ["#cfc4b0"], 1),
-    land: () => bits.burst(0, 0.1, 0, calm ? 2 : 6, ["#cfc4b0"], 1.4),
+    land: () => {
+      squashSpeed = calm ? 0 : 3.2;
+      bits.burst(0, 0.1, 0, calm ? 2 : 6, ["#cfc4b0"], 1.4);
+    },
     crash: () => bits.burst(0.5, 0.8, 0.2, calm ? 4 : 16, ["#ffd23e", "#fff", STEEL], 4),
   };
 
   // ---- camera ----
   const eye = new THREE.Vector3();
   const look = new THREE.Vector3();
+  const tallEye = new THREE.Vector3(-5.6, 5.1, 6.2);
+  const tallLook = new THREE.Vector3(3.2, 0.9, -0.3);
   const LOOKAHEAD = 0.9; // seconds of hall to show, at any speed
   function aim(speed: number) {
     // Wide screens watch from the side, further back as Foxy speeds up. Tall
@@ -293,8 +423,8 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     }
     const middle = Math.max(5, (speed * LOOKAHEAD - 2) / 2); // 2 m behind Foxy to the lookahead
     const away = Math.max(11, (middle + 2) / (Math.tan(THREE.MathUtils.degToRad(fov / 2)) * camera.aspect));
-    eye.set(middle, 1.2 + away * 0.18, away).lerp(new THREE.Vector3(-5.6, 5.1, 6.2), tall);
-    look.set(middle, 0.9 + away * 0.1, 0).lerp(new THREE.Vector3(3.2, 0.9, -0.3), tall);
+    eye.set(middle, 1.2 + away * 0.18, away).lerp(tallEye, tall);
+    look.set(middle, 0.9 + away * 0.1, 0).lerp(tallLook, tall);
   }
 
   const tint = new THREE.Color();
@@ -302,8 +432,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     clock += dt;
     if (game !== current) {
       current = game;
-      for (const mesh of shown.values()) scene.remove(mesh);
-      shown.clear();
+      for (const id of [...shown.keys()]) putAway(id);
       fallen = 0;
     }
     const idle = phase === "ready";
@@ -313,39 +442,44 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
 
     aim(idle ? START_SPEED : game.speed);
 
-    tiles.offset.x = (way / 2) % 1;
+    floor.material.map!.offset.x = wallMaterial.map!.offset.x = (way / LOOP) % 1;
     stretches.forEach((group, i) => (group.position.x = -16 + i * LOOP - (way % LOOP)));
 
     const live = idle ? [] : game.obstacles;
     for (const o of live) {
-      const mesh = shown.get(o.id) ?? meshFor(o);
+      const mesh = shown.get(o.id)?.mesh ?? meshFor(o);
       mesh.position.x = o.x - game.distance;
       mesh.visible = mesh.position.x < 56;
     }
-    for (const [id, mesh] of shown) {
-      if (live.some((o) => o.id === id)) continue;
-      scene.remove(mesh);
-      shown.delete(id);
-    }
+    for (const id of shown.keys()) if (!live.some((o) => o.id === id)) putAway(id);
 
     // Foxy's stride follows the distance, so his feet don't skate.
     const crashed = game.over && !idle;
     fallen = crashed ? Math.min(1, fallen + dt * 3.5) : 0;
     duckiness = THREE.MathUtils.damp(duckiness, game.ducking && !idle && !crashed ? 1 : 0, 22, dt);
     const air = !idle && game.y > 0;
+    airiness = THREE.MathUtils.damp(airiness, air ? 1 : 0, air ? 20 : 30, dt);
+    squashSpeed += (-squash * 420 - squashSpeed * 24) * dt;
+    squash += squashSpeed * dt;
+    const mix = (run: number, jump: number) => THREE.MathUtils.lerp(run, jump, airiness);
     const stride = calm && idle ? 0.6 : way * 1.75;
-    const reach = air ? 0.55 : 0.95 - duckiness * 0.3;
+    const rush = (speed || 6) / 21; // longer, lower strides as he speeds up
+    const reach = 0.8 + rush * 0.3 - duckiness * 0.3;
     legs.forEach(({ thigh, shin }, i) => {
       const a = stride + i * Math.PI;
-      const swing = air ? (i ? 0.9 : -0.5) : Math.sin(a) * reach;
-      thigh.rotation.x = -swing - duckiness * 0.9;
-      shin.rotation.x = (air ? 0.9 : 0.25 + Math.max(0, Math.cos(a)) * 1.2) + duckiness * 1.1;
+      thigh.rotation.x = -mix(Math.sin(a) * reach, i ? 0.95 : -0.55) - duckiness * 0.9;
+      shin.rotation.x = mix(0.2 + Math.max(0, Math.cos(a)) * (1.1 + rush * 0.5), i ? 1.25 : 0.7) + duckiness * 1.1;
     });
-    arms.forEach((arm, i) => (arm.rotation.x = air ? -1.6 + i * 0.5 : Math.sin(stride + i * Math.PI) * 0.9 - duckiness * 0.6));
-    const bounce = air || crashed ? 0 : Math.abs(Math.sin(stride)) * 0.07;
-    hips.position.y = LEG - duckiness * 0.38 + bounce;
-    torso.rotation.x = 0.16 + duckiness * 1.05 + (air ? -0.1 : 0);
-    head.rotation.x = -0.1 - duckiness * 0.95;
+    const rising = THREE.MathUtils.clamp(game.rise / 13, -1, 1);
+    arms.forEach((arm, i) => (arm.rotation.x = mix(Math.sin(stride + i * Math.PI) * 1.05 - duckiness * 0.6, -1.3 + i * 0.5 + rising * 0.5)));
+    const bounce = crashed ? 0 : Math.abs(Math.sin(stride)) * 0.09 * (1 - airiness);
+    hips.position.y = LEG - duckiness * 0.38 + bounce - squash;
+    hips.scale.set(1 + squash * 0.6, 1 - squash, 1 + squash * 0.6);
+    torso.rotation.set(0.1 + rush * 0.2 + duckiness * 1.05 - airiness * rising * 0.22, Math.sin(stride) * 0.16 * (1 - airiness), 0);
+    // His head lags behind the bounce.
+    head.rotation.set(-0.1 - duckiness * 0.95 + Math.sin(stride * 2 - 0.9) * 0.07, -torso.rotation.y * 0.8, Math.sin(stride - 0.6) * 0.05);
+    const high = Math.max(0, 1 - game.y * 0.3);
+    foxyShadow.scale.set(1.5 * (idle ? 1 : high), 1, 1.1 * (idle ? 1 : high));
     foxy.position.set(-fallen * 0.9, (idle ? 0 : game.y) * (1 - fallen) + Math.sin(fallen * Math.PI) * 0.5 + fallen * 0.12, 0);
     hips.rotation.x = -fallen * 1.45; // flat on his back
     eyes.visible = !crashed;
@@ -361,14 +495,24 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     trimMaterial.color.set(a[1]).lerp(tint.set(b[1]), t);
     lamp.color.set(a[2]).lerp(tint.set(b[2]), t);
 
+    // An old lamp: steady, then a stutter.
+    const fit = Math.sin(clock * 0.7) > 0.93 && !calm ? 0.72 + 0.28 * Math.sign(Math.sin(clock * 41)) : 1;
+    lamp.intensity = 2.3 * (0.85 + 0.15 * fit);
+
     const shake = crashed && !calm && fallen < 1 ? (1 - fallen) * 0.16 : 0;
     camera.position.set(eye.x + Math.sin(clock * 70) * shake, eye.y + Math.cos(clock * 83) * shake, eye.z);
     camera.lookAt(look);
     renderer.render(scene, camera);
   }
 
+  // Draw everything once, so nothing is left to send to the graphics chip later.
+  for (const pile of spare.values()) for (const mesh of pile) mesh.frustumCulled = false;
+  hurt.visible = true;
+  renderer.render(scene, camera);
+  hurt.visible = false;
+  for (const pile of spare.values()) for (const mesh of pile) Object.assign(mesh, { frustumCulled: true, visible: false });
+
   function dispose() {
-    for (const shape of shapes.values()) shape.dispose();
     factory.dispose();
     stage.dispose();
   }

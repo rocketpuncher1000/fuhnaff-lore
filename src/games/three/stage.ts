@@ -14,14 +14,18 @@ export function canvasTexture(width: number, height: number, draw: (ctx: CanvasR
 
 export type Stage = ReturnType<typeof createStage>;
 
-export function createStage(canvas: HTMLCanvasElement) {
+// Most likely a phone or tablet.
+export const isHandheld = () => window.matchMedia("(pointer: coarse)").matches;
+
+export function createStage(canvas: HTMLCanvasElement, { shadows = true } = {}) {
+  const handheld = isHandheld();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = shadows;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 120);
-  let sharpness = 2; // most pixels drawn per CSS pixel
+  let sharpness = handheld ? 1.5 : 2; // most pixels drawn per CSS pixel
 
   function resize(width: number, height: number) {
     if (!width || !height) return;
@@ -33,7 +37,7 @@ export function createStage(canvas: HTMLCanvasElement) {
   // For a phone that can't keep up: fewer pixels.
   function soften() {
     if (sharpness <= 1) return;
-    sharpness -= 0.5;
+    sharpness -= 0.25;
     resize(canvas.clientWidth, canvas.clientHeight);
   }
   function dispose() {
@@ -51,8 +55,8 @@ export function createStage(canvas: HTMLCanvasElement) {
   function lamp(color: string, strength: number, at: [number, number, number], reach: number) {
     const light = new THREE.DirectionalLight(color, strength);
     light.position.set(...at);
-    light.castShadow = true;
-    light.shadow.mapSize.set(1024, 1024);
+    light.castShadow = shadows;
+    light.shadow.mapSize.setScalar(handheld ? 512 : 1024);
     light.shadow.bias = -0.0006;
     light.shadow.normalBias = 0.03;
     Object.assign(light.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 40 });
@@ -72,8 +76,10 @@ export function createBits(scene: THREE.Scene, count = 60) {
   bits.forEach((_, i) => mesh.setColorAt(i, color));
   scene.add(mesh);
   let next = 0;
+  let busy = true;
   return {
     burst(x: number, y: number, z: number, amount: number, colors: string[], push = 2) {
+      busy = true;
       for (let i = 0; i < amount; i++) {
         const bit = bits[next];
         const a = Math.random() * Math.PI * 2;
@@ -86,6 +92,8 @@ export function createBits(scene: THREE.Scene, count = 60) {
       mesh.instanceColor!.needsUpdate = true;
     },
     move(dt: number, drift = 0) {
+      if (!busy) return;
+      busy = bits.some((bit) => bit.life > 0);
       bits.forEach((bit, i) => {
         if (bit.life > 0) {
           bit.life -= dt;

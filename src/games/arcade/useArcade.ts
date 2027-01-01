@@ -5,6 +5,25 @@ import type { GameId } from "../../../lib/games.mjs";
 import { sounds, unlock } from "../sound";
 import type { Scores } from "../useScores";
 
+// What the scoreboard shows. It lives outside React's state, so a number that
+// changes many times a second redraws only the scoreboard.
+export type Readout = { get: () => string; set: (text: string) => void; subscribe: (heard: () => void) => () => void };
+function createReadout(text: string): Readout {
+  const heard = new Set<() => void>();
+  return {
+    get: () => text,
+    set(next) {
+      if (next === text) return;
+      text = next;
+      heard.forEach((tell) => tell());
+    },
+    subscribe(tell) {
+      heard.add(tell);
+      return () => heard.delete(tell);
+    },
+  };
+}
+
 export type Phase = "ready" | "playing" | "paused" | "ending" | "done";
 
 export type ArcadeScene<G> = {
@@ -39,7 +58,7 @@ export function useArcade<G extends { over: boolean }, S extends ArcadeScene<G>>
   const phaseRef = useRef<Phase>("ready");
   const [phase, setPhase] = useState<Phase>("ready");
   const [broken, setBroken] = useState(false);
-  const [readout, setReadout] = useState(() => cabinet.readout(firstGame));
+  const [readout] = useState(() => createReadout(cabinet.readout(firstGame)));
   const [result, setResult] = useState<{ game: G; record: boolean } | null>(null);
   const [best, setBest] = useStored(cabinet.bestKey, 0);
   const bestRef = useRef(best);
@@ -53,10 +72,10 @@ export function useArcade<G extends { over: boolean }, S extends ArcadeScene<G>>
   const start = useCallback(() => {
     unlock();
     gameRef.current = cabinet.newGame();
-    setReadout(cabinet.readout(gameRef.current));
+    readout.set(cabinet.readout(gameRef.current));
     setResult(null);
     go("playing");
-  }, [cabinet, go]);
+  }, [cabinet, go, readout]);
   const pause = useCallback(() => phaseRef.current === "playing" && go("paused"), [go]);
   const resume = useCallback(() => phaseRef.current === "paused" && go("playing"), [go]);
 
@@ -80,13 +99,13 @@ export function useArcade<G extends { over: boolean }, S extends ArcadeScene<G>>
     let last = performance.now();
     let pace = 16; // ms a frame, averaged
     let settled = 0;
-    let shown = "";
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const current = phaseRef.current;
       const busy = current === "playing" || current === "ending";
       // Half the frames will do when nobody is playing.
-      if (!busy && now - last < 30) return;
+      // On a 120 Hz screen an even 60 looks smoother than an uneven 120.
+      if (now - last < (busy ? 10 : 30)) return;
       if (busy) {
         pace += (now - last - pace) * 0.05;
         if (++settled > 60 && pace > 26) {
@@ -99,8 +118,7 @@ export function useArcade<G extends { over: boolean }, S extends ArcadeScene<G>>
       const game = gameRef.current;
       if (current === "playing") {
         cabinet.advance(game, dt, scene);
-        const text = cabinet.readout(game);
-        if (text !== shown) setReadout((shown = text));
+        readout.set(cabinet.readout(game));
         if (game.over) go("ending");
       }
       scene.render(game, current === "paused" ? 0 : dt, current);
@@ -112,7 +130,7 @@ export function useArcade<G extends { over: boolean }, S extends ArcadeScene<G>>
       scene.dispose();
       sceneRef.current = null;
     };
-  }, [cabinet, calm, go]);
+  }, [cabinet, calm, go, readout]);
 
   // A moment to see what went wrong, then the score.
   useEffect(() => {

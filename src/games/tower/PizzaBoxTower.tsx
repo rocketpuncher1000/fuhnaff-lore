@@ -45,17 +45,19 @@ export default function PizzaBoxTower({ active, scores, onBack }: GameProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [active, letGo, phaseRef]);
 
-  const [score, boxes, perfects] = arcade.readout.split("|");
   return (
     <ArcadeShell
       {...arcade}
       title="Pizza Box Tower"
       label="A tower of pizza boxes"
-      readouts={[
-        { label: "Score", text: score.padStart(5, "0"), className: "text-led" },
-        { label: "Boxes", text: boxes.padStart(3), className: "text-amber" },
-        { label: "Perfect", text: `X${perfects.padStart(2, "0")}`, className: "text-crt" },
-      ]}
+      readouts={(readout) => {
+        const [score, boxes, perfects] = readout.split("|");
+        return [
+          { label: "Score", text: score.padStart(5, "0"), className: "text-led" },
+          { label: "Boxes", text: boxes.padStart(3), className: "text-amber" },
+          { label: "Perfect", text: `X${perfects.padStart(2, "0")}`, className: "text-crt" },
+        ];
+      }}
       intro={{ title: "Stack the pizza boxes", text: "A box slides above the tower. Let it fall when it lines up with the one below." }}
       help={
         <ul className="flex flex-col gap-2 text-sm text-muted">
