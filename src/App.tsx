@@ -9,7 +9,7 @@ import { useRatings } from "./hooks/useRatings";
 import { useStored } from "./hooks/useStored";
 import { useUrlState } from "./hooks/useUrlState";
 import { isClassified, type Clearance } from "./lib/clearance";
-import { addLongText, buildIndex, fetchLore, gamesIn, preloadImages } from "./lib/lore";
+import { addLongText, buildIndex, loadLore, gamesIn, preloadImages } from "./lib/lore";
 import { buildVariants } from "./lib/variants";
 import type { LoreCardData } from "./types/lore";
 
@@ -58,9 +58,8 @@ function App() {
   // and pins would jump if it arrived after the board was laid out.
   const [textSettled, setTextSettled] = useState(false);
   useEffect(() => {
-    fetchLore().then(
+    loadLore(setLoaded).then(
       (entries) => {
-        setLoaded(entries);
         // Without the long text, cards keep showing their short one.
         addLongText(entries)
           .then(setLoaded, (err) => console.warn("Long text didn't load:", err))

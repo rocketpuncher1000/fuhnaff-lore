@@ -1,18 +1,44 @@
 import type { LoreCardData } from "@/types/lore";
+import { resizedImage, vercelImage } from "../../lib/lore/pictures.mjs";
 
-export async function fetchLore(): Promise<LoreCardData[]> {
-  try {
-    const res = await fetch("/api/lore");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const { entries } = (await res.json()) as { entries: LoreCardData[] };
-    if (!entries?.length) throw new Error("No entries");
+async function getEntries(url: string): Promise<LoreCardData[]> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  const { entries } = (await res.json()) as { entries: LoreCardData[] };
+  if (!entries?.length) throw new Error(`${url}: no entries`);
+  return entries;
+}
+
+// Calls `show` with the archive as soon as any copy of it arrives, and again
+// if the live copy turns out to be different.
+//
+// /lore.json is written at build time and sits on Vercel's CDN, so it's there
+// in a moment. /api/lore has the latest edits, but after a quiet spell it has
+// to wake the function and the database, which takes seconds.
+export async function loadLore(show: (entries: LoreCardData[]) => void): Promise<LoreCardData[]> {
+  let live: LoreCardData[] | undefined;
+  let built: LoreCardData[] | undefined;
+  const fromBuild = getEntries(`${import.meta.env.BASE_URL}lore.json`).then((entries) => {
+    built = entries;
+    if (!live) show(entries);
     return entries;
+  });
+  fromBuild.catch(() => {}); // handled below, once the live copy has settled
+
+  try {
+    live = await getEntries("/api/lore");
+    if (built && JSON.stringify(built) === JSON.stringify(live)) return built;
+    show(live);
+    return live;
   } catch (err) {
-    // No API here (vite dev, GitHub Pages) or it's down. The saved copy is its
-    // own chunk, so visitors only download it when it's needed.
-    console.warn("Using the saved copy of the archive:", err);
-    const snapshot = await import("../../lib/lore/snapshot.json");
-    return snapshot.default as unknown as LoreCardData[];
+    console.warn("Live archive unavailable:", err);
+    return fromBuild.catch(async () => {
+      // Neither copy (vite dev, GitHub Pages). The saved one is its own
+      // chunk, so visitors only download it when it's needed.
+      const snapshot = (await import("../../lib/lore/snapshot.json")).default as unknown as LoreCardData[];
+      show(snapshot);
+      return snapshot;
+    });
   }
 }
 
@@ -50,22 +76,6 @@ export function gamesIn(cards: LoreCardData[]): string[] {
 
 // ---- pictures ----
 
-// Fandom's image server resizes on request. The originals are full-size
-// renders, often megabytes each, for a 220px card.
-export function resizedImage(url: string, width: number): string {
-  return url.replace(/\/revision\/latest(?=\?|$)/, `/revision/latest/scale-to-width-down/${width}`);
-}
-
-// The widths Vercel may make, matching "images.sizes" in vercel.json. Every
-// extra width is another copy of each picture to make and store, so the
-// components' widths round up to one of these few.
-const VERCEL_WIDTHS = [256, 480, 640, 1080];
-const VERCEL_QUALITY = 75; // must be in "images.qualities"
-
-function vercelWidth(width: number): number {
-  return VERCEL_WIDTHS.find((w) => w >= width) ?? VERCEL_WIDTHS[VERCEL_WIDTHS.length - 1];
-}
-
 // Where to try loading a picture from, best first. On Vercel that's its image
 // resizer: it turns Fandom's picture into WebP once and keeps it on Vercel's
 // CDN for a month, close to the visitor. Then Fandom's own resized copy, then
@@ -73,10 +83,7 @@ function vercelWidth(width: number): number {
 // picture still shows if Vercel's free allowance runs out or Fandom refuses it.
 export function imageSources(url: string, width: number, onVercel = __VERCEL_IMAGES__): string[] {
   if (!onVercel) return [resizedImage(url, width), url];
-  const w = vercelWidth(width);
-  // Vercel fetches Fandom's resized copy, not the multi-megabyte original.
-  const viaVercel = `/_vercel/image?url=${encodeURIComponent(resizedImage(url, w))}&w=${w}&q=${VERCEL_QUALITY}`;
-  return [viaVercel, resizedImage(url, width), url];
+  return [vercelImage(url, width), resizedImage(url, width), url];
 }
 
 // Starts downloading pictures the visitor is likely to look at next, at the

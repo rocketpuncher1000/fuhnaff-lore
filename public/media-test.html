@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Media speed test</title>
+    <style>
+      body { margin: 0 auto; max-width: 34rem; padding: 1.25rem; background: #1b1713; color: #f4ecdc; font: 16px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 1.5rem; }
+      button { font: inherit; padding: 0.6rem 1rem; background: #dcc28b; color: #1b1713; border: 0; border-radius: 4px; cursor: pointer; }
+      button:disabled { opacity: 0.5; }
+      ol { list-style: none; padding: 0; }
+      li { margin: 1.25rem 0; padding-top: 1.25rem; border-top: 1px solid #4a4034; }
+      b, output { display: block; }
+      output { color: #dcc28b; font-variant-numeric: tabular-nums; min-height: 1.5em; }
+      img, video { display: block; margin-top: 0.5rem; width: 100%; max-height: 14rem; object-fit: contain; background: #000; }
+    </style>
+  </head>
+  <body>
+    <h1>Media speed test</h1>
+    <p>Loads each kind of media one at a time and shows how long it took on this device. The first run is the slowest, as it is for a new visitor.</p>
+    <button type="button">Run again</button>
+    <ol></ol>
+    <script>
+      const ITEMS = [
+        [
+          "Picture, the way the cards load it",
+          "/_vercel/image?url=https%3A%2F%2Fstatic.wikia.nocookie.net%2Ffreddy-fazbears-pizza%2Fimages%2Fb%2Fb5%2FFreddy_Fazbear_Render.png%2Frevision%2Flatest%2Fscale-to-width-down%2F480%3Fcb%3D20251105172837&w=480&q=75",
+          "img"
+        ],
+        [
+          "Same picture, full size from the wiki",
+          "https://static.wikia.nocookie.net/freddy-fazbears-pizza/images/b/b5/Freddy_Fazbear_Render.png/revision/latest?cb=20251105172837",
+          "img"
+        ],
+        [
+          "Wiki GIF, through Vercel",
+          "/_vercel/image?url=https%3A%2F%2Fstatic.wikia.nocookie.net%2Ffreddy-fazbears-pizza%2Fimages%2Fd%2Fdb%2FCircus_Control-Sister_Location.gif%2Frevision%2Flatest%2Fscale-to-width-down%2F480%3Fcb%3D20161015141935&w=480&q=75",
+          "img"
+        ],
+        [
+          "GIF stored on Vercel",
+          "/media/test-clip.gif",
+          "img"
+        ],
+        [
+          "Same clip as a video, stored on Vercel",
+          "/media/test-clip.mp4",
+          "video"
+        ]
+      ];
+      const list = document.querySelector("ol");
+      const button = document.querySelector("button");
+
+      // Waits until the picture shows, or the video can start playing.
+      function load(kind, src) {
+        return new Promise((resolve, reject) => {
+          const el = document.createElement(kind);
+          if (kind === "video") {
+            Object.assign(el, { muted: true, loop: true, autoplay: true, playsInline: true, controls: true });
+            el.oncanplay = () => resolve(el);
+          } else {
+            el.onload = () => resolve(el);
+          }
+          el.onerror = () => reject(new Error("failed"));
+          el.src = src;
+        });
+      }
+
+      // Files on this site can also be fetched, which shows their size and
+      // whether Vercel already had them. "reload" skips this device's cache.
+      async function measure(kind, src) {
+        if (!src.startsWith("/")) {
+          const start = performance.now();
+          return { el: await load(kind, src), text: Math.round(performance.now() - start) + " ms" };
+        }
+        const start = performance.now();
+        const res = await fetch(src, { cache: "reload" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        const ms = Math.round(performance.now() - start);
+        const ready = res.headers.get("x-vercel-cache") === "HIT" ? "already on Vercel's network" : "had to be fetched first";
+        return { el: await load(kind, src), text: ms + " ms, " + Math.round(blob.size / 1024) + " KB, " + ready };
+      }
+
+      async function run() {
+        button.disabled = true;
+        list.replaceChildren();
+        for (const [name, src, kind] of ITEMS) {
+          const item = document.createElement("li");
+          const title = document.createElement("b");
+          const result = document.createElement("output");
+          title.textContent = name;
+          result.textContent = "Loading...";
+          item.append(title, result);
+          list.append(item);
+          try {
+            const { el, text } = await measure(kind, src);
+            result.textContent = text;
+            item.append(el);
+          } catch (err) {
+            result.textContent = "Did not load (" + err.message + ")";
+          }
+        }
+        button.disabled = false;
+      }
+      button.addEventListener("click", run);
+      run();
+    </script>
+  </body>
+</html>

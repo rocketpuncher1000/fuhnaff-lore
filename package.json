@@ -9,6 +9,7 @@
     "dev:vercel": "vercel dev",
     "fetch:lore": "node scripts/fetch-lore.mjs",
     "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.mjs",
+    "warm:pictures": "node scripts/warm-pictures.mjs",
     "build": "tsc -b && vite build",
     "vercel-build": "node scripts/db-setup.mjs && npm run build",
     "lint": "eslint .",

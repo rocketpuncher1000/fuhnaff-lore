@@ -467,6 +467,124 @@
     border: 1px solid rgba(0, 0, 0, 0.15);
   }
 
+  /* ---- sets behind cut-out pictures (chosen in lib/backdrops.ts) ---- */
+
+  /* A back wall with a spotlight, a checkered floor and a shadow under the
+     feet. Drawn in CSS, so it adds nothing to download. */
+  .backdrop {
+    --wall: #4a3350;
+    --wall-deep: #1d1424;
+    --light: rgba(255, 226, 170, 0.5);
+    --tile-a: #d9cfb8;
+    --tile-b: #2a2230;
+    --folds: rgba(0, 0, 0, 0.28);
+    background:
+      radial-gradient(ellipse 75% 70% at 50% 34%, var(--light), transparent 72%),
+      repeating-linear-gradient(90deg, var(--folds) 0 2%, transparent 7% 9%, var(--folds) 13%),
+      linear-gradient(var(--wall), var(--wall-deep) 80%);
+    perspective: 220px;
+  }
+  .backdrop::before {
+    content: "";
+    position: absolute;
+    left: -60%;
+    right: -60%;
+    bottom: 0;
+    height: 34%;
+    transform: rotateX(58deg);
+    transform-origin: bottom;
+    background: repeating-conic-gradient(var(--tile-a) 0 25%, var(--tile-b) 0 50%) 50% 100% / 34px 34px;
+    box-shadow: inset 0 30px 30px -10px rgba(0, 0, 0, 0.75);
+    opacity: 0.75;
+  }
+  .backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 42% 7% at 50% 94%, rgba(0, 0, 0, 0.7), transparent),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5));
+  }
+  /* Keep the picture above the floor and shadow. */
+  .backdrop > img {
+    z-index: 1;
+  }
+
+  .backdrop-party {
+    --wall: #2f6f78;
+    --wall-deep: #12303a;
+    --tile-a: #e8e0d0;
+    --tile-b: #a33a34;
+  }
+  .backdrop-fright {
+    --wall: #56623a;
+    --wall-deep: #1a2012;
+    --light: rgba(196, 224, 120, 0.42);
+    --tile-a: #8d9468;
+    --tile-b: #23291a;
+  }
+  .backdrop-nightmare {
+    --wall: #6a2a28;
+    --wall-deep: #1c0b0e;
+    --light: rgba(255, 150, 110, 0.42);
+    --tile-a: #6d4a3c;
+    --tile-b: #24130f;
+    --folds: rgba(0, 0, 0, 0.16);
+  }
+  .backdrop-world {
+    --wall: #5fa6d8;
+    --wall-deep: #7cc38a;
+    --light: rgba(255, 255, 255, 0.5);
+    --tile-a: #6cb56a;
+    --tile-b: #4d9a52;
+    --folds: transparent;
+  }
+  .backdrop-circus {
+    --wall: #a8466a;
+    --wall-deep: #2b1430;
+    --light: rgba(255, 210, 225, 0.45);
+    --tile-a: #e5c7cf;
+    --tile-b: #4b2450;
+  }
+  .backdrop-virtual {
+    --wall: #2f4f9a;
+    --wall-deep: #101a3c;
+    --light: rgba(150, 205, 255, 0.5);
+    --tile-a: #5a86d6;
+    --tile-b: #16234f;
+    --folds: transparent;
+  }
+  .backdrop-neon {
+    --wall: #6a2a8c;
+    --wall-deep: #1a1038;
+    --light: rgba(110, 240, 225, 0.45);
+    --tile-a: #e05aa8;
+    --tile-b: #20184a;
+    --folds: rgba(0, 0, 0, 0.14);
+  }
+  .backdrop-workshop {
+    --wall: #86653f;
+    --wall-deep: #2c1f14;
+    --light: rgba(255, 220, 160, 0.48);
+    --tile-a: #a98a60;
+    --tile-b: #46321f;
+    --folds: rgba(0, 0, 0, 0.18);
+  }
+
+  /* A photo still coming up, while its picture downloads. */
+  .developing {
+    background: linear-gradient(100deg, #2b2620 35%, #463e33 50%, #2b2620 65%) 0 0 / 250% 100%;
+    animation: developing 1.3s linear infinite;
+  }
+  @keyframes developing {
+    from {
+      background-position: 125% 0;
+    }
+    to {
+      background-position: -25% 0;
+    }
+  }
+
   /* An instant photo clipped to a file. */
   .polaroid {
     background: #f7f4ec;

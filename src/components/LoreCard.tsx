@@ -1,5 +1,6 @@
 import { memo } from "react";
-import { Heart, Paperclip } from "lucide-react";
+import { Heart, Paperclip, Play } from "lucide-react";
+import { backdropFor } from "@/lib/backdrops";
 import { isClassified, splitSecrets, type Clearance } from "@/lib/clearance";
 import { fileNumber, stampFor, tilt } from "@/lib/stamps";
 import type { LoreCardData, Rating } from "@/types/lore";
@@ -20,13 +21,14 @@ type Props = {
   saved: boolean;
   rating?: Rating;
   clearance: Clearance;
+  eager?: boolean; // on screen straight away, so load the picture first
   onOpen: (id: string) => void;
   onToggleSaved: (id: string) => void;
 };
 
 // One manila folder in the drawer: a tab with the file number, a clipped
 // evidence photo and a typed label.
-export default memo(function LoreCard({ card, saved, rating, clearance, onOpen, onToggleSaved }: Props) {
+export default memo(function LoreCard({ card, saved, rating, clearance, eager, onOpen, onToggleSaved }: Props) {
   const { id, name, image, shortDescription, category } = card;
   const classified = isClassified(card, clearance);
   const stamp = stampFor(card, rating);
@@ -50,7 +52,15 @@ export default memo(function LoreCard({ card, saved, rating, clearance, onOpen, 
               {classified ? (
                 <span className="font-mono text-[10px] text-paper/80 uppercase tracking-widest">withheld</span>
               ) : (
-                <FeedImage key={image} src={image} alt="" width={440} className="p-1.5" />
+                <FeedImage
+                  key={image}
+                  src={image}
+                  alt=""
+                  width={440}
+                  className="p-1.5"
+                  eager={eager}
+                  backdrop={backdropFor(card)}
+                />
               )}
             </div>
           </div>
@@ -58,6 +68,11 @@ export default memo(function LoreCard({ card, saved, rating, clearance, onOpen, 
             aria-hidden="true"
             className="absolute -top-1 left-5 sm:left-7 w-5 h-5 sm:w-6 sm:h-6 text-ink/60 -rotate-12"
           />
+          {card.video && !classified && (
+            <span className="absolute bottom-3 left-4 sm:left-5 flex items-center gap-1 bg-ink/85 text-paper font-mono text-[9px] uppercase px-1.5 py-0.5">
+              <Play aria-hidden="true" className="w-2.5 h-2.5" fill="currentColor" /> Video
+            </span>
+          )}
           {stamp && <Stamp kind={stamp} className="absolute bottom-1 right-1 text-xs sm:text-base" tilt={-12} />}
         </div>
 
