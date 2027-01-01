@@ -38,6 +38,8 @@ Edit rows of `lore_entries` in the Neon console.
 
 - **`/media-test.html`** on the live site times each kind of media on the device you open it with.
 
+- **Trailers** are YouTube videos under the text of an opened card, loaded only when someone presses play. They are listed in [`lib/lore/media.mjs`](lib/lore/media.mjs), with pictures for entries whose wiki page has no main picture. Both are added as entries are sent out, so the daily refresh can't remove them, and a picture set in Neon or found on the wiki wins. Only list videos from the channel of whoever made the work.
+
 ## The case board
 
 The **Case board** in the side menu pins files to a corkboard. Red string joins two files when one's text names the other, using the same links the open cards show, so new links from the wiki appear on their own. The case folders, their sticky-note leads and theories, and the clearance each note needs are in [`src/lib/board.ts`](src/lib/board.ts): add a case there by listing entry ids (`category/slug`) and its notes. Pins that visitors drag are remembered in their browser. With a finger, dragging pans the board and holding a pin picks it up; panning and zooming move one CSS transform outside React ([`CorkBoard.tsx`](src/components/CorkBoard.tsx)), which keeps them smooth on phones.

@@ -9,6 +9,8 @@ export interface BaseLoreCard {
   // Address of a short MP4 that plays in place of the picture on the open
   // card, e.g. "/media/foxy-run.mp4". The picture shows until it loads.
   video?: string;
+  // A YouTube video, offered under the file's text. See lib/lore/media.mjs.
+  trailer?: { id: string; channel: string; title: string };
   shortDescription: string;
   longDescription?: string;
   // Which FNAF games this entry is tied to (e.g. ["FNaF 1", "FNaF 2"]),

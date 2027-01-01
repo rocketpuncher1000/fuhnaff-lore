@@ -22,6 +22,7 @@ import Mention, { ThreatPips } from "./Mention";
 import { RedactedBlock, RedactedTerm } from "./Redacted";
 import Stamp from "./Stamp";
 import StickyNote from "./StickyNote";
+import TrailerTape from "./TrailerTape";
 
 type Props = {
   card: LoreCardData;
@@ -389,6 +390,8 @@ export default function CardFullView({
                   </button>
                 </StickyNote>
               )}
+
+              {card.trailer && !classified && <TrailerTape key={card.id} trailer={card.trailer} />}
 
               <div className="flex flex-wrap gap-2 mt-2">
                 <button type="button" aria-pressed={saved} onClick={() => onToggleSaved(card.id)} className={typedButton}>

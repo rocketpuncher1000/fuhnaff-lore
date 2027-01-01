@@ -8,6 +8,7 @@
 // missing, empty or down.
 import { getPool, hasDatabase } from "../lib/db/client.mjs";
 import { listEntries } from "../lib/db/lore.mjs";
+import { withMedia } from "../lib/lore/media.mjs";
 import { readSnapshot } from "../lib/lore/snapshot.mjs";
 
 function pick(req, source, entries) {
@@ -15,7 +16,7 @@ function pick(req, source, entries) {
     return { long: Object.fromEntries(entries.filter((e) => e.longDescription).map((e) => [e.id, e.longDescription])) };
   }
   // JSON leaves out undefined values.
-  return { source, entries: entries.map((e) => ({ ...e, longDescription: undefined })) };
+  return { source, entries: withMedia(entries).map((e) => ({ ...e, longDescription: undefined })) };
 }
 
 export default async function handler(req, res) {
