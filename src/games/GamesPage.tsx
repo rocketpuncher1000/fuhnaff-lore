@@ -1,16 +1,26 @@
-import { lazy, Suspense, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import FeedImage from "@/components/FeedImage";
 import { useStored } from "@/hooks/useStored";
 import type { LoreCardData } from "@/types/lore";
 import type { GameId } from "../../lib/games.mjs";
+import foxyRunning from "./run/foxy.webp";
+import pizzaTower from "./tower/tower.webp";
 import plushies from "./whack/plushies.webp";
 import LedText from "./LedText";
 import NightShift from "./nightShift/NightShift";
 import { bestShift, type Progress } from "./nightShift/rules";
+import type { GameProps } from "./types";
 import { useScores, type Score, type Scores } from "./useScores";
 
-// Brings Three.js with it, so it's only downloaded when someone plays.
-const WhackAPlush = lazy(() => import("./whack/WhackAPlush"));
+// These bring Three.js with them, so they're only downloaded when someone plays.
+const loadWhack = () => import("./whack/WhackAPlush");
+const loadTower = () => import("./tower/PizzaBoxTower");
+const loadRun = () => import("./run/RunFoxyRun");
+const CABINETS_3D: Record<string, ReturnType<typeof lazy<ComponentType<GameProps>>>> = {
+  "whack-a-plush": lazy(loadWhack),
+  "pizza-box-tower": lazy(loadTower),
+  "run-foxy-run": lazy(loadRun),
+};
 
 type Props = {
   play: string; // "all" for the arcade, or a GameId
@@ -64,6 +74,8 @@ type ArcadeProps = Pick<Props, "cards" | "onPlay"> & { scores: Scores };
 // Mounted afresh on each way back from a game, so it reads the new bests.
 function Arcade({ cards, onPlay, scores }: ArcadeProps) {
   const [whackBest] = useStored("whackBest", 0);
+  const [towerBest] = useStored("towerBest", 0);
+  const [foxyBest] = useStored("foxyBest", 0);
   const [night] = useStored<Progress>("nightShift", { unlocked: 1, best: {} });
 
   const face = cards.find((c) => c.id === "character/bonnie-the-rabbit");
@@ -71,7 +83,7 @@ function Arcade({ cards, onPlay, scores }: ArcadeProps) {
     <div className="px-4 sm:px-7 py-4 sm:py-6">
       <h1 className="font-display text-2xl text-parchment">Minigames</h1>
       <p className="mt-1 text-muted">Pick a cabinet.</p>
-      <div className="mt-5 grid gap-6 sm:grid-cols-2 max-w-3xl">
+      <div className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 max-w-3xl xl:max-w-none">
         <Cabinet
           title="Whack-a-Plush"
           color="#4a2380"
@@ -79,9 +91,31 @@ function Arcade({ cards, onPlay, scores }: ArcadeProps) {
           best={whackBest}
           leader={scores.top["whack-a-plush"]?.[0]}
           onPlay={() => onPlay("whack-a-plush")}
-          onPeek={() => void import("./whack/WhackAPlush")}
+          onPeek={() => void loadWhack()}
         >
           <img src={plushies} alt="" className="w-full h-full object-cover" />
+        </Cabinet>
+        <Cabinet
+          title="Run, Foxy, Run!"
+          color="#a8431b"
+          blurb="Jump and duck down the halls. Foxy only gets faster."
+          best={foxyBest}
+          leader={scores.top["run-foxy-run"]?.[0]}
+          onPlay={() => onPlay("run-foxy-run")}
+          onPeek={() => void loadRun()}
+        >
+          <img src={foxyRunning} alt="" className="w-full h-full object-cover" />
+        </Cabinet>
+        <Cabinet
+          title="Pizza Box Tower"
+          color="#1f6a5c"
+          blurb="Drop each box in line with the last, or lose the edge."
+          best={towerBest}
+          leader={scores.top["pizza-box-tower"]?.[0]}
+          onPlay={() => onPlay("pizza-box-tower")}
+          onPeek={() => void loadTower()}
+        >
+          <img src={pizzaTower} alt="" className="w-full h-full object-cover" />
         </Cabinet>
         <Cabinet
           title="Night Shift"
@@ -100,6 +134,8 @@ function Arcade({ cards, onPlay, scores }: ArcadeProps) {
   );
 }
 
+const BEST_KEYS = { "whack-a-plush": "whackBest", "pizza-box-tower": "towerBest", "run-foxy-run": "foxyBest" };
+
 // A game's best score on this device.
 function localBest(game: GameId): number {
   const read = (key: string) => {
@@ -109,17 +145,18 @@ function localBest(game: GameId): number {
       return null;
     }
   };
-  return (game === "whack-a-plush" ? read("whackBest") : bestShift(read("nightShift"))) || 0;
+  return (game === "night-shift" ? bestShift(read("nightShift")) : read(BEST_KEYS[game])) || 0;
 }
 
 export default function GamesPage({ play, active, cards, onPlay, onBack, onOpen }: Props) {
   const scores = useScores(localBest);
   const shared = { active, scores, onBack, onOpen };
   if (play === ("night-shift" satisfies GameId)) return <NightShift {...shared} cards={cards} />;
-  if (play === ("whack-a-plush" satisfies GameId)) {
+  const Game3D = CABINETS_3D[play];
+  if (Game3D) {
     return (
       <Suspense fallback={<p className="p-10 text-center font-mono text-xs text-muted uppercase">Plugging in the cabinet…</p>}>
-        <WhackAPlush {...shared} />
+        <Game3D {...shared} />
       </Suspense>
     );
   }

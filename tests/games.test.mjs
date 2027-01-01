@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { GAMES, isValidScore } from "../lib/games.mjs";
 import { readSnapshot } from "../lib/lore/snapshot.mjs";
 import { BLACKOUT, NIGHTS, QUESTIONS, SHIFTS, blackOutName, cluesFor, dealNight, pointsFor } from "../src/games/nightShift/rules.ts";
+import * as run from "../src/games/run/engine.ts";
+import * as tower from "../src/games/tower/engine.ts";
 import { HOLES, PLUSHIES, multiplier, newGame, step, whack } from "../src/games/whack/engine.ts";
 
 const entries = readSnapshot();
@@ -105,5 +107,79 @@ test("only sensible scores are accepted", () => {
   assert.ok(isValidScore("night-shift", 500));
   for (const [game, score] of [["night-shift", 1e9], ["night-shift", 1.5], ["night-shift", 0], ["toString", 5], ["whack-a-plush", "9"]]) {
     assert.ok(!isValidScore(game, score));
+  }
+});
+
+test("pizza boxes: lined up keeps the width, off-centre gets cut, a miss ends it", () => {
+  const game = tower.newGame();
+  const dropAt = (off) => {
+    const top = game.tower.at(-1);
+    const { axis } = game.box;
+    game.box[axis] = game.box[axis === "x" ? "printX" : "printZ"] = top[axis] + off;
+    assert.ok(tower.drop(game));
+    assert.ok(!tower.drop(game), "a falling box can't be dropped again");
+    for (let i = 0; i < 200; i++) {
+      const landing = tower.step(game, 1 / 60);
+      if (landing) return landing;
+    }
+    assert.fail("never landed");
+  };
+  assert.equal(dropAt(0.1).type, "perfect");
+  assert.equal(game.tower.at(-1).d, tower.FULL);
+
+  const cut = dropAt(1); // slides along z
+  const top = game.tower.at(-1);
+  assert.equal(cut.type, "cut");
+  assert.ok(Math.abs(top.d + cut.piece.d - tower.FULL) < 1e-9);
+  assert.ok(Math.abs(top.z + top.d / 2 - (cut.piece.z - cut.piece.d / 2)) < 1e-9, "the piece starts where the box ends");
+  assert.equal(game.box.d, top.d, "the next box is as narrow");
+
+  for (let i = 1; i <= tower.REGROW_EVERY; i++) assert.equal(dropAt(0).grew, i === tower.REGROW_EVERY);
+  assert.ok(game.tower.at(-1).d > top.d);
+  assert.equal(dropAt(3.2).type, "miss");
+  assert.ok(game.over);
+});
+
+// A player who reacts at the right moment, to prove the course can be run.
+function runBot(seed, limit) {
+  const rng = seeded(seed);
+  const game = run.newGame();
+  while (!game.over && game.distance < limit) {
+    const next = game.obstacles.find((o) => o.x + o.width / 2 > game.distance - 0.4);
+    const away = next ? next.x - next.width / 2 - game.distance : Infinity;
+    if (next?.gap) run.duck(game, away < 1 + game.speed * 0.06);
+    else {
+      run.duck(game, false);
+      if (next && game.y === 0) {
+        // Be at the top of the jump over the middle of it.
+        const middle = (next.x - game.distance) / game.speed;
+        if (middle <= run.AIR_SECONDS / 2) run.jump(game);
+      }
+    }
+    run.step(game, 1 / 60, rng);
+  }
+  return game;
+}
+
+test("Foxy's course can always be cleared, and gets faster", () => {
+  for (let seed = 1; seed <= 25; seed++) {
+    const game = runBot(seed, 4000);
+    assert.ok(!game.over, `seed ${seed}: hit ${game.hit} at ${run.metres(game)} m`);
+    assert.ok(game.speed > run.TOP_SPEED - 1.5);
+  }
+});
+
+test("standing still or only jumping ends Foxy's run", () => {
+  const idle = run.newGame();
+  for (let i = 0; i < 60 * 20; i++) run.step(idle, 1 / 60, seeded(3));
+  assert.ok(idle.over && run.metres(idle) < 30);
+  for (let seed = 1; seed <= 5; seed++) {
+    const rng = seeded(seed);
+    const game = run.newGame();
+    for (let i = 0; i < 60 * 200 && !game.over; i++) {
+      run.jump(game);
+      run.step(game, 1 / 60, rng);
+    }
+    assert.ok(game.over);
   }
 });
