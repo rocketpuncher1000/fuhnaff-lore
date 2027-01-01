@@ -1,11 +1,13 @@
 import { Pause } from "lucide-react";
-import type { PointerEvent, ReactNode, RefObject } from "react";
+import { useSyncExternalStore, type PointerEvent, type ReactNode, type RefObject } from "react";
 import GameBar from "../GameBar";
 import { HighScoreBoard, PlaceNews } from "../HighScores";
 import LedText from "../LedText";
 import type { Score } from "../useScores";
 import { useSound } from "../useSound";
-import type { Phase } from "./useArcade";
+import type { Phase, Readout } from "./useArcade";
+
+type Display = { label: string; text: string; className: string };
 
 type Props = {
   title: string;
@@ -13,7 +15,8 @@ type Props = {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   phase: Phase;
   broken: boolean;
-  readouts: { label: string; text: string; className: string }[];
+  readout: Readout;
+  readouts: (readout: string) => Display[];
   help: ReactNode;
   intro: { title: string; text: ReactNode };
   outcome: { score: number; record: boolean; unit: string; rank: string; note: string; facts: [label: string, value: string | number][] } | null;
@@ -26,10 +29,24 @@ type Props = {
   controls?: ReactNode; // buttons over the scene while playing
 };
 
+function Scoreboard({ readout, readouts }: Pick<Props, "readout" | "readouts">) {
+  const text = useSyncExternalStore(readout.subscribe, readout.get);
+  return (
+    <div className="led-board shrink-0 m-2 sm:mx-auto sm:min-w-md flex justify-between gap-5">
+      {readouts(text).map(({ label, text, className }) => (
+        <div key={label}>
+          <p className="led-board-label">{label}</p>
+          <LedText text={text} className={`h-6 sm:h-7 mt-1.5 ${className}`} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // The frame around a 3D game: its bar, the digital scoreboard, the high scores
 // and the sheets before and after a round.
 export default function ArcadeShell(props: Props) {
-  const { title, phase, broken, readouts, help, intro, outcome, top, onStart } = props;
+  const { title, phase, broken, help, intro, outcome, top, onStart } = props;
   const [muted, setMuted] = useSound();
   return (
     <div className="h-full flex flex-col">
@@ -51,14 +68,7 @@ export default function ArcadeShell(props: Props) {
         </aside>
 
         <div className="flex-1 min-w-0 flex flex-col">
-          <div className="led-board shrink-0 m-2 sm:mx-auto sm:min-w-md flex justify-between gap-5">
-            {readouts.map(({ label, text, className }) => (
-              <div key={label}>
-                <p className="led-board-label">{label}</p>
-                <LedText text={text} className={`h-6 sm:h-7 mt-1.5 ${className}`} />
-              </div>
-            ))}
-          </div>
+          <Scoreboard readout={props.readout} readouts={props.readouts} />
           <div className="relative flex-1 min-h-0 overflow-hidden arcade-room">
             <canvas
               ref={props.canvasRef}
@@ -68,6 +78,7 @@ export default function ArcadeShell(props: Props) {
               onPointerDown={props.onPress}
               onContextMenu={(e) => e.preventDefault()}
             />
+            <div aria-hidden="true" className="arcade-gloom" />
             {phase === "playing" && props.controls}
 
             {broken && (

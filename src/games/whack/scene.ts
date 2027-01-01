@@ -2,7 +2,7 @@
 // and reports which hole was tapped; it knows none of the rules.
 import * as THREE from "three";
 import { drawLed } from "../led";
-import { canvasTexture } from "../three/stage";
+import { canvasTexture, isHandheld } from "../three/stage";
 import { HOLES, KINDS, type Kind, type Slot } from "./engine";
 import { createPlushFactory, type PlushHead } from "./plush";
 
@@ -82,11 +82,11 @@ function sideArt(ctx: CanvasRenderingContext2D) {
 function deckArt(ctx: CanvasRenderingContext2D) {
   const { width: w, height: h } = ctx.canvas;
   const felt = ctx.createRadialGradient(w / 2, h / 2, 60, w / 2, h / 2, w * 0.75);
-  felt.addColorStop(0, "#2aa79c");
-  felt.addColorStop(1, "#0f5f6d");
+  felt.addColorStop(0, "#2b7f78");
+  felt.addColorStop(1, "#0c3a44");
   ctx.fillStyle = felt;
   ctx.fillRect(0, 0, w, h);
-  const colors = ["#ffd23e", "#ff6b4a", "#f7f0dc", "#8d6bd1"];
+  const colors = ["#c9a53a", "#b5533c", "#bdb49c", "#6a559c"];
   for (let i = 0; i < 90; i++) {
     const [x, y] = [(i * 263 + 40) % w, (i * 389 + 90) % h];
     if (i % 3 === 0) star(ctx, x, y, 11, colors[i % 4], i);
@@ -128,8 +128,8 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     new THREE.MeshStandardMaterial({ color, roughness: 0.45, ...more });
 
   // ---- lights ----
-  scene.add(new THREE.HemisphereLight("#ffe9d2", "#3a2450", 1.5));
-  const lamp = new THREE.DirectionalLight("#fff1d6", 2.5);
+  scene.add(new THREE.HemisphereLight("#e9d6d0", "#1f1630", 0.95));
+  const lamp = new THREE.DirectionalLight("#ffe2b0", 2.7);
   lamp.position.set(-3.5, 10, 7);
   lamp.target.position.set(0, 0, 0);
   lamp.castShadow = true;
@@ -138,9 +138,9 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   lamp.shadow.normalBias = 0.03;
   lamp.shadow.radius = 4;
   Object.assign(lamp.shadow.camera, { left: -5, right: 5, top: 6, bottom: -5, near: 1, far: 24 });
-  const pink = new THREE.PointLight("#ff4f9a", 40, 16);
+  const pink = new THREE.PointLight("#ff4f7a", 30, 16);
   pink.position.set(5.5, 3, 4);
-  const teal = new THREE.PointLight("#37d6ff", 30, 16);
+  const teal = new THREE.PointLight("#3fa8b8", 22, 16);
   teal.position.set(-5.5, 1, 4);
   scene.add(lamp, lamp.target, pink, teal);
 
@@ -313,6 +313,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   const heads: Partial<Record<Kind, PlushHead>>[] = Array.from({ length: HOLES }, () => ({}));
   const showing: (PlushHead | null)[] = Array(HOLES).fill(null);
   const shake: number[] = Array(HOLES).fill(0);
+  const turned: number[] = Array(HOLES).fill(0);
   const height: number[] = Array(HOLES).fill(DOWN);
 
   function headFor(hole: number, kind: Kind) {
@@ -355,8 +356,13 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
     group.visible = true;
     group.position.set(spot.x + Math.sin(time * 60) * shake[hole] * 0.06, y, spot.z);
     group.scale.set(1 + (1 - squash) * 0.45, squash, 1 + (1 - squash) * 0.45);
-    // Lean back to face the player, and look around a little.
-    group.rotation.set(-TILT - 0.28, Math.sin(time * 2.1 + hole) * 0.16 - spot.x * 0.05, Math.sin(time * 3 + hole * 2) * 0.05);
+    // Lean back to face the player.
+    // Its eyes follow the mallet, and now and then it twitches.
+    const watch = mallet.visible ? THREE.MathUtils.clamp((malletGoal.x - spot.x) * 0.16, -0.5, 0.5) : Math.sin(time * 2.1 + hole) * 0.16;
+    turned[hole] = THREE.MathUtils.damp(turned[hole], watch, 9, dt);
+    const twitch = time && Math.sin(time * 1.7 + hole * 2.4) > 0.93 ? Math.sin(time * 70) * 0.05 : 0;
+    const dizzy = slot.state === "hit" ? Math.sin(slot.age * 45) * 0.14 : 0;
+    group.rotation.set(-TILT - 0.28 - (1 - Math.min(1, slot.age / 0.22)) * 0.3, turned[hole] - spot.x * 0.05, Math.sin(time * 3 + hole * 2) * 0.05 + twitch + dizzy);
     const hurt = slot.state === "hit";
     head.eyes.visible = !hurt;
     head.hurt.visible = hurt;
@@ -536,7 +542,7 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
   // What has to stay on screen, whatever its shape.
   const corners = [-3.5, 3.5].flatMap((x) => [new THREE.Vector3(x, 5.6, -2), new THREE.Vector3(x, 5.6, -3.4), new THREE.Vector3(x, -1.5, 3.55), new THREE.Vector3(x, -0.7, 3.55)]);
   let distance = 18;
-  let sharpness = 2; // most pixels drawn per CSS pixel
+  let sharpness = isHandheld() ? 1.5 : 2; // most pixels drawn per CSS pixel
   let bump = 0;
   function aimCamera(away: number) {
     camera.position.copy(look).addScaledVector(from, away);
@@ -613,6 +619,9 @@ export function createScene(canvas: HTMLCanvasElement, { calm }: { calm: boolean
       bulbSpots.forEach((_, i) => bulbs.setColorAt(i, (i + now) % 3 ? bulbOff : bulbOn));
       bulbs.instanceColor!.needsUpdate = true;
     }
+    // The marquee's tube is on its way out.
+    const dim = !calm && Math.sin(clock * 0.8) > 0.9 && Math.sin(clock * 43) > 0.1;
+    marqueeMaterial.color.setScalar(dim ? 0.45 : 1);
     bump = Math.max(0, bump - dt * 7);
     aimCamera(distance - bump * 0.12);
     renderer.render(scene, camera);
