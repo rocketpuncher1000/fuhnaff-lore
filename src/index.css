@@ -1374,37 +1374,26 @@
     height: 2.4rem;
   }
 
+  .scare-warning {
+    display: flex;
+    gap: 0.9rem;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--color-amber) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-amber) 55%, transparent);
+    border-radius: 4px;
+  }
+
   .jumpscare {
     position: fixed;
     inset: 0;
     z-index: 60;
-    display: grid;
-    place-items: center;
     background: #000;
-    transform-origin: 50% 18%;
-    animation: lunge 1.1s ease-in both;
   }
-  @keyframes lunge {
-    0% {
-      transform: scale(0.35) rotate(-2deg);
-    }
-    18% {
-      transform: scale(1.5) rotate(2deg);
-    }
-    30% {
-      transform: scale(1.65) translate(-2%, 1%);
-    }
-    45% {
-      transform: scale(1.8) translate(2%, -1%) rotate(-2deg);
-    }
-    85% {
-      transform: scale(2.1) rotate(1deg);
-      opacity: 1;
-    }
-    100% {
-      transform: scale(2.2);
-      opacity: 0;
-    }
+  .jumpscare::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 75% at 50% 48%, transparent 45%, rgba(0, 0, 0, 0.85));
   }
 }
 
