@@ -4,9 +4,10 @@ A security-camera-styled archive of Five Nights at Freddy's characters, places, 
 
 ## How the data flows
 
-- **Neon** holds the entries (`lore_entries`) and visitors' fear ratings (`lore_ratings`). The tables are in [`lib/db/schema.sql`](lib/db/schema.sql).
+- **Neon** holds the entries (`lore_entries`) and visitors' fear ratings (`lore_ratings`) and minigame high scores (`game_scores`). The tables are in [`lib/db/schema.sql`](lib/db/schema.sql).
 - **`/api/lore`** sends every entry to the site. Vercel caches it for five minutes, so an edit in Neon can take that long to show. The longer text comes separately from `/api/lore?part=long`.
 - **`/api/ratings`** reads and saves ratings, one per browser per entry.
+- **`/api/scores`** reads and saves minigame high scores: each browser's best per game, signed with three initials. Scores are counted in the browser, so a determined visitor can fake one; delete the row in Neon if that happens.
 - **`/api/sync`** refreshes the entries from the [FNAF Fandom wiki](https://freddy-fazbears-pizza.fandom.com) once a day. It never deletes an entry.
 - **Pictures** come from the Fandom wiki's image server. On Vercel they go through Vercel's image resizer first (`/_vercel/image`, set up under `images` in `vercel.json`): it makes a WebP copy of each picture at four widths and keeps it on Vercel's CDN for 31 days. If that fails, for example once the free Hobby allowance of 5,000 new copies a month runs out, the site falls back to Fandom's own copy. The daily refresh makes copies ahead of visitors; after a new deployment, `npm run warm:pictures -- https://your-site.vercel.app` makes them all at once.
 - **`/lore.json`** and **`/lore-long.json`** are written by each Vercel build and show the cards and the case board at once, while `/api/lore` checks for newer edits.
@@ -40,6 +41,15 @@ Edit rows of `lore_entries` in the Neon console.
 ## The case board
 
 The **Case board** in the side menu pins files to a corkboard. Red string joins two files when one's text names the other, using the same links the open cards show, so new links from the wiki appear on their own. The case folders, their sticky-note leads and theories, and the clearance each note needs are in [`src/lib/board.ts`](src/lib/board.ts): add a case there by listing entry ids (`category/slug`) and its notes. Pins that visitors drag are remembered in their browser. With a finger, dragging pans the board and holding a pin picks it up; panning and zooming move one CSS transform outside React ([`CorkBoard.tsx`](src/components/CorkBoard.tsx)), which keeps them smooth on phones.
+
+## Minigames
+
+**Minigames** in the side menu opens the arcade (`?play=all`). Each game is a folder in [`src/games`](src/games), with its rules in a file of their own that the tests can run:
+
+- **Whack-a-Plush:** points, timing and how often each plushie shows are in [`whack/engine.ts`](src/games/whack/engine.ts). The cabinet and the plushies are built from shapes in code with Three.js, which is only downloaded when someone plays.
+- **Night shift quiz:** the nights, power costs and question types are in [`nightShift/rules.ts`](src/games/nightShift/rules.ts). Questions come from the archive's own files, within the reader's clearance.
+
+To add a game, add a cabinet and a route in [`GamesPage.tsx`](src/games/GamesPage.tsx), its title in `App.tsx`, and its id and score cap in [`lib/games.mjs`](lib/games.mjs) if it keeps high scores.
 
 ## Working on it locally
 

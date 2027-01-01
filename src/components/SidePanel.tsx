@@ -7,8 +7,8 @@ import {
   FolderOpen,
   Gamepad2,
   Heart,
+  Joystick,
   MapPin,
-  Moon,
   PanelLeftClose,
   PanelLeftOpen,
   Pin,
@@ -55,9 +55,10 @@ type Props = {
   onSort: (value: string) => void;
   canSortByFear: boolean;
   onShuffle: () => void;
-  onNightShift: () => void;
   boardOpen: boolean;
   onBoard: () => void;
+  gamesOpen: boolean;
+  onGames: () => void;
   ready: boolean;
 };
 
@@ -132,8 +133,9 @@ function Item({ icon: Icon, label, mini, onClick, pressed, disabled, extra }: It
 }
 
 export default function SidePanel(props: Props) {
-  const { wide, expanded, onExpanded, drawerOpen, onCloseDrawer, tabs, ready, boardOpen } = props;
+  const { wide, expanded, onExpanded, drawerOpen, onCloseDrawer, tabs, ready, boardOpen, gamesOpen } = props;
   const { clearance } = useArchive();
+  const filesOpen = !boardOpen && !gamesOpen;
   const mini = wide && !expanded;
   const panelRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -220,20 +222,20 @@ export default function SidePanel(props: Props) {
               icon={TAB_ICONS[tab.value] ?? FolderOpen}
               label={tab.label}
               mini={mini}
-              pressed={!boardOpen && tab.value === props.category}
+              pressed={filesOpen && tab.value === props.category}
               onClick={go(() => props.onCategory(tab.value))}
               extra={ready && <span className="ml-auto tabular-nums opacity-60">{tab.count}</span>}
             />
           ))}
           <div className="mt-2 pt-2 border-t border-hairline flex flex-col gap-0.5">
             <Item icon={Pin} label="Case board" mini={mini} pressed={boardOpen} onClick={go(props.onBoard)} />
-            <Item icon={Moon} label="Night shift quiz" mini={mini} disabled={!ready} onClick={go(props.onNightShift)} />
+            <Item icon={Joystick} label="Minigames" mini={mini} pressed={gamesOpen} onClick={go(props.onGames)} />
             <Item icon={Shuffle} label="Random file" mini={mini} disabled={!ready} onClick={go(props.onShuffle)} />
           </div>
         </nav>
 
         {/* The filters only act on the file drawer. */}
-        {!boardOpen &&
+        {filesOpen &&
           (mini ? (
             <div className="mt-2 pt-2 pl-2 border-t border-hairline">
               <Item
