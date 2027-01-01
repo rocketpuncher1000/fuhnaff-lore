@@ -4,6 +4,7 @@
 import { getPool, hasDatabase } from "../lib/db/client.mjs";
 import { upsertEntries } from "../lib/db/lore.mjs";
 import * as manifest from "../lib/lore/manifest.mjs";
+import { withMedia } from "../lib/lore/media.mjs";
 import { warmPictures } from "../lib/lore/pictures.mjs";
 import { toEntries } from "../lib/lore/normalize.mjs";
 import { fetchLoreData } from "../lib/lore/wiki.mjs";
@@ -18,7 +19,7 @@ async function warmTodaysPictures(entries) {
   const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!site) return null;
   const today = Math.floor(Date.now() / 86_400_000) % 7;
-  const urls = entries.map((e) => e.image).filter((url, i) => url && i % 7 === today);
+  const urls = withMedia(entries).map((e) => e.image).filter((url, i) => url && i % 7 === today);
   return warmPictures(`https://${site}`, urls, { timeLimitMs: 45_000 });
 }
 

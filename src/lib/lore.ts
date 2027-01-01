@@ -1,4 +1,5 @@
 import type { LoreCardData } from "@/types/lore";
+import { withMedia } from "../../lib/lore/media.mjs";
 import { resizedImage, vercelImage } from "../../lib/lore/pictures.mjs";
 
 async function getEntries(url: string): Promise<LoreCardData[]> {
@@ -35,7 +36,8 @@ export async function loadLore(show: (entries: LoreCardData[]) => void): Promise
     return fromBuild.catch(async () => {
       // Neither copy (vite dev, GitHub Pages). The saved one is its own
       // chunk, so visitors only download it when it's needed.
-      const snapshot = (await import("../../lib/lore/snapshot.json")).default as unknown as LoreCardData[];
+      const saved = (await import("../../lib/lore/snapshot.json")).default as unknown as LoreCardData[];
+      const snapshot = withMedia(saved);
       show(snapshot);
       return snapshot;
     });

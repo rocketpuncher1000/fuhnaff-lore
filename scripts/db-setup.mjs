@@ -6,6 +6,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { getPool, hasDatabase } from "../lib/db/client.mjs";
 import { listEntries, seedEntries } from "../lib/db/lore.mjs";
+import { withMedia } from "../lib/lore/media.mjs";
 import { readSnapshot } from "../lib/lore/snapshot.mjs";
 
 let entries = readSnapshot();
@@ -26,7 +27,7 @@ if (!hasDatabase) {
 }
 
 // The same two parts as /api/lore.
-const json = JSON.stringify({ source: "build", entries: entries.map((e) => ({ ...e, longDescription: undefined })) });
+const json = JSON.stringify({ source: "build", entries: withMedia(entries).map((e) => ({ ...e, longDescription: undefined })) });
 const long = Object.fromEntries(entries.filter((e) => e.longDescription).map((e) => [e.id, e.longDescription]));
 await mkdir(new URL("../public/", import.meta.url), { recursive: true });
 await writeFile(new URL("../public/lore.json", import.meta.url), json);
