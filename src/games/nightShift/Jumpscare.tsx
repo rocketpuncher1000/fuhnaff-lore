@@ -1,18 +1,16 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { sounds } from "../sound";
-import { buildBurlap } from "./burlap";
-import { buildMerrily } from "./merrily";
-import { SCARE_SECONDS, createScare } from "./scare";
-import { buildTallow } from "./tallow";
+import { createScare } from "./scare";
+import { SCENES, type SceneId } from "./scenes";
 
-const WHO = { burlap: buildBurlap, merrily: buildMerrily, tallow: buildTallow };
-export type Who = keyof typeof WHO;
-type Props = { who: Who; play: boolean; onDone: () => void };
+const STILL_SECONDS = 1.75; // with reduced motion, each scene is one picture
 
-// Built out of sight when a night starts, so `play` shows it with no wait.
-// Without 3D graphics it just ends.
-export default function Jumpscare({ who, play, onDone }: Props) {
+type Props = { scenes: SceneId[]; play: SceneId | "all" | null; onDone: () => void };
+
+// Built out of sight when a night starts, so `play` shows a scene with no wait.
+// "all" plays every scene in order. Without 3D graphics it just ends.
+export default function Jumpscare({ scenes, play, onDone }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scareRef = useRef<ReturnType<typeof createScare> | null>(null);
   const shownAt = useRef(0);
@@ -20,10 +18,10 @@ export default function Jumpscare({ who, play, onDone }: Props) {
 
   useEffect(() => {
     try {
-      const scare = createScare(canvasRef.current!, WHO[who], { calm });
+      const scare = createScare(canvasRef.current!, scenes.map((id) => SCENES[id].who), { calm });
       const fit = () => scare.resize(window.innerWidth, window.innerHeight);
       fit();
-      scare.render(0.4); // gets the graphics chip ready, unseen
+      for (const id of scenes) scare.render(id, SCENES[id].hit + 0.3); // gets the graphics chip ready, unseen
       window.addEventListener("resize", fit);
       scareRef.current = scare;
       return () => {
@@ -34,7 +32,7 @@ export default function Jumpscare({ who, play, onDone }: Props) {
     } catch (err) {
       console.warn("No 3D here:", err);
     }
-  }, [who, calm]);
+  }, [scenes, calm]);
 
   useEffect(() => {
     if (!play) return;
@@ -42,19 +40,40 @@ export default function Jumpscare({ who, play, onDone }: Props) {
       onDone();
       return;
     }
-    sounds.jumpscare();
-    navigator.vibrate?.([300, 40, 500]);
-    const begin = (shownAt.current = performance.now());
+    const queue = play === "all" ? [...scenes] : [play];
+    shownAt.current = performance.now();
     let frame = 0;
-    const loop = () => {
-      const t = (performance.now() - begin) / 1000;
-      if (t >= SCARE_SECONDS) return onDone();
-      scareRef.current?.render(t);
-      frame = requestAnimationFrame(loop);
+    let buzz = 0;
+    let hush = () => {};
+    const next = () => {
+      const id = queue.shift();
+      if (!id) return onDone();
+      const { hit, seconds } = SCENES[id];
+      // A still picture has no build-up, so it gets a sound without one.
+      hush = sounds.scare(calm && id === "lights-out" ? "one-eye" : id);
+      buzz = window.setTimeout(() => navigator.vibrate?.([300, 40, 500]), calm ? 0 : hit * 1000);
+      const begin = performance.now();
+      const loop = () => {
+        const t = (performance.now() - begin) / 1000;
+        if (t >= (calm ? STILL_SECONDS : seconds)) {
+          hush();
+          return next();
+        }
+        scareRef.current?.render(id, t);
+        frame = requestAnimationFrame(loop);
+      };
+      loop();
     };
-    loop();
-    return () => cancelAnimationFrame(frame);
-  }, [play, onDone]);
+    next();
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && onDone();
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(buzz);
+      hush();
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [scenes, play, calm, onDone]);
 
   // A tap skips it, but not the second half of a double tap on an answer.
   const skip = () => performance.now() - shownAt.current > 400 && onDone();
