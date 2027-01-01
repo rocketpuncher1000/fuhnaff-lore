@@ -1,57 +1,65 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { sounds } from "../sound";
-import { SCARE_SECONDS, createTallow } from "./tallow";
+import { buildMerrily } from "./merrily";
+import { SCARE_SECONDS, createScare } from "./scare";
+import { buildTallow } from "./tallow";
 
-// `dark` ms of nothing, then Old Tallow. Without 3D graphics it just ends.
-export default function Jumpscare({ dark, onDone }: { dark: number; onDone: () => void }) {
+const WHO = { merrily: buildMerrily, tallow: buildTallow };
+export type Who = keyof typeof WHO;
+type Props = { who: Who; play: boolean; onDone: () => void };
+
+// Built out of sight when a night starts, so `play` shows it with no wait.
+// Without 3D graphics it just ends.
+export default function Jumpscare({ who, play, onDone }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const scareRef = useRef<ReturnType<typeof createScare> | null>(null);
+  const shownAt = useRef(0);
   const calm = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
-    const canvas = canvasRef.current!;
-    let tallow: ReturnType<typeof createTallow>;
     try {
-      tallow = createTallow(canvas, { calm });
+      const scare = createScare(canvasRef.current!, WHO[who], { calm });
+      const fit = () => scare.resize(window.innerWidth, window.innerHeight);
+      fit();
+      scare.render(0.4); // gets the graphics chip ready, unseen
+      window.addEventListener("resize", fit);
+      scareRef.current = scare;
+      return () => {
+        window.removeEventListener("resize", fit);
+        scareRef.current = null;
+        scare.dispose();
+      };
     } catch (err) {
       console.warn("No 3D here:", err);
-      const id = setTimeout(onDone, dark);
-      return () => clearTimeout(id);
     }
-    const fit = () => tallow.resize(window.innerWidth, window.innerHeight);
-    fit();
-    window.addEventListener("resize", fit);
-    tallow.render(tallow.lungeAt + 0.3); // gets the graphics chip ready, unseen
-    tallow.render(0);
-    const begin = performance.now() + dark;
+  }, [who, calm]);
+
+  useEffect(() => {
+    if (!play) return;
+    if (!scareRef.current) {
+      onDone();
+      return;
+    }
+    sounds.jumpscare();
+    navigator.vibrate?.([300, 40, 500]);
+    const begin = (shownAt.current = performance.now());
     let frame = 0;
-    let [hummed, screamed] = [false, false];
-    const loop = (now: number) => {
+    const loop = () => {
+      const t = (performance.now() - begin) / 1000;
+      if (t >= SCARE_SECONDS) return onDone();
+      scareRef.current?.render(t);
       frame = requestAnimationFrame(loop);
-      const t = (now - begin) / 1000;
-      if (t < 0) return;
-      if (!hummed) {
-        sounds.dread();
-        hummed = true;
-      }
-      if (!screamed && t >= tallow.lungeAt) {
-        sounds.jumpscare();
-        navigator.vibrate?.([300, 40, 500]);
-        screamed = true;
-      }
-      if (t >= SCARE_SECONDS) onDone();
-      else tallow.render(t);
     };
-    frame = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", fit);
-      tallow.dispose();
-    };
-  }, [calm, dark, onDone]);
+    loop();
+    return () => cancelAnimationFrame(frame);
+  }, [play, onDone]);
+
+  // A tap skips it, but not the second half of a double tap on an answer.
+  const skip = () => performance.now() - shownAt.current > 400 && onDone();
 
   return (
-    <div aria-hidden="true" className="jumpscare" onClick={onDone}>
+    <div aria-hidden="true" className={`jumpscare ${play ? "" : "invisible"}`} onClick={skip}>
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );

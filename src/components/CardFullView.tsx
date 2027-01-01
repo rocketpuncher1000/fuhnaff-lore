@@ -69,6 +69,7 @@ const CLOSE_ANIMATION_MS = 280;
 
 const typedButton =
   "flex items-center gap-2 font-mono text-xs text-ink bg-paper border border-ink/40 hover:border-ink hover:bg-white/40 px-3 py-2 rounded-[2px] cursor-pointer disabled:opacity-30 disabled:cursor-default";
+const fileButton = `glitch-self ${typedButton} justify-center min-h-12 sm:min-w-44`;
 const crtChip =
   "font-mono text-[10px] uppercase tracking-wide text-amber border border-amber/50 hover:border-amber hover:bg-amber/10 px-2 py-1 rounded-[2px] cursor-pointer";
 
@@ -430,21 +431,24 @@ export default function CardFullView({
                   </div>
                 </div>
               )}
-
-              {/* navigation */}
-              <div className="flex items-center gap-3 mt-auto pt-6">
-                <button onClick={goPrev} disabled={isFirst} aria-label="Previous file (or press Left Arrow)" className={`glitch-self ${typedButton}`}>
-                  <ArrowBigLeft className="w-5 h-5" />
-                </button>
-                <button onClick={goNext} disabled={isLast} aria-label="Next file (or press Right Arrow)" className={`glitch-self ${typedButton}`}>
-                  <ArrowBigRight className="w-5 h-5" />
-                </button>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
-                  Property of Fazbear Entertainment. Do not remove.
-                </span>
-              </div>
             </div>
           </div>
+
+          <nav aria-label="Other files" className="mt-10 pt-5 border-t-2 border-ink/80">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:justify-between">
+              <button onClick={goPrev} disabled={isFirst} title="Keyboard: left arrow" className={fileButton}>
+                <ArrowBigLeft aria-hidden="true" className="w-5 h-5" />
+                Previous file
+              </button>
+              <button onClick={goNext} disabled={isLast} title="Keyboard: right arrow" className={fileButton}>
+                Next file
+                <ArrowBigRight aria-hidden="true" className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+              Property of Fazbear Entertainment. Do not remove.
+            </p>
+          </nav>
         </article>
       </div>
     </div>
