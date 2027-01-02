@@ -21,10 +21,18 @@ export default function Jumpscare({ scenes, play, onDone }: Props) {
       const scare = createScare(canvasRef.current!, scenes.map((id) => SCENES[id].who), { calm });
       const fit = () => scare.resize(window.innerWidth, window.innerHeight);
       fit();
-      for (const id of scenes) scare.render(id, SCENES[id].hit + 0.3); // gets the graphics chip ready, unseen
+      // Builds one piece each time the browser has a moment.
+      let idle = 0;
+      let over = false;
+      const work = async () => {
+        if ((await scare.build()) && !over) idle = window.setTimeout(work, 60);
+      };
+      idle = window.setTimeout(work, 60);
       window.addEventListener("resize", fit);
       scareRef.current = scare;
       return () => {
+        over = true;
+        clearTimeout(idle);
         window.removeEventListener("resize", fit);
         scareRef.current = null;
         scare.dispose();
@@ -40,6 +48,7 @@ export default function Jumpscare({ scenes, play, onDone }: Props) {
       onDone();
       return;
     }
+    scareRef.current.finish(); // whatever isn't built yet
     const queue = play === "all" ? [...scenes] : [play];
     shownAt.current = performance.now();
     let frame = 0;

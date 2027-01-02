@@ -93,6 +93,11 @@ export default function NightShift({ active, scores, onBack, onOpen, cards }: Pr
   const [muted, setMuted] = useSound();
   const nextButton = useRef<HTMLButtonElement>(null);
 
+  // Downloaded while the nights are on screen, so it's there when one starts.
+  useEffect(() => {
+    if (scares) void loadJumpscare();
+  }, [scares]);
+
   const stalkerOf = useCallback(
     (night: number) => cards.find((c) => c.id === SHIFTS[night - 1].stalker),
     [cards]

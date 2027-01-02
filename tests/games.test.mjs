@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { GAMES, isValidScore } from "../lib/games.mjs";
 import { readSnapshot } from "../lib/lore/snapshot.mjs";
 import { BLACKOUT, NIGHTS, QUESTIONS, SHIFTS, blackOutName, cluesFor, dealNight, pointsFor } from "../src/games/nightShift/rules.ts";
-import { ALL_SCENES, CAUGHT_BY, LIGHTS_OUT, MUSIC_BOX, SCENES } from "../src/games/nightShift/scenes.ts";
+import { ALL_SCENES, CAUGHT_BY, EYES_SHUT, LIGHTS_OUT, MUSIC_BOX, SCENES } from "../src/games/nightShift/scenes.ts";
 import * as run from "../src/games/run/engine.ts";
 import * as tower from "../src/games/tower/engine.ts";
 import { HOLES, PLUSHIES, multiplier, newGame, step, whack } from "../src/games/whack/engine.ts";
@@ -188,8 +188,8 @@ test("standing still or only jumping ends Foxy's run", () => {
 test("every night has a jumpscare, every scene gets used, and lights flash slowly enough", () => {
   assert.equal(CAUGHT_BY.length, NIGHTS);
   assert.deepEqual(new Set([...CAUGHT_BY, "lights-out"]), new Set(ALL_SCENES));
-  for (const { hit, seconds } of Object.values(SCENES)) assert.ok(hit < seconds);
+  for (const { hit, seconds, swallow = hit } of Object.values(SCENES)) assert.ok(hit <= swallow && swallow < seconds);
   // No more than three flashes in any one second.
   for (const [at] of MUSIC_BOX) assert.ok(MUSIC_BOX.filter(([other]) => other >= at && other < at + 1).length <= 3);
-  assert.ok(MUSIC_BOX.at(-1)[0] < LIGHTS_OUT && LIGHTS_OUT < SCENES["lights-out"].hit);
+  assert.ok(MUSIC_BOX.at(-1)[0] < LIGHTS_OUT && LIGHTS_OUT < EYES_SHUT && EYES_SHUT < SCENES["lights-out"].hit);
 });

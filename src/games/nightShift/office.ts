@@ -10,7 +10,7 @@ const DOOR = { half: 0.72, high: 2.5 };
 const HIGH = 3;
 
 export function buildOffice(scene: THREE.Scene) {
-  const matte = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
+  const matte = new THREE.MeshLambertMaterial({ vertexColors: true });
   const shiny = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.45 });
   const walls = new Pile();
   const metal = new Pile();

@@ -1,9 +1,9 @@
 // Long Tally: a giraffe who delivered singing telegrams on roller skates.
 // Most of the felt below the chest has worn through to the frame.
 import * as THREE from "three";
-import { BRASS, DARK_STEEL, Pile, SOOT, STEEL, at, ball, block, buildArm, cord, endoMouth, near, ring, sculpt, spine, strut, tube, wobble, type Actor, type Kit, type Paint } from "./parts";
+import { BRASS, DARK_STEEL, Pile, SOOT, STEEL, at, ball, block, buildArm, cord, endoMouth, innerSkull, ooze, near, ring, sculpt, spine, strut, tube, wobble, type Actor, type Kit, type Paint } from "./parts";
 
-const LILAC = "#8d84a3";
+const LILAC = "#6f6a7c";
 const PLUM = new THREE.Color("#382a47");
 const { smoothstep } = THREE.MathUtils;
 const JOINTS = 5;
@@ -46,7 +46,7 @@ export function buildTally(kit: Kit): Actor {
 
   // Long in the face, with a soft square nose.
   kit.shell(
-    sculpt(new THREE.SphereGeometry(1, 96, 72), (p) => {
+    sculpt(new THREE.SphereGeometry(1, 72, 54), (p) => {
       const front = smoothstep(p.z, 0, 1);
       let depth = 1 + wobble(p.x, p.y, p.z) * 0.012;
       for (const side of [1, -1]) {
@@ -61,15 +61,18 @@ export function buildTally(kit: Kit): Actor {
     head,
     (p, c) => {
       if (p.z < 0.7) blotch(4.4)(p, c);
-      c.lerp(new THREE.Color("#c3b6b4"), smoothstep(p.z, 0.75, 1.15) * 0.75);
-    }
+      c.lerp(new THREE.Color("#857a76"), smoothstep(p.z, 0.75, 1.15) * 0.75);
+    },
+    [[0.38, 0.1, 0.75, 0.34], [-0.3, -0.05, 1.05, 0.26], [0, 0.6, 0.3, 0.2]]
   );
+  innerSkull(kit, head, [0, 0.06, 0.1], [0.5, 0.56, 0.52]);
+  ooze(kit, head, [1, -1].flatMap((side) => [0.42, 0.5].map((x): [number, number, number] => [side * x, 0.12, 0.7])), 0.5);
   kit.shell(
     sculpt(new THREE.SphereGeometry(1, 44, 30), (p) => p.set(p.x * 0.44 * (1 - 0.25 * smoothstep(p.z, 0, 1)), p.y > 0 ? p.y * 0.04 - 0.05 : p.y * 0.2 - 0.05, p.z * 0.8 + 0.7)),
     "#9d919d",
     jaw
   );
-  endoMouth(kit, head, jaw, { wide: 0.33, deep: 1.0, from: 0.42, top: -0.25, teeth: 15, long: 0.2 });
+  endoMouth(kit, head, jaw, { wide: 0.33, deep: 1.0, from: 0.42, top: -0.25, teeth: 21, long: 0.27 });
   const bits = new Pile();
   const shine = new Pile();
   const iron = new Pile();
@@ -80,17 +83,17 @@ export function buildTally(kit: Kit): Actor {
     const top = side > 0 ? at(0.28, 1.22, -0.02) : at(-0.62, 1.05, 0.12);
     if (side > 0) strut(bits, at(0.24, 0.66, 0.02), top, 0.085, LILAC, 0.07);
     else cord(iron, Array.from({ length: 30 }, (_, i) => at(-0.24, 0.66, 0.02).lerp(top, i / 29).add(at(Math.cos(i * 1.2) * 0.07, 0, Math.sin(i * 1.2) * 0.07))), 0.015, STEEL, 90);
-    shine.add(ball(18, 12), "#b5452f", { at: [top.x, top.y, top.z], size: 0.13 });
+    shine.add(ball(18, 12), "#3a130d", { at: [top.x, top.y, top.z], size: 0.13 });
     // Long-lashed eyes, lit sour green.
     shine.add(ball(22, 16), "#16120f", { at: [side * 0.48, 0.24, 0.5], size: 0.19 });
-    glow.add(ring(0.16), "#d6ff5c", { at: [side * 0.53, 0.25, 0.68], turn: [0, side * 0.35, 0], size: 0.07 });
+    glow.add(ball(8, 6), "#e9ffb0", { at: [side * 0.52, 0.25, 0.685], size: 0.028 });
     for (let i = 0; i < 5; i++) strut(bits, at(side * (0.4 + i * 0.06), 0.42, 0.62 - i * 0.02), at(side * (0.4 + i * 0.1), 0.56, 0.78 - i * 0.05), 0.014, SOOT, 0.003);
     shine.add(ball(10, 8), SOOT, { at: [side * 0.15, 0.0, 1.66], size: [0.05, 0.04, 0.04] });
   }
   kit.mesh(bits, kit.felt, head);
   kit.mesh(shine, kit.gloss, head);
   kit.mesh(iron, kit.metal, head);
-  kit.lit(glow, head);
+  const lit = kit.lit(glow, head);
   // A messenger's cap strap with no cap: just the badge.
   kit.mesh(new Pile().add(tube(1, 6), BRASS, { at: [0, 0.6, 0.55], turn: [1.1, 0, 0], size: [0.13, 0.04, 0.13] }), kit.metal, head);
 
@@ -144,6 +147,7 @@ export function buildTally(kit: Kit): Actor {
     root,
     head,
     arms,
+    stare: (level) => (lit.material as THREE.MeshBasicMaterial).color.setScalar(level),
     // `fury` here is how hard he is running; then he leans round the door.
     pose({ time, open, fury }) {
       const lean = 1 - fury;
@@ -160,7 +164,7 @@ export function buildTally(kit: Kit): Actor {
       });
       // The neck trails a run like a whip, and folds sideways to look in.
       links.forEach((link, i) => link.rotation.set(-0.02 * fury + Math.sin(time * 15 - i * 0.8) * 0.08 * fury + lean * 0.1, 0, -lean * (i < 3 ? 0.34 : 0.1)));
-      jaw.rotation.set(open * 0.85, open * 0.12, open * 0.32); // off one hinge
+      jaw.rotation.set(open * 1.05, open * 0.12, open * 0.3); // off one hinge
     },
   };
 }
