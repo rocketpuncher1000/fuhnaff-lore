@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { canvasTexture } from "../../three/stage";
 import { BRASS, DARK_STEEL, Pile, STEEL, at, ball, block, cord, near, ring, sculpt, spine, strut, tube, wobble, type Actor, type Kit } from "./parts";
 
-const MUSLIN = "#b5aa92";
+const MUSLIN = "#8f8671";
 const CHALK = new THREE.Color("#3f6f93");
 const { smoothstep } = THREE.MathUtils;
 
@@ -26,7 +26,7 @@ export function buildUnderstudy(kit: Kit): Actor {
     depth -= 0.03 * near(Math.abs(p.x), 0, 0.03) * front; // seam
     return p.set(p.x * 0.8 * (1 - p.y * 0.08), p.y * 0.98, p.z * 0.78).multiplyScalar(depth);
   };
-  const shape = sculpt(new THREE.SphereGeometry(1, 220, 160), form);
+  const shape = sculpt(new THREE.SphereGeometry(1, 150, 110), form);
   const { position } = shape.attributes;
   const open = (i: number) => position.getZ(i) > 0.3 && Math.abs(position.getX(i)) < 0.62 && Math.abs(position.getY(i) - zip(position.getX(i))) < gape(position.getX(i));
   const faces = shape.index!.array;
@@ -45,7 +45,7 @@ export function buildUnderstudy(kit: Kit): Actor {
       if (Math.sin(p.y * 42) > 0) c.lerp(CHALK, near(Math.abs(p.x), 0.004, 0.014) * 0.8);
     }
     c.lerp(new THREE.Color("#5b4630"), smoothstep(wobble(p.x * 0.6 + 2, p.y * 0.5, p.z * 0.5), 0.35, 0.8) * 0.55); // damp
-  });
+  }, [[0.52, 0.5, 0.35, 0.3], [-0.55, -0.45, 0.35, 0.28]]);
 
   // What's behind the muslin.
   const frame = new Pile();
@@ -54,17 +54,26 @@ export function buildUnderstudy(kit: Kit): Actor {
   spine(frame, at(0, -1.7, -0.1), at(0, -0.8, -0.1), 0.16, 7);
 
   // The zip's teeth, and the pull.
-  const ray = new THREE.Raycaster();
-  const skin = new THREE.Mesh(shape, kit.felt);
+  // Finds the point on the face at (x, y): guesses where on the ball it came
+  // from, and corrects the guess by how far off it lands.
   const onFace = (x: number, y: number) => {
-    ray.set(at(x, y, 3), at(0, 0, -1));
-    return ray.intersectObject(skin)[0]?.point ?? at(x, y, 0.8);
+    const from = at(x / 0.8, y, 0);
+    const p = at(0, 0, 0);
+    for (let i = 0; i < 12; i++) {
+      const out = Math.hypot(from.x, from.y);
+      if (out > 0.985) from.multiplyScalar(0.985 / out);
+      form(p.set(from.x, from.y, Math.sqrt(1 - from.x ** 2 - from.y ** 2)));
+      from.x += (x - p.x) * 0.8;
+      from.y += (y - p.y) * 0.8;
+      from.z = 0;
+    }
+    return p.clone();
   };
   // The frame's teeth, just inside.
   for (let i = 0; i < 13; i++) {
     const x = -0.33 + i * 0.075;
     const { z } = onFace(x, zip(x) + gape(x) + 0.03);
-    for (const up of [1, -1]) frame.add(block(), i % 4 === 1 ? "#6d6f74" : "#b4b8bf", { at: [x, zip(x) + up * 0.062, z - 0.1], turn: [0, x * 0.8, 0], size: [0.062, 0.115, 0.05] });
+    for (const up of [1, -1]) frame.add(block(), ["#8f8a78", "#5d5444", "#7d7664"][i % 3], { at: [x, zip(x) + up * 0.062, z - 0.1], turn: [0, x * 0.8, 0], size: [0.062, 0.115, 0.05] });
   }
   kit.mesh(frame, kit.metal, head);
   const metal = new Pile();
@@ -98,7 +107,7 @@ export function buildUnderstudy(kit: Kit): Actor {
       glow.add(ball(8, 6), "#e8f4ff", { at: [p.x, p.y, p.z + 0.01], size: 0.014 });
     }
   }
-  kit.lit(glow, head);
+  const lit = kit.lit(glow, head);
 
   // A tape measure round the neck, and the label.
   const tape = new Pile();
@@ -135,5 +144,11 @@ export function buildUnderstudy(kit: Kit): Actor {
   cord(thread, [pinned, pinned.clone().add(at(0.02, 0.1, 0.1)), pinned.clone().add(at(0, 0.09, 0.14))], 0.006, "#a5322c", 8);
   kit.mesh(thread, kit.felt, head);
 
-  return { root, head, arms: [], pose: () => {} };
+  return {
+    root,
+    head,
+    arms: [],
+    stare: (level) => (lit.material as THREE.MeshBasicMaterial).color.setScalar(level),
+    pose: () => {},
+  };
 }

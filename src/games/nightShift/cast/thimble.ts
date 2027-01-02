@@ -1,10 +1,10 @@
 // Nan Thimble: a tortoise seamstress under a shell of quilt patches. Her neck
 // is a lazy-tongs of steel, and her jaw is on slides.
 import * as THREE from "three";
-import { BRASS, DARK_STEEL, Pile, SOOT, STEEL, at, ball, buildArm, buildLegs, cord, near, ring, sculpt, strut, tube, wobble, type Actor, type Kit } from "./parts";
+import { BRASS, DARK_STEEL, Pile, SOOT, STEEL, at, ball, buildArm, buildLegs, cord, innerSkull, near, ooze, ring, sculpt, strut, tube, wobble, type Actor, type Kit } from "./parts";
 
-const MOSS = "#66703f";
-const BELLY = new THREE.Color("#a49a68");
+const MOSS = "#4f5638";
+const BELLY = new THREE.Color("#77704f");
 const PATCHES = ["#5a3350", "#b0803a", "#2f5a5c", "#8c4a38", "#47456e", "#79824a"].map((c) => new THREE.Color(c));
 const THREAD = new THREE.Color("#d8cba8");
 const { smoothstep, lerp } = THREE.MathUtils;
@@ -23,7 +23,7 @@ export function buildThimble(kit: Kit): Actor {
 
   // A blunt, heavy-lidded head, wider than it's tall.
   kit.shell(
-    sculpt(new THREE.SphereGeometry(1, 96, 72), (p) => {
+    sculpt(new THREE.SphereGeometry(1, 72, 54), (p) => {
       const front = smoothstep(p.z, 0, 1);
       let depth = 1 + wobble(p.x, p.y, p.z) * 0.014 + 0.01 * Math.sin(p.y * 30 + p.x * 4) * near(p.z, -0.1, 0.3);
       for (const side of [1, -1]) {
@@ -39,8 +39,10 @@ export function buildThimble(kit: Kit): Actor {
       c.lerp(BELLY, near(p.y, -0.24, 0.02) * 0.7);
       const scale = Math.sin(p.x * 21 + Math.sin(p.y * 9)) * Math.sin(p.y * 23 + Math.sin(p.x * 8));
       c.multiplyScalar(1 - 0.28 * smoothstep(scale, 0.1, 0.4));
-    }
+    },
+    [[-0.5, 0.05, 0.62, 0.36], [0.4, 0.25, 0.86, 0.2], [0.55, -0.15, 0.6, 0.2]]
   );
+  innerSkull(kit, head, [0, 0.06, 0.1], [0.7, 0.5, 0.68]);
   kit.shell(
     sculpt(new THREE.SphereGeometry(1, 48, 32), (p) => p.set(p.x * 0.66 * (1 - 0.18 * smoothstep(p.z, 0, 1)), p.y > 0 ? p.y * 0.04 - 0.05 : p.y * 0.27 - 0.05, p.z * 0.68 + 0.3)),
     "#837f50",
@@ -56,14 +58,15 @@ export function buildThimble(kit: Kit): Actor {
       const [w, d] = [0.56 - row * 0.12, 0.72 - row * 0.15];
       for (let i = 0; i < count; i++) {
         const a = (i / (count - 1) - 0.5) * 2.8;
-        const long = (0.19 + kit.rng() * 0.05) * (row ? 0.8 : 1);
-        pile.add(new THREE.BoxGeometry(1, 1, 1), i % 6 === 2 ? "#74767b" : "#c3c7ce", { at: [Math.sin(a) * w, up * (long / 2 + 0.02), 0.24 + Math.cos(a) * d], turn: [0, a, 0], size: [0.078, long, 0.05] });
+        const long = (0.17 + kit.rng() * 0.13) * (row ? 0.8 : 1);
+        pile.add(new THREE.BoxGeometry(1, 1, 1), ["#8b8778", "#6b6455", "#9c9788", "#4f4638"][Math.floor(kit.rng() * 4)], { at: [Math.sin(a) * w, up * (long / 2 + 0.02), 0.24 + Math.cos(a) * d], turn: [0, a, (kit.rng() - 0.5) * 0.2], size: [0.066, long, 0.05] });
       }
       cord(pile, Array.from({ length: 9 }, (_, i) => at(Math.sin((i / 8 - 0.5) * 2.8) * w, 0.02 * up, 0.24 + Math.cos((i / 8 - 0.5) * 2.8) * d)), 0.032, DARK_STEEL, 28);
     }
   }
   kit.mesh(upper, kit.metal, head).position.y = -0.25;
   kit.mesh(lower, kit.metal, jaw);
+  ooze(kit, head, Array.from({ length: 12 }, (_, i): [number, number, number] => [Math.sin((i / 11 - 0.5) * 2.6) * 0.54, -0.3, 0.24 + Math.cos((i / 11 - 0.5) * 2.6) * 0.7]), 0.75);
   // The slides the jaw runs down on.
   const slides = new Pile();
   for (const side of [1, -1]) {
@@ -82,22 +85,24 @@ export function buildThimble(kit: Kit): Actor {
   const shine = new Pile();
   const glow = new Pile();
   for (const side of [1, -1]) {
-    shine.add(ball(22, 16), "#d8cf9a", { at: [side * 0.4, 0.25, 0.68], size: 0.15 }).add(ball(14, 10), "#20130d", { at: [side * 0.39, 0.25, 0.79], size: [0.085, 0.085, 0.05] });
-    glow.add(ball(8, 6), "#ffe08a", { at: [side * 0.388, 0.25, 0.835], size: 0.022 });
+    shine.add(ball(22, 16), "#8f8258", { at: [side * 0.4, 0.25, 0.68], size: 0.15 }).add(ball(14, 10), "#20130d", { at: [side * 0.37, 0.24, 0.815], size: [0.05, 0.05, 0.03] });
+    glow.add(ball(8, 6), "#ffb24a", { at: [side * 0.37, 0.24, 0.842], size: 0.017 });
     brass.add(ring(0.07), BRASS, { at: [side * 0.38, 0.23, 0.92], turn: [0, side * 0.2, 0], size: 0.235 });
     strut(brass, at(side * 0.6, 0.26, 0.87), at(side * 0.86, 0.28, 0.1), 0.02, BRASS);
     shine.add(ball(10, 8), SOOT, { at: [side * 0.1, 0.02, 1.0], size: [0.035, 0.025, 0.03] });
   }
+  // She has no lids, so the whites have gone to veins.
   for (const side of [1, -1]) {
-    const lid = kit.shell(new THREE.SphereGeometry(0.185, 26, 12, 0, Math.PI * 2, 0, 1.3), "#4f5830", head);
-    lid.position.set(side * 0.4, 0.25, 0.68);
-    lid.rotation.set(0.35, 0, side * 0.4);
+    for (let i = 0; i < 9; i++) {
+      const a = i * 0.7 + side;
+      cord(shine, [0.06, 0.1, 0.135].map((r, j) => at(side * 0.4 + Math.cos(a + j * 0.25) * r, 0.25 + Math.sin(a + j * 0.25) * r, 0.68 + Math.sqrt(0.153 ** 2 - r * r))), 0.0045, "#5c100b", 4);
+    }
   }
   cord(brass, [at(-0.15, 0.26, 0.96), at(0, 0.31, 0.99), at(0.15, 0.26, 0.96)], 0.018, BRASS, 8);
   for (const [x, y] of [[0.1, 0.12], [-0.06, 0.16], [0.12, -0.1]]) strut(brass, at(0.38, 0.23, 0.93), at(0.38 + x, 0.23 + y, 0.93), 0.004, "#e6ecec"); // the crack
   const cap = new Pile();
-  for (let i = 0; i < 9; i++) cap.add(ring(0.12), i % 3 === 1 ? "#b0803a" : "#5a3350", { at: [0, 0.44 + i * 0.068, -0.12 - i * 0.02], turn: [Math.PI / 2 - 0.16, 0, 0], size: [0.76 * Math.cos(i * 0.16), 0.72 * Math.cos(i * 0.16), 0.55] });
-  cap.add(ball(18, 12), "#b0803a", { at: [0, 1.08, -0.3], size: 0.15 });
+  for (let i = 0; i < 9; i++) cap.add(ring(0.12), i % 3 === 1 ? "#6f5228" : "#3b2436", { at: [0, 0.44 + i * 0.068, -0.12 - i * 0.02], turn: [Math.PI / 2 - 0.16, 0, 0], size: [0.76 * Math.cos(i * 0.16), 0.72 * Math.cos(i * 0.16), 0.55] });
+  cap.add(ball(18, 12), "#6f5228", { at: [0, 1.08, -0.3], size: 0.15 });
   for (let i = 0; i < 11; i++) {
     const a = 0.3 + i * 0.26;
     const from = at(Math.cos(a) * 0.6, 0.72, -0.12 + Math.sin(a) * 0.5);
@@ -108,7 +113,7 @@ export function buildThimble(kit: Kit): Actor {
   kit.mesh(cap, kit.felt, head);
   kit.mesh(brass, kit.metal, head);
   kit.mesh(shine, kit.gloss, head);
-  kit.lit(glow, head);
+  const lit = kit.lit(glow, head);
 
   // ---- the quilted shell ----
   const seeds = Array.from({ length: 46 }, (_, i) => {
@@ -116,19 +121,24 @@ export function buildThimble(kit: Kit): Actor {
     return at(Math.cos(i * 2.4) * Math.sqrt(1 - y * y), y, Math.sin(i * 2.4) * Math.sqrt(1 - y * y));
   });
   const shell = kit.shell(
-    sculpt(new THREE.SphereGeometry(1, 110, 90), (p) => p.multiplyScalar(1 + 0.02 * Math.abs(wobble(p.x, p.y, p.z)))),
+    sculpt(new THREE.SphereGeometry(1, 84, 64), (p) => p.multiplyScalar(1 + 0.02 * Math.abs(wobble(p.x, p.y, p.z)))),
     "#000000",
     root,
     (p, c) => {
-      const order = seeds.map((s, i) => [s.distanceTo(p), i]).sort((a, b) => a[0] - b[0]);
-      const seam = order[1][0] - order[0][0];
-      c.copy(PATCHES[(order[0][1] * 5) % 6]).multiplyScalar(0.55 + 0.45 * smoothstep(seam, 0, 0.14));
+      let [first, second, patch] = [9, 9, 0]; // the two nearest patches
+      seeds.forEach((s, i) => {
+        const d = s.distanceTo(p);
+        if (d < first) [second, first, patch] = [first, d, i];
+        else if (d < second) second = d;
+      });
+      const seam = second - first;
+      c.copy(PATCHES[(patch * 5) % 6]).multiplyScalar(0.55 + 0.45 * smoothstep(seam, 0, 0.14));
       if (seam > 0.035 && seam < 0.055) c.lerp(THREAD, 0.6);
     }
   );
   shell.position.set(0, 1.05, -0.2);
   shell.scale.set(0.66, 0.74, 0.44);
-  const plate = kit.shell(new THREE.SphereGeometry(1, 40, 30), "#8f8657", root, (p, c) => c.multiplyScalar(1 - 0.4 * near(Math.abs(Math.sin(p.y * 6)), 0, 0.1)));
+  const plate = kit.shell(new THREE.SphereGeometry(1, 40, 30), "#5f5a3e", root, (p, c) => c.multiplyScalar(1 - 0.4 * near(Math.abs(Math.sin(p.y * 6)), 0, 0.1)));
   plate.position.set(0, 0.95, 0.06);
   plate.scale.set(0.42, 0.5, 0.3);
   buildLegs(kit, root, { color: MOSS, x: 0.24, top: 0.52, r: 0.15, foot: "#4d5530" });
@@ -153,8 +163,9 @@ export function buildThimble(kit: Kit): Actor {
 
   return {
     root,
-    head: head,
+    head,
     arms,
+    stare: (level) => (lit.material as THREE.MeshBasicMaterial).color.setScalar(level),
     pose({ time, open, fury }) {
       const drop = open * (0.78 + 0.05 * Math.sin(time * 74) * fury);
       jaw.position.set(0, -0.3 - drop, 0);
